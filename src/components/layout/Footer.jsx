@@ -11,7 +11,7 @@ export default function Footer() {
     if (email) {
       setSubscribed(true)
       setEmail('')
-      toast.success('Welcome to the BadAss circle.')
+      toast.success('You’re on the BADASS list.')
     }
   }
 
@@ -35,7 +35,7 @@ export default function Footer() {
       { label: 'Contact Us', href: '#', fn: 'Contact Us' },
     ],
     Company: [
-      { label: 'About BadAss', href: '#', fn: 'About' },
+      { label: 'About BADASS', href: '#', fn: 'About' },
       { label: 'Sustainability', href: '#', fn: 'Sustainability' },
       { label: 'Privacy Policy', href: '#', fn: 'Privacy Policy' },
       { label: 'Terms of Service', href: '#', fn: 'Terms of Service' },
@@ -52,13 +52,11 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="md:col-span-2">
             <Link to="/" className="flex items-center gap-2 mb-5">
-              <div className="w-9 h-9 bg-[#111111] rounded-full flex items-center justify-center">
-                <span className="text-white text-[11px] font-bold uppercase">A</span>
-              </div>
-              <span className="font-semibold text-[17px] text-[#111111] tracking-tight">BadAss</span>
+              <img src="/images/badass-mens-wear-logo.png" alt="BADASS MENS WEAR logo" className="h-12 w-9 rounded-md bg-black object-contain object-center" />
+              <span className="font-bold text-[15px] text-[#111111] tracking-wide">BADASS MENS WEAR</span>
             </Link>
             <p className="text-[13px] text-[#666666] leading-relaxed mb-6 max-w-[260px]">
-              Crafting a new paradigm of luxury through disciplined design and architectural silhouettes.
+              Everyday menswear, fresh drops and easy styling from BADASS MENS WEAR.
             </p>
             {/* Newsletter */}
             <h4 className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#111111] mb-3">Newsletter</h4>
@@ -84,16 +82,12 @@ export default function Footer() {
             )}
             {/* Social */}
             <div className="flex gap-3 mt-6">
-              {['camera', 'public', 'video_library'].map((icon, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  onClick={(e) => showComingSoon(e, ['Instagram', 'Website', 'Video'][i])}
-                  className="w-9 h-9 bg-[#F5F5F5] rounded-full flex items-center justify-center hover:bg-[#EAEAEA] transition-colors"
-                >
-                  <span className="material-symbols-outlined text-[#666666]" style={{ fontSize: 17 }}>{icon}</span>
-                </a>
-              ))}
+              <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Open Instagram" className="w-9 h-9 bg-[#F5F5F5] rounded-full flex items-center justify-center hover:bg-[#EAEAEA] transition-colors">
+                <span className="material-symbols-outlined text-[#666666]" style={{ fontSize: 17 }}>camera</span>
+              </a>
+              <a href="#" onClick={e => showComingSoon(e, 'WhatsApp')} aria-label="WhatsApp coming soon" className="w-9 h-9 bg-[#F5F5F5] rounded-full flex items-center justify-center hover:bg-[#EAEAEA] transition-colors">
+                <span className="material-symbols-outlined text-[#666666]" style={{ fontSize: 17 }}>chat</span>
+              </a>
             </div>
           </div>
 
@@ -130,7 +124,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-center md:text-left">
           <p className="text-[11px] text-[#999999]">
-            © 2024 BadAss STUDIOS. ALL RIGHTS RESERVED.
+            © 2026 BADASS MENS WEAR. ALL RIGHTS RESERVED.
           </p>
           <div className="flex gap-6">
             {['Privacy', 'Terms', 'Cookies'].map(item => (

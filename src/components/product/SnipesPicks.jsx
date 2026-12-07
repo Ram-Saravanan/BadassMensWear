@@ -7,10 +7,10 @@ import toast from 'react-hot-toast'
 const PICKS = [
   { id: 'pick-linen-shirt', slug: 'pick-linen-shirt', name: "Men's Linen Vertical-Striped Full-Sleeve Shirt", image: '/images/picks-linen-shirt.jpg', images: ['/images/picks-linen-shirt.jpg'], price: 699, comparePrice: 1199, sizes: ['M', 'L', 'XL'], category: 'shirts', collectionPath: '/collections/men' },
   { id: 'pick-pleated-trouser', slug: 'pick-pleated-trouser', name: "Men's Single-Pleated Gurkha Trousers", image: '/images/picks-pleated-trouser.jpg', images: ['/images/picks-pleated-trouser.jpg'], price: 999, comparePrice: 1799, sizes: ['S', 'M', 'L', 'XL'], category: 'trousers', collectionPath: '/collections/men' },
-  { id: 'pick-printed-shirt', slug: 'pick-printed-shirt', name: "Men's Charcoal Grey Satin Print Shirt", image: '/images/picks-printed-shirt.jpg', images: ['/images/picks-printed-shirt.jpg'], price: 799, comparePrice: 1399, sizes: ['M', 'L', 'XL'], category: 'shirts', collectionPath: '/collections/men' },
+  { id: 'pick-printed-shirt', slug: 'pick-printed-shirt', name: "Men's Charcoal Grey Satin Printed Botanical Shirt", image: '/images/picks-printed-shirt.jpg', images: ['/images/picks-printed-shirt.jpg'], price: 799, comparePrice: 1399, sizes: ['M', 'L', 'XL'], category: 'shirts', collectionPath: '/collections/men' },
   { id: 'pick-rust-shirt', slug: 'pick-rust-shirt', name: 'Mercury Fabric Shirt', image: '/images/picks-rust-shirt.jpg', images: ['/images/picks-rust-shirt.jpg'], price: 699, comparePrice: 1299, sizes: ['S', 'M', 'L', 'XL'], category: 'shirts', collectionPath: '/collections/men' },
-  { id: 'pick-black-shirt', slug: 'pick-black-shirt', name: "Men's Solid Lackha Fabric Full Sleeve Shirt", image: '/images/picks-black-shirt.jpg', images: ['/images/picks-black-shirt.jpg'], price: 799, comparePrice: 1299, sizes: ['M', 'L', 'XL'], category: 'shirts', collectionPath: '/collections/men' },
-  { id: 'pick-plaid-shirt', slug: 'pick-plaid-shirt', name: "Men's Green & Navy Plaid Check Shirt", image: '/images/picks-plaid-shirt.jpg', images: ['/images/picks-plaid-shirt.jpg'], price: 899, comparePrice: 1499, sizes: ['S', 'M', 'L', 'XL'], category: 'shirts', collectionPath: '/collections/men' },
+  { id: 'pick-black-shirt', slug: 'pick-black-shirt', name: "Men's Solid Lachka Fabric Full Sleeve Shirt", image: '/images/picks-black-shirt.jpg', images: ['/images/picks-black-shirt.jpg'], price: 799, comparePrice: 1299, sizes: ['M', 'L', 'XL'], category: 'shirts', collectionPath: '/collections/men' },
+  { id: 'pick-plaid-shirt', slug: 'pick-plaid-shirt', name: "Men's Green & Navy Plaid Check Full Sleeve Shirt", image: '/images/picks-plaid-shirt.jpg', images: ['/images/picks-plaid-shirt.jpg'], price: 899, comparePrice: 1499, sizes: ['S', 'M', 'L', 'XL'], category: 'shirts', collectionPath: '/collections/men' },
 ]
 
 const PERFUME_PICKS = [
@@ -91,11 +91,11 @@ export default function SnipesPicks() {
         <header className="mb-8 flex flex-col gap-5 md:mb-9 md:flex-row md:items-end md:justify-between">
           <div>
             <h2 className="text-[44px] leading-[0.95] tracking-[-0.06em] text-[#141414] md:text-[64px]">
-              <span className="mr-3 font-serif italic font-normal">Snipes</span><span className="font-bold">picks</span>
+              <span className="mr-3 font-serif italic font-normal">BADASS</span><span className="font-bold">picks</span>
             </h2>
             <p className="mt-3 text-[16px] text-[#777] md:text-[19px]">Turn it around before you buy</p>
           </div>
-          <div role="tablist" aria-label="Snipes picks categories" className="flex w-fit items-center rounded-full bg-white p-1.5 shadow-[0_5px_16px_rgba(0,0,0,0.09)]">
+          <div role="tablist" aria-label="BADASS picks categories" className="flex w-fit items-center rounded-full bg-white p-1.5 shadow-[0_5px_16px_rgba(0,0,0,0.09)]">
             {TABS.map(tab => <button key={tab} role="tab" aria-selected={activeTab === tab} onClick={() => { setActiveTab(tab); setFeaturedIndex(0); setSelectedSize(tab === 'Perfume' ? 'ONE SIZE' : 'XL') }} className={`rounded-full px-5 py-3 text-[13px] font-semibold transition md:px-7 md:text-[15px] ${activeTab === tab ? 'bg-[#111] text-white shadow-md' : 'text-[#777] hover:text-[#111]'}`}>{tab}</button>)}
           </div>
         </header>

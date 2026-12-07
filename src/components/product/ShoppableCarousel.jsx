@@ -27,10 +27,10 @@ export default function ShoppableCarousel({ products = [] }) {
       <div className="max-w-[1440px] mx-auto rounded-[28px] bg-white p-4 md:p-8">
         <div className="flex items-end justify-between gap-4 mb-5">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#888] mb-1">A closer look</p>
-            <h2 className="text-[22px] md:text-[26px] font-semibold tracking-tight">Shop the edit</h2>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#888] mb-1">Look {String(active + 1).padStart(2, '0')} · Perambur edit</p>
+            <h2 className="text-[22px] md:text-[26px] font-semibold tracking-tight">Shop the look</h2>
           </div>
-          <span className="hidden sm:block text-[11px] text-[#777]">Choose a style, pick your size</span>
+          <span className="hidden sm:block text-[11px] text-[#777]">Fresh drops, styled for everyday</span>
         </div>
 
         <div className="grid md:grid-cols-[1.1fr_0.9fr] gap-5 md:gap-8 items-stretch">

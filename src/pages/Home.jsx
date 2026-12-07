@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import ProductCard from '../components/product/ProductCard'
 import ShoppableCarousel from '../components/product/ShoppableCarousel'
 import SnipesPicks from '../components/product/SnipesPicks'
+import InstagramSection from '../components/home/InstagramSection'
 import { api } from '../services/api'
 import { useAdminStore } from '../store/useAdminStore'
 
@@ -159,7 +160,7 @@ export default function HomePage() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.7 }}
                 src={campaign.image || hero.image || '/hero-bg.jpg'}
-                alt={`${campaign.title || 'BadAss'} campaign`}
+                alt={`${campaign.title || 'BADASS MENS WEAR'} campaign`}
                 className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
               />
               <button type="button" aria-label="Previous campaign" onClick={() => setActiveHeroSlide(i => (i - 1 + campaignSlides.length) % campaignSlides.length)} className="absolute left-4 top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-white/50 bg-white/80 text-xl text-[#171513] shadow-lg backdrop-blur transition hover:bg-white md:grid">‹</button>
@@ -207,7 +208,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── Snipes Picks ─────────────────────────────────────────────────── */}
+      {/* ── BADASS Picks ─────────────────────────────────────────────────── */}
       <SnipesPicks />
 
       {/* ── Promo Cards Row ──────────────────────────────────────────────── */}
@@ -517,40 +518,7 @@ export default function HomePage() {
 
       {/* ── Community UGC ────────────────────────────────────────────────── */}
       {sectionVisible('community') && (
-        <section className="px-4 md:px-8 pb-16">
-          <div className="max-w-[1440px] mx-auto">
-            <div className="text-center mb-8">
-              <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#999999] mb-2">
-                {cat.superLabel || 'Community'}
-              </p>
-              <h2 className="text-[22px] md:text-[26px] font-semibold text-[#111111] tracking-tight mb-2">
-                {cat.title || 'Community Voices'}
-              </h2>
-              <p className="text-[13px] text-[#666666]">
-                {cat.description || 'Styled by you, curated by us.'}{' '}
-                {cat.ctaStyle === 'instagram'
-                  ? <span className="font-semibold text-[#111111]">Follow {cat.instagramHandle} on Instagram</span>
-                  : <span>Tag <span className="font-semibold text-[#111111]">{cat.hashtag || '#ATELIERArchive'}</span> to be featured.</span>
-                }
-              </p>
-            </div>
-            <div className="columns-2 md:columns-4 gap-3 md:gap-4 space-y-3 md:space-y-4">
-              {(cat.images || []).map((src, i) => (
-                <div key={i} className="relative group break-inside-avoid overflow-hidden" style={{ borderRadius: 20 }}>
-                  <img src={src} alt={`Community look ${i + 1}`} className="w-full h-auto block" loading="lazy" style={{ borderRadius: 20 }} />
-                  <div
-                    className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-300 flex items-center justify-center"
-                    style={{ borderRadius: 20 }}
-                  >
-                    <span className="text-white text-[10px] font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
-                      Shop the Look
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <InstagramSection community={cat} />
       )}
 
     </div>

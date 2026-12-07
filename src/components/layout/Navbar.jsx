@@ -70,12 +70,9 @@ export default function Navbar() {
             </button>
 
             <Link to="/" className="flex items-center gap-2">
-              {/* Brand icon circle */}
-              <div className="w-8 h-8 bg-funky-gradient rounded-full flex items-center justify-center flex-shrink-0">
-                <span className="text-white text-[10px] font-bold uppercase">A</span>
-              </div>
-              <span className="hidden md:block font-semibold text-[15px] text-[#111111] tracking-tight">
-                BadAss
+              <img src="/images/badass-mens-wear-logo.png" alt="" className="h-9 w-8 rounded-md bg-black object-contain object-center" />
+              <span className="hidden md:block font-bold text-[13px] text-[#111111] tracking-wide">
+                BADASS MENS WEAR
               </span>
             </Link>
           </div>
@@ -243,10 +240,8 @@ function MobileMenu({ open, onClose, cartCount, wishCount, openSearch, openCart,
             {/* Header */}
             <div className="flex items-center justify-between mb-8">
               <Link to="/" onClick={onClose} className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-[#111111] rounded-full flex items-center justify-center">
-                  <span className="text-white text-[10px] font-bold uppercase">A</span>
-                </div>
-                <span className="font-semibold text-[15px] text-[#111111]">BadAss</span>
+                <img src="/images/badass-mens-wear-logo.png" alt="" className="h-10 w-8 rounded-md bg-black object-contain object-center" />
+                <span className="font-bold text-[13px] tracking-wide text-[#111111]">BADASS MENS WEAR</span>
               </Link>
               <button
                 onClick={onClose}

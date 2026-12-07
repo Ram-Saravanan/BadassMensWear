@@ -185,12 +185,13 @@ export const useAdminStore = create(persist(
 
       // Community / UGC
       community: {
-        title: 'Community Voices',
-        superLabel: 'Community',
-        description: 'Styled by you, curated by us.',
-        hashtag: '#ATELIERArchive',
+        title: 'BADASS MENS WEAR',
+        superLabel: 'Instagram Community',
+        description: 'Fresh drops and real fits from Perambur.',
+        hashtag: '#BadassMensWear',
         ctaStyle: 'hashtag', // 'hashtag' | 'instagram'
-        instagramHandle: '@atelier',
+        instagramHandle: '',
+        instagramUrl: '',
         images: [
           '/images/outerwear.png',
           '/images/bottoms.png',
@@ -646,7 +647,7 @@ export const useAdminStore = create(persist(
   }),
   {
     name: 'atelier-admin-v9',
-    version: 4,
+    version: 5,
     migrate: persistedState => {
       const cms = persistedState?.storefrontCMS
       const promoCards = cms?.promoCards?.map(card => {
@@ -679,7 +680,12 @@ export const useAdminStore = create(persist(
           storefrontCMS: {
             ...cms,
             ...(promoCards ? { promoCards } : {}),
-            ...(shouldRestoreCommunityDefaults ? { community: { ...cms.community, images: ['/images/outerwear.png', '/images/bottoms.png', '/images/sneakers.png', '/images/knitwear.png'] } } : {}),
+            community: {
+              ...cms.community,
+              title: 'BADASS MENS WEAR',
+              hashtag: '#BadassMensWear',
+              ...(shouldRestoreCommunityDefaults ? { images: ['/images/outerwear.png', '/images/bottoms.png', '/images/sneakers.png', '/images/knitwear.png'] } : {}),
+            },
           },
         } : {}),
       }
