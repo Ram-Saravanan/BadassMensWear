@@ -50,7 +50,7 @@ export default function AdminInventory() {
       {/* Header & Tabs */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-outline-variant/30 pb-4">
         <div>
-          <h2 className="text-xl font-black uppercase tracking-tighter text-primary">Enterprise Inventory</h2>
+          <h2 className="text-xl font-bold uppercase tracking-tighter text-primary">Enterprise Inventory</h2>
           <p className="text-xs text-on-surface-variant font-medium mt-1">Global supply chain and warehouse control</p>
         </div>
       </div>

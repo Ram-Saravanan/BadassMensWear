@@ -9,7 +9,7 @@ import { formatPrice, getRatingStars } from '../utils'
 import toast from 'react-hot-toast'
 
 const TOAST_STYLE = {
-  style: { background: '#000', color: '#fff', fontFamily: 'Hanken Grotesk', fontSize: '12px', letterSpacing: '0.05em', textTransform: 'uppercase' },
+  style: { background: '#000', color: '#fff', fontFamily: 'var(--font-body-family)', fontSize: '12px', letterSpacing: '0.05em', textTransform: 'uppercase' },
 }
 
 export default function ProductDetail() {

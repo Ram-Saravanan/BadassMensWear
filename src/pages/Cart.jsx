@@ -6,7 +6,7 @@ import { formatPrice } from '../utils'
 import toast from 'react-hot-toast'
 
 const TOAST_STYLE = {
-  style: { background: '#111', color: '#fff', fontFamily: 'Inter', fontSize: '12px', borderRadius: '9999px' },
+  style: { background: '#111', color: '#fff', fontFamily: 'var(--font-body-family)', fontSize: '12px', borderRadius: '9999px' },
 }
 
 const STEPS = ['Cart', 'Address', 'Payment', 'Review']
@@ -109,7 +109,7 @@ export default function CartPage() {
                       style={{ borderRadius: 16 }}
                     >
                       <Link
-                        to={`/products/${item.product.slug}`}
+                        to={item.product.collectionPath || `/products/${item.product.slug}`}
                         className="w-24 h-32 overflow-hidden flex-shrink-0"
                         style={{ borderRadius: 12 }}
                       >

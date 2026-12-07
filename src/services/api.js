@@ -1,4 +1,5 @@
 import { useAdminStore } from '../store/useAdminStore'
+import { PRODUCTS } from '../mock/products'
 
 // Helper to get only active products from the live admin state
 const getActiveProducts = () => {
@@ -16,7 +17,7 @@ export const api = {
   
   getProductBySlug: async (slug) => {
     await delay()
-    return getActiveProducts().find(p => p.slug === slug)
+    return getActiveProducts().find(p => p.slug === slug) || PRODUCTS.find(p => p.slug === slug)
   },
   
   getProductById: async (id) => {
@@ -66,6 +67,12 @@ export const api = {
   
   getRelatedProducts: async (product, count = 4) => {
     await delay()
-    return getActiveProducts().filter(p => p.id !== product.id && (p.category === product.category || p.collection === product.collection)).slice(0, count)
+    const allProducts = [...getActiveProducts(), ...PRODUCTS.filter(p => p.collection === 'men')]
+    return allProducts.filter(p => p.id !== product.id && (p.category === product.category || p.collection === product.collection)).slice(0, count)
+  },
+
+  getMenCollectionProducts: async () => {
+    await delay()
+    return PRODUCTS.filter(p => p.collection === 'men')
   }
 }

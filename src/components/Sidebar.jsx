@@ -97,7 +97,7 @@ export default function Sidebar({ isOpen, onToggle }) {
                 <span className="nav-link-tag">{screen.tag}</span>
               </NavLink>
             )) : (
-              <div style={{ padding: '20px', color: '#444', fontSize: '12px', fontFamily: 'JetBrains Mono, monospace', letterSpacing: '0.05em' }}>
+              <div style={{ padding: '20px', color: '#444', fontSize: '12px', fontFamily: 'var(--font-body-family)', letterSpacing: '0.05em' }}>
                 NO RESULTS
               </div>
             )

@@ -1,11 +1,17 @@
-/* ── Google Fonts — Inter (Reference Design) ──────────────────────── */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap');
+/* Typeface files are preconnected and loaded once from index.html. */
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --font-body-family: 'Inter', Arial, sans-serif;
+  --font-heading-family: 'Inter', Arial, sans-serif;
+  --font-body-weight: 400;
+  --font-medium-weight: 500;
+  --font-semibold-weight: 600;
+  --font-heading-weight: 700;
+}
 
 /* ── Base ─────────────────────────────────────────────────────────── */
 @layer base {
@@ -19,10 +25,23 @@
 
   body {
     @apply bg-background text-on-background antialiased;
-    font-family: 'Inter', system-ui, sans-serif;
-    font-weight: 400;
+    font-family: var(--font-body-family);
+    font-weight: var(--font-body-weight);
     -webkit-font-smoothing: antialiased;
   }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: var(--font-body-family);
+  }
+}
+
+/* Keep semantic headings bold even when a component supplies a size utility. */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading-family);
+  font-weight: var(--font-heading-weight);
 }
 
 /* ── Material Symbols ────────────────────────────────────────────── */
@@ -94,7 +113,7 @@
     justify-content: center;
     background-color: #111111;
     color: #ffffff;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body-family);
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.02em;
@@ -115,7 +134,7 @@
     @apply w-full bg-white border border-[#EAEAEA] rounded-full
            focus:border-[#111111] focus:ring-0
            transition-all px-4 py-3 outline-none text-[14px] text-[#111111];
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body-family);
     font-weight: 400;
   }
   .input-ghost::placeholder {
@@ -126,7 +145,7 @@
   /* ── Section label */
   .section-label {
     display: block;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body-family);
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.06em;
@@ -228,7 +247,7 @@
 .toast {
   background-color: #111111;
   color: #fff;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-body-family);
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -257,14 +276,14 @@
 
 /* ── Font editorial — keep for hero text */
 .font-editorial {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: var(--font-body-family);
   font-weight: 600;
 }
 
 /* ── Funky Badges ───────────────────────────────────────────────── */
 .badge-quiet {
   display: inline-block;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-body-family);
   font-size: 9px;
   font-weight: 600;
   letter-spacing: 0.12em;

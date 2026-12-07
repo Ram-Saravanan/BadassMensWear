@@ -40,7 +40,7 @@ export default function ProductsPage() {
         <div>
           {query ? (
             <h1 className="font-headline-lg text-headline-lg text-primary">
-              Results for "{query}" <span className="text-on-surface-variant font-light text-headline-md">({filtered.length})</span>
+              Results for "{query}" <span className="text-on-surface-variant font-normal text-headline-md">({filtered.length})</span>
             </h1>
           ) : (
             <h1 className="font-headline-lg text-headline-lg text-primary">All Collections</h1>

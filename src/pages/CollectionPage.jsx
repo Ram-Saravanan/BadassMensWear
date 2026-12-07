@@ -31,6 +31,7 @@ const COLLECTION_META = {
 
 async function getProducts(slug) {
   switch (slug) {
+    case 'men': return api.getMenCollectionProducts()
     case 'new-arrivals': return api.getNewArrivals()
     case 'best-sellers': return api.getBestSellers()
     case 'trending': return api.getTrending()

@@ -39,7 +39,7 @@ function PageLoader() {
   return (
     <div className="min-h-[70vh] flex items-center justify-center">
       <div className="flex flex-col items-center gap-3">
-        <p className="font-black text-2xl tracking-tighter text-primary animate-pulse">BadAss</p>
+        <p className="font-bold text-2xl tracking-tighter text-primary animate-pulse">BadAss</p>
         <div className="flex gap-1">
           {[0, 1, 2].map(i => (
             <div key={i} className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" style={{ animationDelay: `${i * 0.15}s` }} />
@@ -118,7 +118,7 @@ export default function App() {
           style: {
             background: '#000',
             color: '#fff',
-            fontFamily: 'Hanken Grotesk, sans-serif',
+            fontFamily: 'var(--font-body-family)',
             fontSize: '11px',
             letterSpacing: '0.1em',
             textTransform: 'uppercase',
@@ -136,7 +136,7 @@ function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-8">
       <p className="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-4">Page Not Found</p>
-      <h1 className="text-8xl font-black text-primary tracking-tighter mb-6">404</h1>
+      <h1 className="text-8xl font-bold text-primary tracking-tighter mb-6">404</h1>
       <p className="text-on-surface-variant mb-8 max-w-xs">This page doesn't exist in the BadAss archive.</p>
       <a href="/" className="bg-primary text-on-primary px-8 py-3 text-xs font-bold uppercase tracking-widest hover:bg-secondary transition-colors inline-block">
         Return Home

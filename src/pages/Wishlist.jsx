@@ -5,7 +5,7 @@ import { formatPrice } from '../utils'
 import toast from 'react-hot-toast'
 
 const TOAST_STYLE = {
-  style: { background: '#111', color: '#fff', fontFamily: 'Inter', fontSize: '12px', borderRadius: '9999px' },
+  style: { background: '#111', color: '#fff', fontFamily: 'var(--font-body-family)', fontSize: '12px', borderRadius: '9999px' },
 }
 
 export default function WishlistPage() {
@@ -63,7 +63,7 @@ export default function WishlistPage() {
               <div key={product.id} className="group">
                 {/* Product Image */}
                 <div className="relative overflow-hidden bg-[#F0EDE8] mb-3" style={{ borderRadius: 24, aspectRatio: '3/4' }}>
-                  <Link to={`/products/${product.slug}`} className="block w-full h-full">
+                  <Link to={product.collectionPath || `/products/${product.slug}`} className="block w-full h-full">
                     <img
                       src={product.images[0]}
                       alt={product.name}
@@ -89,7 +89,7 @@ export default function WishlistPage() {
                 {/* Info */}
                 <div className="px-0.5 mb-3">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#999999]">{product.category}</p>
-                  <Link to={`/products/${product.slug}`}>
+                  <Link to={product.collectionPath || `/products/${product.slug}`}>
                     <h3 className="text-[14px] font-medium text-[#111111] hover:opacity-70 transition-opacity truncate">{product.name}</h3>
                   </Link>
                   <p className="text-[13px] font-semibold text-[#111111] mt-0.5">{formatPrice(product.price)}</p>

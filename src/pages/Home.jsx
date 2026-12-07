@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import ProductCard from '../components/product/ProductCard'
 import ShoppableCarousel from '../components/product/ShoppableCarousel'
+import SnipesPicks from '../components/product/SnipesPicks'
 import { api } from '../services/api'
 import { useAdminStore } from '../store/useAdminStore'
 
@@ -54,6 +55,20 @@ function Marquee({ items, speed }) {
 // ── Product filter tabs ───────────────────────────────────────────────────────
 const PRODUCT_FILTERS = ['All', 'Shorts', 'Jackets', 'Shoes', 'T-Shirt']
 const CATEGORY_FILTERS = ['All', 'Woman', 'Children']
+const VIBE_CATEGORIES = [
+  { name: 'Solid', styles: 34, image: '/images/vibe-solid-tee.jpg', href: '/collections/women' },
+  { name: 'Printed', styles: 93, image: '/images/vibe-printed-tee.jpg', href: '/collections/streetwear' },
+  { name: 'Stripes', styles: 24, image: '/images/vibe-striped-knit.jpg', href: '/collections/men' },
+  { name: 'Linen Shirts', styles: 65, image: '/images/vibe-linen-shirt.jpg', href: '/collections/men' },
+  { name: 'Check Shirts', styles: 35, image: '/images/vibe-check-shirt.jpg', href: '/collections/men' },
+  { name: 'Old Money Polo', styles: 12, image: '/images/vibe-striped-knit.jpg', href: '/collections/premium' },
+  { name: 'Back Printed T shirt', styles: 23, image: '/images/vibe-printed-tee.jpg', href: '/collections/streetwear' },
+  { name: 'Cord Sets', styles: 7, image: '/images/vibe-formal-pants.jpg', href: '/collections/men' },
+  { name: 'Formal Pants', styles: 13, image: '/images/vibe-formal-pants.jpg', href: '/collections/men' },
+  { name: 'Denim Pants', styles: 19, image: '/images/vibe-denim.jpg', href: '/collections/men' },
+  { name: 'Linen Pants', styles: 11, image: '/images/vibe-formal-pants.jpg', href: '/collections/men' },
+  { name: 'Perfumes', styles: 6, image: '/images/vibe-perfume.jpg', href: '/collections/accessories' },
+]
 
 export default function HomePage() {
   const [newArrivals, setNewArrivals] = useState([])
@@ -61,6 +76,7 @@ export default function HomePage() {
   const [allProducts, setAllProducts] = useState([])
   const [activeProductFilter, setActiveProductFilter] = useState('All')
   const [activeCatFilter, setActiveCatFilter] = useState('All')
+  const [activeHeroSlide, setActiveHeroSlide] = useState(0)
   const sliderRef = useRef(null)
 
   const storefront = useAdminStore(st => st.storefront)
@@ -70,6 +86,17 @@ export default function HomePage() {
   // Resolve hero — active mood overrides main storefront
   const activeMood = cms.activeHeroMood ? cms.heroMoods?.find(m => m.id === cms.activeHeroMood) : null
   const hero = activeMood || storefront
+  const campaignSlides = [hero, ...(cms.heroMoods || []).filter(mood => mood.id !== cms.activeHeroMood)]
+  const campaign = campaignSlides[activeHeroSlide % Math.max(campaignSlides.length, 1)] || hero
+  const heroCategories = [
+    ['New arrivals', '/collections/new-arrivals'],
+    ['Streetwear', '/collections/streetwear'],
+    ['Outerwear', '/collections/men'],
+    ['Tops', '/collections/women'],
+    ['Footwear', '/collections/footwear'],
+    ['Accessories', '/collections/accessories'],
+    ['Sale', '/collections/sale'],
+  ]
 
   // Flash sale deadline
   const deadline = cms.flashSale?.useDeadlineDate ? cms.flashSale?.deadlineDate : null
@@ -111,52 +138,77 @@ export default function HomePage() {
   return (
     <div className="bg-[#F5F5F5] min-h-screen">
 
-      {/* ── Hero Section ────────────────────────────────────────────────── */}
+      {/* ── Campaign Hero ───────────────────────────────────────────────── */}
       {sectionVisible('hero') && (
-        <section className="pt-[100px] pb-6 px-4 md:px-8">
+        <section className="pt-[126px] pb-7 px-4 md:px-8">
           <div className="max-w-[1440px] mx-auto">
-            <div className="relative overflow-hidden" style={{ borderRadius: 32, minHeight: 380 }}>
-              <img
-                src={hero.image}
-                alt="ATELIER Campaign"
-                className="w-full h-[380px] md:h-[520px] object-cover hero-zoom"
-                style={{ borderRadius: 32 }}
-              />
-              <div
-                className="absolute inset-0"
-                style={{ borderRadius: 32, background: 'linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.15) 50%, transparent 100%)' }}
-              />
-              <div className="absolute inset-0 flex flex-col items-center justify-end pb-10 px-6 text-center">
-                <motion.h1
-                  initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15 }}
-                  className="text-white font-semibold leading-tight mb-3"
-                  style={{ fontSize: 'clamp(28px, 5vw, 56px)' }}
-                >
-                  {hero.title}
-                </motion.h1>
-                <motion.p
-                  initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }}
-                  className="text-white/80 text-[14px] mb-6 max-w-sm"
-                >
-                  {hero.subtitle}
-                </motion.p>
-                <motion.div
-                  initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.45 }}
-                >
-                  <Link
-                    to={hero.buttonLink}
-                    className="flex items-center gap-2 bg-white text-[#111111] text-[12px] font-semibold px-6 py-3 hover:opacity-90 transition-opacity"
-                    style={{ borderRadius: 9999 }}
-                  >
-                    {hero.buttonText}
-                    <span className="w-6 h-6 bg-[#111111] text-white rounded-full flex items-center justify-center text-[11px] font-bold">→</span>
+            <div className="overflow-x-auto hide-scrollbar pb-5">
+              <nav aria-label="Shop categories" className="mx-auto flex w-max gap-2.5 px-1">
+                {heroCategories.map(([label, href]) => (
+                  <Link key={label} to={href} className="shrink-0 rounded-full border border-white bg-white/90 px-5 py-3 text-[12px] md:text-[13px] font-medium text-[#222] shadow-[0_4px_15px_rgba(0,0,0,0.06)] transition-all hover:-translate-y-0.5 hover:border-[#c8b59d] hover:shadow-md">
+                    {label}
                   </Link>
-                </motion.div>
+                ))}
+              </nav>
+            </div>
+
+            <div className="group relative isolate min-h-[540px] overflow-hidden rounded-[26px] bg-[#18191b] shadow-[0_20px_55px_rgba(0,0,0,0.15)] md:min-h-[610px]">
+              <motion.img
+                key={campaign.image}
+                initial={{ opacity: 0.65, scale: 1.025 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.7 }}
+                src={campaign.image || hero.image || '/hero-bg.jpg'}
+                alt={`${campaign.title || 'BadAss'} campaign`}
+                className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+              />
+              <button type="button" aria-label="Previous campaign" onClick={() => setActiveHeroSlide(i => (i - 1 + campaignSlides.length) % campaignSlides.length)} className="absolute left-4 top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-white/50 bg-white/80 text-xl text-[#171513] shadow-lg backdrop-blur transition hover:bg-white md:grid">‹</button>
+              <button type="button" aria-label="Next campaign" onClick={() => setActiveHeroSlide(i => (i + 1) % campaignSlides.length)} className="absolute right-4 top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-white/50 bg-white/80 text-xl text-[#171513] shadow-lg backdrop-blur transition hover:bg-white md:grid">›</button>
+
+              <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-white/60 bg-white/75 px-2.5 py-2 backdrop-blur-md">
+                {campaignSlides.map((slide, index) => (
+                  <button key={slide.id || slide.title || index} type="button" aria-label={`Show campaign ${index + 1}`} aria-current={activeHeroSlide === index ? 'true' : undefined} onClick={() => setActiveHeroSlide(index)} className={`h-1.5 rounded-full transition-all ${activeHeroSlide === index ? 'w-8 bg-[#171513]' : 'w-1.5 bg-[#b6aea5] hover:bg-[#70685f]'}`} />
+                ))}
               </div>
             </div>
           </div>
         </section>
       )}
+
+      {/* ── Pick Your Vibe ──────────────────────────────────────────────── */}
+      <section className="px-4 pb-10 pt-5 md:px-8 md:pb-14">
+        <div className="mx-auto max-w-[1440px]">
+          <div className="mb-6 flex items-center justify-between gap-4 md:mb-8">
+            <h2 className="text-[38px] leading-none tracking-[-0.055em] text-[#111] md:text-[64px]">
+              <span className="mr-2 font-medium">Pick</span>
+              <span className="font-semibold">your vibe</span>
+            </h2>
+            <Link to="/products" className="inline-flex shrink-0 items-center gap-3 rounded-full bg-white px-5 py-3 text-[11px] font-semibold text-[#171717] shadow-[0_5px_18px_rgba(0,0,0,0.08)] transition hover:-translate-y-0.5 hover:shadow-md md:px-7 md:py-4 md:text-[13px]">
+              Browse all <span aria-hidden="true" className="text-base">→</span>
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
+            {VIBE_CATEGORIES.map(category => (
+              <Link key={category.name} to={category.href} className="group relative overflow-hidden rounded-[24px] border border-white/80 bg-white p-2.5 shadow-[0_8px_24px_rgba(24,24,27,0.045)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(24,24,27,0.1)] md:rounded-[30px] md:p-3">
+                <div className="aspect-[1/0.92] overflow-hidden rounded-[18px] bg-[#f8f8f8] md:rounded-[23px]">
+                  <img src={category.image} alt={category.name} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]" />
+                </div>
+                <div className="flex min-h-[66px] items-center justify-between gap-2 px-1 pt-3 md:min-h-[76px] md:px-1.5">
+                  <span className="min-w-0">
+                    <span className="block text-[13px] font-semibold leading-tight text-[#171717] md:text-[15px]">{category.name}</span>
+                    <span className="mt-1 block text-[11px] text-[#858585] md:text-[13px]">{category.styles} styles</span>
+                  </span>
+                  <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#111] text-sm text-white transition duration-300 group-hover:rotate-[-35deg] group-hover:bg-[#3e2c20] md:h-11 md:w-11 md:text-base">→</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Snipes Picks ─────────────────────────────────────────────────── */}
+      <SnipesPicks />
 
       {/* ── Promo Cards Row ──────────────────────────────────────────────── */}
       {sectionVisible('promoCards') && (cms.promoCards || []).length > 0 && (

@@ -9,7 +9,7 @@ html, body, #root {
   height: 100%;
   width: 100%;
   background: #0a0a0a;
-  font-family: 'Geist', sans-serif;
+  font-family: var(--font-body-family);
   overflow: hidden;
 }
 
@@ -42,7 +42,7 @@ html, body, #root {
 }
 
 .nav-logo {
-  font-family: 'Anybody', sans-serif;
+  font-family: var(--font-heading-family);
   font-size: 18px;
   font-weight: 800;
   color: #e4e2e1;
@@ -56,7 +56,7 @@ html, body, #root {
 }
 
 .nav-badge {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-body-family);
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.1em;
@@ -82,7 +82,7 @@ html, body, #root {
   border-radius: 8px;
   padding: 8px 12px;
   color: #e4e2e1;
-  font-family: 'Geist', sans-serif;
+  font-family: var(--font-body-family);
   font-size: 13px;
   outline: none;
   transition: border-color 0.2s;
@@ -102,7 +102,7 @@ html, body, #root {
 }
 
 .nav-section-label {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-body-family);
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -137,7 +137,7 @@ html, body, #root {
   padding: 9px 20px;
   text-decoration: none;
   color: #888;
-  font-family: 'Geist', sans-serif;
+  font-family: var(--font-body-family);
   font-size: 13px;
   font-weight: 400;
   transition: all 0.15s ease;
@@ -175,7 +175,7 @@ html, body, #root {
 
 .nav-link-tag {
   margin-left: auto;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-body-family);
   font-size: 9px;
   color: #444;
   letter-spacing: 0.05em;
@@ -274,7 +274,7 @@ html, body, #root {
 }
 
 .topbar-title {
-  font-family: 'Anybody', sans-serif;
+  font-family: var(--font-heading-family);
   font-size: 14px;
   font-weight: 700;
   color: #e4e2e1;
@@ -287,7 +287,7 @@ html, body, #root {
 }
 
 .topbar-meta {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-body-family);
   font-size: 10px;
   color: #444;
   letter-spacing: 0.08em;
@@ -295,7 +295,7 @@ html, body, #root {
 }
 
 .topbar-pill {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-body-family);
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.1em;
@@ -331,7 +331,7 @@ html, body, #root {
 }
 
 .loading-logo {
-  font-family: 'Anybody', sans-serif;
+  font-family: var(--font-heading-family);
   font-size: 32px;
   font-weight: 800;
   color: #e4e2e1;
@@ -365,7 +365,7 @@ html, body, #root {
 }
 
 .loading-label {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-body-family);
   font-size: 11px;
   letter-spacing: 0.1em;
   color: #444;

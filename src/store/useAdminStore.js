@@ -644,5 +644,45 @@ export const useAdminStore = create(persist(
     addInvoice: (invoice) => set(s => ({ financials: { ...s.financials, invoices: [invoice, ...s.financials.invoices] } })),
     updateTaxStatus: (region, status) => set(s => ({ financials: { ...s.financials, taxReports: s.financials.taxReports.map(t => t.region === region ? { ...t, status } : t) } }))
   }),
-  { name: 'atelier-admin-v9' }
+  {
+    name: 'atelier-admin-v9',
+    version: 4,
+    migrate: persistedState => {
+      const cms = persistedState?.storefrontCMS
+      const promoCards = cms?.promoCards?.map(card => {
+        if (card.label === 'Where dreams meet couture' && card.img === '/images/dress.jpg') return { ...card, img: '/images/bottoms.png' }
+        if (card.label === 'Enchanting styles for every women' && card.img === '/images/knitwear.png') return { ...card, img: '/images/outerwear.png' }
+        return card
+      })
+      const communityImagesFromPreviousUpdate = ['/images/knitwear.png', '/images/dress.jpg', '/images/sneakers.png', '/images/accessories-jewelry.jpg']
+      const shouldRestoreCommunityDefaults = cms?.community?.images?.length === communityImagesFromPreviousUpdate.length && cms.community.images.every((image, index) => image === communityImagesFromPreviousUpdate[index])
+      const imageVariants = {
+        outerwear: ['/images/outerwear.png', '/images/outerwear-parka.jpg', '/images/men-outerwear-moto.jpg', '/images/men-outerwear-blazer.jpg', '/images/men-outerwear-shell.jpg'],
+        knitwear: ['/images/knitwear.png', '/images/men-knitwear-merino.jpg', '/images/men-knitwear-cardigan.jpg', '/images/men-knitwear-quarterzip.jpg'],
+        footwear: ['/images/boots.jpg', '/images/footwear-loafers.jpg', '/images/men-footwear-derby.jpg', '/images/men-footwear-chelsea.jpg', '/images/men-footwear-loafer.jpg'],
+        sneakers: ['/images/sneakers.png', '/images/sneakers-dark.jpg', '/images/sneakers-high-top.jpg', '/images/men-sneakers-white.jpg', '/images/men-sneakers-dark.jpg', '/images/men-sneakers-high.jpg'],
+        accessories: ['/images/accessories.png', '/images/accessories-bag-alt.jpg', '/images/accessories-jewelry.jpg', '/images/accessories-eyewear.jpg', '/images/accessories-watch.jpg'],
+        bottoms: ['/images/bottoms.png', '/images/bottoms-denim.jpg', '/images/picks-pleated-trouser.jpg', '/images/men-bottoms-jeans.jpg', '/images/men-bottoms-cargo.jpg', '/images/men-bottoms-pleated.jpg'],
+        tops: ['/images/tops.png', '/images/printed-tee.jpg', '/images/tops-shirt.jpg', '/images/picks-linen-shirt.jpg', '/images/picks-printed-shirt.jpg', '/images/picks-rust-shirt.jpg', '/images/picks-black-shirt.jpg', '/images/picks-plaid-shirt.jpg', '/images/men-tops-tee.jpg', '/images/men-tops-linen.jpg', '/images/men-tops-plaid.jpg'],
+      }
+      const defaultImageByCategory = { ...Object.fromEntries(Object.keys(imageVariants).map(category => [category, `/images/${category}.png`])), footwear: '/images/sneakers.png' }
+      const products = persistedState.products?.map((product, index) => {
+        if (product.collection !== 'men' || product.images?.[0] !== defaultImageByCategory[product.category]) return product
+        const variants = imageVariants[product.category] || []
+        const seed = Number(product.id) || index
+        return variants.length ? { ...product, images: [variants[Math.abs(seed) % variants.length], ...product.images.slice(1)] } : product
+      })
+      return {
+        ...persistedState,
+        ...(products ? { products } : {}),
+        ...(cms ? {
+          storefrontCMS: {
+            ...cms,
+            ...(promoCards ? { promoCards } : {}),
+            ...(shouldRestoreCommunityDefaults ? { community: { ...cms.community, images: ['/images/outerwear.png', '/images/bottoms.png', '/images/sneakers.png', '/images/knitwear.png'] } } : {}),
+          },
+        } : {}),
+      }
+    },
+  }
 ))

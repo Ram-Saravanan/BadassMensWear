@@ -130,7 +130,7 @@ function CartItem({ item, onRemove, onUpdateQty }) {
   return (
     <div className="flex gap-md p-md glass-panel group hover:border-primary/30 transition-colors">
       {/* Image */}
-      <Link to={`/products/${item.product.slug}`} className="w-20 h-24 bg-surface-container overflow-hidden flex-shrink-0">
+      <Link to={item.product.collectionPath || `/products/${item.product.slug}`} className="w-20 h-24 bg-surface-container overflow-hidden flex-shrink-0">
         <img
           src={item.product.images[0]}
           alt={item.product.name}

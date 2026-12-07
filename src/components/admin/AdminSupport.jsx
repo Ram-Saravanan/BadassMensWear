@@ -67,7 +67,7 @@ export default function AdminSupport() {
       {/* Header & Tabs */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-outline-variant/30 pb-4">
         <div>
-          <h2 className="text-xl font-black uppercase tracking-tighter text-primary">Customer Support Center</h2>
+          <h2 className="text-xl font-bold uppercase tracking-tighter text-primary">Customer Support Center</h2>
           <p className="text-xs text-on-surface-variant font-medium mt-1">Manage tickets, live chats, knowledge base, and agent performance</p>
         </div>
         <div className="flex gap-3">

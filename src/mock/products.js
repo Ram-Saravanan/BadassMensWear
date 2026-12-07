@@ -13,15 +13,52 @@ const IMGS = {
   tops:       '/images/tops.png',
 }
 
-// Images grouped by category — ensures correct images per product type
+// Keep the general catalog imagery intact; men's collection products use a
+// varied male-only photo pool so a filtered row does not repeat the same shot.
 const CAT_IMGS = {
-  outerwear:   [IMGS.outerwear],
-  knitwear:    [IMGS.knitwear],
-  footwear:    [IMGS.sneakers],
-  sneakers:    [IMGS.sneakers],
-  accessories: [IMGS.accessories],
-  bottoms:     [IMGS.bottoms],
-  tops:        [IMGS.tops],
+  outerwear: [IMGS.outerwear], knitwear: [IMGS.knitwear], footwear: [IMGS.sneakers],
+  sneakers: [IMGS.sneakers], accessories: [IMGS.accessories], bottoms: [IMGS.bottoms], tops: [IMGS.tops],
+}
+
+const MEN_CAT_IMGS = {
+  outerwear: [IMGS.outerwear, '/images/outerwear-parka.jpg', '/images/men-outerwear-moto.jpg', '/images/men-outerwear-blazer.jpg', '/images/men-outerwear-shell.jpg'],
+  knitwear: [IMGS.knitwear, '/images/men-knitwear-merino.jpg', '/images/men-knitwear-cardigan.jpg', '/images/men-knitwear-quarterzip.jpg'],
+  footwear: ['/images/boots.jpg', '/images/footwear-loafers.jpg', '/images/men-footwear-derby.jpg', '/images/men-footwear-chelsea.jpg', '/images/men-footwear-loafer.jpg'],
+  sneakers: [IMGS.sneakers, '/images/sneakers-dark.jpg', '/images/sneakers-high-top.jpg', '/images/men-sneakers-white.jpg', '/images/men-sneakers-dark.jpg', '/images/men-sneakers-high.jpg'],
+  accessories: [IMGS.accessories, '/images/accessories-bag-alt.jpg', '/images/accessories-jewelry.jpg', '/images/accessories-eyewear.jpg', '/images/accessories-watch.jpg'],
+  bottoms: [IMGS.bottoms, '/images/bottoms-denim.jpg', '/images/picks-pleated-trouser.jpg', '/images/men-bottoms-jeans.jpg', '/images/men-bottoms-cargo.jpg', '/images/men-bottoms-pleated.jpg'],
+  tops: [IMGS.tops, '/images/printed-tee.jpg', '/images/tops-shirt.jpg', '/images/picks-linen-shirt.jpg', '/images/picks-printed-shirt.jpg', '/images/picks-rust-shirt.jpg', '/images/picks-black-shirt.jpg', '/images/picks-plaid-shirt.jpg', '/images/men-tops-tee.jpg', '/images/men-tops-linen.jpg', '/images/men-tops-plaid.jpg'],
+}
+
+const MEN_PRODUCT_NAMES = {
+  outerwear: ['Metropolis Oversized Parka', 'Noir Moto Jacket', 'Structured Blazer', 'Field Technical Parka', 'Oversized Wool Topcoat', 'Urban Shell Parka', 'Tactical Layer Jacket', 'Chrome Wind Shell'],
+  knitwear: ['Merino Ribbed Sweater', 'Core Heavyweight Hoodie', 'Winter Tech Fleece', 'Oversized Cable-Knit', 'Thermal Half-Zip', 'Fisherman Chunky Knit', 'Reverse Weave Hoodie'],
+  footwear: ['Apex Terrain Boot', 'Noir Chelsea Boot', 'Platform Derby', 'Lug Sole Loafer', 'Tactical Combat Boot', 'Chunky Derby Shoe', 'Suede Chukka Boot'],
+  sneakers: ['Osseous Runner', 'Street Sneaker V2', 'Lunar Trail Sneaker', 'High-Top Canvas', 'Tech Knit Runner', 'Archive Vintage Trainer', 'Triple Black Sneaker'],
+  accessories: ['Transit Sling Bag', 'Module Rig v1', 'Chrome Spectrum Eyewear', 'Steel Tempo Watch', 'Structured Tote Bag', 'Utility Belt', 'Tech Backpack'],
+  bottoms: ['Modular Cargo Pants', 'Tailored Pleated Trousers', 'Raw Selvedge Denim', 'Wide Leg Trousers', 'Track Pants Classic', 'Jogger Sweat Pants', 'Parachute Cargo Pants'],
+  tops: ['Linen Vertical-Stripe Shirt', 'Basic Heavyweight Tee', 'Plaid Check Shirt', 'Graphic Print Tee', 'Solid Full Sleeve Shirt', 'Oxford Button-Down', 'Oversized Pocket Tee'],
+}
+
+const getProductImage = (category, variant, collection, name) => {
+  if (collection !== 'men') return CAT_IMGS[category][0]
+  let variants = MEN_CAT_IMGS[category] || CAT_IMGS[category]
+  if (category === 'outerwear' && /parka/i.test(name)) variants = ['/images/outerwear-parka.jpg', '/images/men-outerwear-shell.jpg']
+  else if (category === 'outerwear' && /moto/i.test(name)) variants = ['/images/men-outerwear-moto.jpg']
+  else if (category === 'outerwear' && /blazer/i.test(name)) variants = ['/images/men-outerwear-blazer.jpg']
+  if (category === 'footwear' && /chelsea/i.test(name)) variants = ['/images/men-footwear-chelsea.jpg']
+  else if (category === 'footwear' && /derby/i.test(name)) variants = ['/images/men-footwear-derby.jpg']
+  else if (category === 'footwear' && /loafer/i.test(name)) variants = ['/images/men-footwear-loafer.jpg']
+  else if (category === 'footwear' && /boot|chukka/i.test(name)) variants = ['/images/boots.jpg']
+  if (category === 'accessories' && /eyewear|shades/.test(name)) variants = ['/images/accessories-eyewear.jpg']
+  else if (category === 'accessories' && /sling|rig|tote|backpack/.test(name)) variants = [IMGS.accessories, '/images/accessories-bag-alt.jpg']
+  if (category === 'bottoms' && /cargo/.test(name)) variants = [IMGS.bottoms, '/images/men-bottoms-cargo.jpg']
+  else if (category === 'bottoms' && /denim/.test(name)) variants = ['/images/bottoms-denim.jpg', '/images/men-bottoms-jeans.jpg']
+  else if (category === 'bottoms') variants = ['/images/men-bottoms-pleated.jpg', '/images/picks-pleated-trouser.jpg']
+  if (category === 'tops' && /plaid/i.test(name)) variants = ['/images/men-tops-plaid.jpg', '/images/picks-plaid-shirt.jpg']
+  else if (category === 'tops' && /tee/i.test(name)) variants = ['/images/men-tops-tee.jpg', '/images/printed-tee.jpg']
+  else if (category === 'tops' && /shirt/i.test(name)) variants = ['/images/men-tops-linen.jpg', '/images/tops-shirt.jpg', '/images/picks-linen-shirt.jpg', '/images/picks-rust-shirt.jpg', '/images/picks-black-shirt.jpg']
+  return variants[Math.abs(variant) % variants.length]
 }
 
 // Curated product name pools for each category — no generic names
@@ -180,17 +217,15 @@ const generateProducts = () => {
   const products = []
   _idCounter = 1
 
-  COLLECTIONS.forEach(col => {
+  COLLECTIONS.forEach((col, collectionIndex) => {
     const categories = Object.keys(CAT_IMGS)
     
     for (let i = 0; i < 24; i++) {
       const cat = categories[i % categories.length]
-      const catImages = CAT_IMGS[cat]
-      const img = catImages[_idCounter % catImages.length]
-
       // Use curated real names — cycle through the pool
-      const namePool = PRODUCT_NAMES[cat]
-      const name = namePool[i % namePool.length]
+      const namePool = col === 'men' ? MEN_PRODUCT_NAMES[cat] : PRODUCT_NAMES[cat]
+      const name = namePool[col === 'men' ? Math.floor(i / categories.length) % namePool.length : i % namePool.length]
+      const img = getProductImage(cat, _idCounter + collectionIndex, col, name)
 
       const basePrice = Math.round((Math.random() * 700 + 80) / 10) * 10
       const isSale = col === 'sale' || (i % 5 === 0 && col !== 'new-arrivals')

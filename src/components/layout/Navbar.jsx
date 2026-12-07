@@ -52,8 +52,8 @@ export default function Navbar() {
           initial={{ y: -80, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className={`max-w-[1440px] mx-auto flex items-center justify-between gap-4
-            bg-white rounded-full px-4 py-3 transition-all duration-300
+          className={`max-w-[1240px] mx-auto flex items-center justify-between gap-4
+            bg-white rounded-full px-5 py-[18px] md:px-7 md:py-5 transition-all duration-300
             ${scrolled 
               ? 'funky-nav-glow border border-[#EAEAEA]' 
               : 'shadow-[0_2px_16px_rgba(0,0,0,0.06)] border border-[#F0F0F0]'
@@ -91,7 +91,7 @@ export default function Navbar() {
               >
                 <Link
                   to={nav.url}
-                  className={`px-4 py-2 rounded-full text-[13px] font-medium transition-all duration-200 flex items-center gap-1
+                  className={`px-3.5 py-3 rounded-full text-[13px] font-medium transition-all duration-200 flex items-center gap-1
                     ${activeMenu === nav.label 
                       ? 'bg-funky-gradient text-white glow-funky' 
                       : 'text-[#666666] hover:text-[#111111] nav-link-funky'

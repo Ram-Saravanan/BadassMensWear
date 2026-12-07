@@ -41,7 +41,7 @@ export default function AdminStorefront() {
       {/* CMS Header & Tabs */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-outline-variant/30 pb-4">
         <div>
-          <h2 className="text-xl font-black uppercase tracking-tighter text-primary">Website Management</h2>
+          <h2 className="text-xl font-bold uppercase tracking-tighter text-primary">Website Management</h2>
           <p className="text-xs text-on-surface-variant font-medium mt-1">Manage themes, navigation, content, and SEO</p>
         </div>
         <div className="flex gap-3">
@@ -309,7 +309,7 @@ export default function AdminStorefront() {
             <div className="flex-1 bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-4 flex items-start justify-center overflow-hidden">
               <div
                 className={`bg-white shadow-2xl overflow-hidden flex flex-col transition-all duration-500 ${previewMode === 'mobile' ? 'w-[375px]' : 'w-full'}`}
-                style={{ fontFamily: cmsState.theme.font, maxHeight: 620, borderRadius: 16 }}
+                style={{ fontFamily: 'var(--font-body-family)', maxHeight: 620, borderRadius: 16 }}
               >
                 {/* Announcement Bar */}
                 {cmsState.announcement?.active && (
@@ -995,8 +995,8 @@ export default function AdminStorefront() {
               <p className="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-3">Google Search Preview</p>
               <div className="space-y-1">
                 <div className="text-[11px] text-[#202124] truncate">https://www.atelier-store.com</div>
-                <div className="text-[18px] text-[#1a0dab] hover:underline cursor-pointer truncate" style={{ fontFamily: 'arial, sans-serif' }}>{cmsState.seo.metaTitle}</div>
-                <div className="text-[13px] text-[#4d5156] line-clamp-2" style={{ fontFamily: 'arial, sans-serif' }}>{cmsState.seo.metaDescription}</div>
+                <div className="text-[18px] text-[#1a0dab] hover:underline cursor-pointer truncate" style={{ fontFamily: 'var(--font-body-family)' }}>{cmsState.seo.metaTitle}</div>
+                <div className="text-[13px] text-[#4d5156] line-clamp-2" style={{ fontFamily: 'var(--font-body-family)' }}>{cmsState.seo.metaDescription}</div>
               </div>
             </div>
             
