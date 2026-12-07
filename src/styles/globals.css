@@ -396,6 +396,22 @@ h1.hero-title, h1.hero-title span {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .2 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(135deg, #5a3a22, #2f1d10 55%, #4a2f1b);
   box-shadow: inset 0 0 0 2px rgba(255,255,255,.18), inset 0 0 30px rgba(0,0,0,.5), 0 30px 50px -20px rgba(0,0,0,.55);
 }
+/* Open-book cues, two-page layout only: thick page stacks on both sides and a deep spine. */
+.open-book { position: relative; width: fit-content; margin-inline: auto; }
+.open-book::before {
+  content: ''; position: absolute; inset: 18px 4px; pointer-events: none;
+  --edges: repeating-linear-gradient(90deg, #f4f2ec 0 2px, #a9a59b 2px 3px);
+  background: var(--edges) left / 14px 100% no-repeat, var(--edges) right / 14px 100% no-repeat;
+}
+/* The spine shading is part of each page, so it bends with a turning page instead of lying on top of it. */
+:is(.open-book, .inside) .paper::after { content: ''; position: absolute; top: 0; bottom: 0; width: 70px; pointer-events: none; }
+:is(.open-book, .inside) .paper-left::after { right: 0; background: linear-gradient(270deg, rgba(0,0,0,.4), rgba(0,0,0,.14) 12px, rgba(0,0,0,.05) 40px, transparent); }
+:is(.open-book, .inside) .paper-right::after { left: 0; background: linear-gradient(90deg, rgba(0,0,0,.4), rgba(255,255,255,.35) 7px, rgba(0,0,0,.14) 22px, transparent); }
+/* The closed front cover, lying over the right-hand page until it swings open. */
+.front-cover { position: absolute; top: 0; bottom: 0; left: 50%; width: 50%; z-index: 10; transform-style: preserve-3d; transform-origin: left center; cursor: pointer; }
+.front-cover > * { position: absolute; inset: 0; border-radius: 4px 12px 12px 4px; backface-visibility: hidden; }
+.front-cover .front { box-shadow: inset 18px 0 22px -8px rgba(0,0,0,.65), 0 30px 50px -20px rgba(0,0,0,.55); border-radius: 4px 12px 12px 4px; }
+.front-cover .inside { transform: rotateY(180deg); border: solid #3d2616; border-width: 18px 0 18px 18px; border-radius: 12px 4px 4px 12px; }
 .paper { position: relative; isolation: isolate; }
 /* The sheet is a separate layer, so the torn-edge filter never blurs text or photos. */
 .paper::before {
@@ -434,13 +450,9 @@ h1.hero-title, h1.hero-title span {
 /* Soften the right edge where the narrower sale photo ends. */
 @media (min-width: 768px) { .sale-art { mask-image: linear-gradient(to right, #000 72%, transparent); } }
 
-/* Brand name only: the wide cut of Archivo. */
-.font-brand { font-family: 'Archivo', sans-serif; font-stretch: 125%; }
+/* Brand name only. Azonix has one weight, so the browser thickens it for bold. */
+@font-face { font-family: 'Azonix'; src: url('/fonts/Azonix.otf') format('opentype'); font-display: swap; }
+.font-brand { font-family: 'Azonix', sans-serif; font-weight: 700; }
 
 
 
-/* Footer name: photos slide sideways while hovered. */
-.footer-drift { animation: footer-drift 14s linear infinite paused; }
-a:hover .footer-drift, a:focus-visible .footer-drift { animation-play-state: running; }
-@keyframes footer-drift { to { transform: translateX(-1000px); } }
-@media (prefers-reduced-motion: reduce) { .footer-drift { animation: none; } }

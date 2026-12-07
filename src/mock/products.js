@@ -46,9 +46,9 @@ const CATALOG = [
   ['Brown Square Sunglasses', 'accessories/sunglasses', 3, 'accessories', 699, 999, 'Brown', ''],
   ['Black Braided Belt', 'accessories/braided-belt', 3, 'accessories', 499, 0, 'Black', ''],
   ['Olive Tote Bag', 'accessories/olive-tote', 3, 'accessories', 1299, 0, 'Olive', ''],
-  ['Strike Eau de Parfum', 'perfume/strike', 3, 'accessories', 899, 0, 'Blue', 'perfume'],
-  ['Sinful Eau de Parfum', 'perfume/sinful', 2, 'accessories', 799, 999, 'Amber', 'perfume'],
   ['No Saint Eau de Parfum Duo', 'perfume/no-saint', 2, 'accessories', 1299, 1899, 'Black', 'perfume'],
+  ['Sinful Eau de Parfum', 'perfume/sinful', 2, 'accessories', 799, 999, 'Amber', 'perfume'],
+  ['Strike Eau de Parfum', 'perfume/strike', 3, 'accessories', 899, 0, 'Blue', 'perfume'],
 ]
 
 export const PRODUCTS = CATALOG.map(([name, photo, photos, category, price, was, color, tags, flag], index) => {

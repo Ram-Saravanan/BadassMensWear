@@ -5,9 +5,9 @@ import BadassLetters from './BadassLetters'
 export default function Wordmark({ className = '' }) {
   return (
     <span className={`block w-fit leading-none ${className}`}>
-      <svg role="img" aria-label="Badass Menswear" viewBox="0 0 503 116" fill="currentColor" className="block w-[4em] overflow-visible">
+      <svg role="img" aria-label="Badass Menswear" viewBox="0 0 503 132" fill="currentColor" className="block w-[4em] overflow-visible">
         <BadassLetters />
-        <text x="0" y="115" textLength="503" fontSize="46" fontWeight="500" className="font-brand">MENSWEAR</text>
+        <text x="251.5" y="131" textAnchor="middle" textLength="430" fontSize="54" fontWeight="500" fontFamily="Inter, sans-serif">MENSWEAR</text>
       </svg>
     </span>
   )
