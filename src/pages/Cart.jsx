@@ -1,9 +1,8 @@
 import { useState, useEffect } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import useCartStore from '../store/useCartStore'
 import { api } from '../services/api'
 import { formatPrice } from '../utils'
-import { COUPON_CODES } from '../constants'
 import toast from 'react-hot-toast'
 
 const TOAST_STYLE = {
@@ -14,15 +13,11 @@ const STEPS = ['Cart', 'Address', 'Payment', 'Review']
 
 export default function CartPage() {
   const { items, removeItem, updateQuantity, coupon, applyCoupon, removeCoupon,
-    getSubtotal, getDiscount, getShipping, getTax, getTotal, getItemCount, clearCart } = useCartStore()
-  const navigate = useNavigate()
+    getSubtotal, getDiscount, getShipping, getTax, getTotal, getItemCount } = useCartStore()
 
   const [step, setStep] = useState(0)
   const [couponCode, setCouponCode] = useState('')
-  const [orderPlaced, setOrderPlaced] = useState(false)
-  const [address, setAddress] = useState({ name: '', email: '', street: '', city: '', postal: '', country: 'US' })
-  const [payMethod, setPayMethod] = useState('card')
-  const [card, setCard] = useState({ number: '', expiry: '', cvv: '', name: '' })
+  const [address, setAddress] = useState({ name: '', email: '', street: '', city: '', postal: '', country: 'IN' })
 
   const subtotal = getSubtotal()
   const discount = getDiscount()
@@ -40,35 +35,6 @@ export default function CartPage() {
     const result = applyCoupon(couponCode)
     toast[result.success ? 'success' : 'error'](result.message, TOAST_STYLE)
     if (result.success) setCouponCode('')
-  }
-
-  const handlePlaceOrder = () => {
-    clearCart()
-    setOrderPlaced(true)
-  }
-
-  // ── Success Screen ──────────────────────────────────────────────────────
-  if (orderPlaced) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F5F5F5]">
-        <div className="bg-white text-center p-12 max-w-lg w-full mx-4" style={{ borderRadius: 32 }}>
-          <div className="w-20 h-20 bg-[#111111] rounded-full mx-auto mb-6 flex items-center justify-center animate-fade-in">
-            <span className="material-symbols-outlined text-white" style={{ fontSize: 36, fontVariationSettings: "'FILL' 1" }}>check</span>
-          </div>
-          <h2 className="text-[26px] font-semibold text-[#111111] mb-3">Order Confirmed</h2>
-          <p className="text-[14px] text-[#666666] mb-8">
-            Your ATELIER pieces are being prepared. Check your email for details.
-          </p>
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center bg-[#111111] text-white text-[12px] font-semibold px-8 py-3.5 hover:opacity-80 transition-opacity"
-            style={{ borderRadius: 9999 }}
-          >
-            Return to Home
-          </Link>
-        </div>
-      </div>
-    )
   }
 
   return (
@@ -255,35 +221,14 @@ export default function CartPage() {
                 Back to Address
               </button>
               <h2 className="text-[22px] font-semibold text-[#111111] uppercase mb-6">Payment Method</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
-                {[
-                  { id: 'card', label: 'Credit Card', icon: 'credit_card' },
-                  { id: 'upi', label: 'UPI / Razorpay', icon: 'payments' },
-                  { id: 'apple', label: 'Apple Pay', icon: 'apple' },
-                ].map(m => (
-                  <button
-                    key={m.id}
-                    onClick={() => setPayMethod(m.id)}
-                    className={`flex flex-col items-center justify-center gap-2 p-5 border-2 transition-all group
-                      ${payMethod === m.id ? 'border-[#111111] bg-[#111111]/5' : 'border-[#EAEAEA] hover:border-[#CCCCCC] bg-[#F9F9F9]'}`}
-                    style={{ borderRadius: 16 }}
-                  >
-                    <span className={`material-symbols-outlined ${payMethod === m.id ? 'text-[#111111]' : 'text-[#999999]'}`} style={{ fontSize: 28 }}>{m.icon}</span>
-                    <span className="text-[11px] font-semibold uppercase tracking-wide text-[#111111]">{m.label}</span>
-                  </button>
-                ))}
-              </div>
-              <div className="p-5 bg-[#F9F9F9] space-y-3" style={{ borderRadius: 16 }}>
-                <div className="flex justify-between items-center mb-2">
-                  <span className="text-[11px] font-semibold text-[#999999] uppercase tracking-wide">Secure Encrypted Checkout</span>
-                  <span className="material-symbols-outlined text-[#999999]" style={{ fontSize: 18 }}>lock</span>
+              <div className="p-5 bg-[#F9F9F9]" style={{ borderRadius: 16 }}>
+                <div className="flex items-start gap-3">
+                  <span className="material-symbols-outlined text-[#777777]" style={{ fontSize: 20 }}>info</span>
+                  <div>
+                    <p className="text-[12px] font-semibold text-[#111111]">Secure checkout is being set up</p>
+                    <p className="text-[12px] text-[#666666] mt-1">Payments are not connected yet. This website will not ask for or store card details.</p>
+                  </div>
                 </div>
-                <input placeholder="Card number" className="input-ghost" />
-                <div className="grid grid-cols-2 gap-3">
-                  <input placeholder="MM/YY" className="input-ghost" />
-                  <input placeholder="CVV" className="input-ghost" type="password" />
-                </div>
-                <input placeholder="Cardholder name" className="input-ghost" />
               </div>
             </div>
           )}
@@ -343,22 +288,17 @@ export default function CartPage() {
                 </button>
               ) : (
                 <button
-                  onClick={handlePlaceOrder}
-                  className="w-full bg-emerald-600 text-white py-4 text-[12px] font-semibold hover:bg-emerald-700 transition-colors uppercase tracking-wider"
+                  disabled
+                  className="w-full bg-[#777777] text-white py-4 text-[12px] font-semibold cursor-not-allowed uppercase tracking-wider"
                   style={{ borderRadius: 9999 }}
                 >
-                  Complete Payment
+                  Checkout Not Available Yet
                 </button>
               )
             )}
 
             <div className="mt-4 text-center">
-              <p className="text-[10px] text-[#999999] uppercase tracking-wide mb-2">Secure 256-bit SSL Payment</p>
-              <div className="flex justify-center gap-4 text-[#CCCCCC]">
-                <span className="material-symbols-outlined" style={{ fontSize: 16 }}>lock</span>
-                <span className="material-symbols-outlined" style={{ fontSize: 16 }}>verified_user</span>
-                <span className="material-symbols-outlined" style={{ fontSize: 16 }}>shield</span>
-              </div>
+              <p className="text-[10px] text-[#777777] uppercase tracking-wide">No order has been placed or payment taken.</p>
             </div>
           </div>
         </aside>

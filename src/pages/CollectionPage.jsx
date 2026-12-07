@@ -39,11 +39,12 @@ async function getProducts(slug) {
     case 'accessories': return api.getProductsByCategory('accessories')
     case 'footwear': return api.getProductsByCategory('footwear')
     case 'sneakers': return api.getProductsByCategory('sneakers')
-    default:
+    default: {
       const all = await api.getProducts()
       if (slug === 'women') return all.filter(p => p.category === 'tops' || p.tags?.includes('women'))
       if (slug === 'men') return all.filter(p => p.category === 'bottoms' || p.tags?.includes('men') || p.collection === 'men')
       return all.filter(p => p.collection === slug || p.category === slug || p.tags?.includes(slug))
+    }
   }
 }
 

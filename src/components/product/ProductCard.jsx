@@ -10,7 +10,6 @@ import PropTypes from 'prop-types'
 export default function ProductCard({ product, className, index = 0 }) {
   const [isLoading, setIsLoading] = useState(false)
   const [imgLoaded, setImgLoaded] = useState(false)
-  const [imgError, setImgError] = useState(false)
   const [hovering, setHovering] = useState(false)
   const imgRef = useRef(null)
   const addItem = useCartStore(s => s.addItem)
@@ -67,7 +66,7 @@ export default function ProductCard({ product, className, index = 0 }) {
             src={product.images[0]}
             alt={product.name}
             onLoad={() => setImgLoaded(true)}
-            onError={() => { setImgLoaded(true); setImgError(true) }}
+            onError={() => setImgLoaded(true)}
             className={cn(
               'img-primary absolute inset-0 w-full h-full object-cover',
               imgLoaded ? 'opacity-100' : 'opacity-0'

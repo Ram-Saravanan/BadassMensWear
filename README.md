@@ -30,6 +30,7 @@ Editorial aesthetics. AI-driven curation. Zero compromise.
 - [Admin Panel](#-admin-panel)
 - [Getting Started](#-getting-started)
 - [Scripts](#-scripts)
+- [Deployment](#-deployment)
 - [Environment Variables](#-environment-variables)
 - [Contributing](#-contributing)
 
@@ -37,7 +38,13 @@ Editorial aesthetics. AI-driven curation. Zero compromise.
 
 ## 🎯 Overview
 
-**ATELIER** is a full-featured, production-grade e-commerce storefront for a luxury streetwear brand. It is built entirely with React and a modern JavaScript toolchain — featuring a blazing-fast Vite build, fluid Framer Motion page transitions, a fully persistent cart and wishlist powered by Zustand, and a complete admin panel with analytics dashboards.
+**ATELIER** is a storefront prototype for a luxury streetwear brand. It is built with React and Vite, with a local product catalog, browser-persisted cart and wishlist, and demo admin screens.
+
+> **Production status:** The current app is a frontend demo. Authentication, checkout, orders, inventory, admin access, and analytics are not backed by trusted server services. Do not accept payments or treat the admin screens as secured until a real commerce backend and server-side authorization are connected.
+
+See [PRODUCTION_IMPLEMENTATION_MAP.md](PRODUCTION_IMPLEMENTATION_MAP.md) for the site map, customer and merchant journeys, recommended architecture, implementation phases, and verification gates.
+
+The first Supabase backend foundation is in place for admin authentication and database security policies. Setup instructions are in [SUPABASE_BACKEND_SETUP.md](backend_documentation/SUPABASE_BACKEND_SETUP.md). Existing admin records and most storefront data are still browser-local demo data until their modules are migrated.
 
 The design philosophy is editorial and premium: dark surfaces, precise typography, animated micro-interactions, and a product catalog that scales dynamically across 20+ collections and 7 categories.
 
@@ -388,6 +395,18 @@ npm run dev
 
 The app will be available at **[http://localhost:5173](http://localhost:5173)**
 
+## 🚢 Deployment
+
+The included Docker image builds the Vite app and serves the static site with Nginx. It supports React Router deep links, sets basic browser security headers, and caches fingerprinted build assets.
+
+```bash
+docker compose up --build -d
+```
+
+Open **http://localhost:8080**. To stop it, run `docker compose down`. Put the container behind a managed HTTPS reverse proxy or load balancer before exposing it publicly.
+
+This deploys the **demo frontend only**. It does not provide a production commerce backend. Do not enable real orders or payments until authentication, server-side admin authorization, inventory, order persistence, and payment verification are implemented. Frontend environment variables are public and must never contain secrets.
+
 ---
 
 ## 📜 Scripts
@@ -403,16 +422,7 @@ The app will be available at **[http://localhost:5173](http://localhost:5173)**
 
 ## 🌿 Environment Variables
 
-No environment variables are required to run this project locally. The app runs entirely on mock data.
-
-If connecting to a live backend in future, you would add:
-
-```env
-# .env.local
-VITE_API_URL=https://your-api.com
-VITE_STRIPE_PUBLIC_KEY=pk_live_...
-VITE_CLOUDINARY_CLOUD=your-cloud-name
-```
+No environment variables are currently required. The app uses mock data and browser storage; backend credentials and payment secrets must be held by server-side services, never `VITE_*` variables.
 
 ---
 

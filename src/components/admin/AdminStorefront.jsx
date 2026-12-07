@@ -492,7 +492,7 @@ export default function AdminStorefront() {
               </div>
             </div>
             <div className="space-y-2">
-              {(cmsState.tickerItems || []).map((item, idx) => (
+              {(cmsState.tickerItems || []).map(item => (
                 <div key={item.id} className="flex items-center gap-3 p-2 border border-outline-variant/20 bg-surface-container-lowest/50" style={{ borderRadius: 8 }}>
                   <div className="relative flex-shrink-0">
                     <input type="checkbox" className="sr-only" id={`ticker-${item.id}`} checked={item.active} onChange={e => updateCMS('tickerItems', cmsState.tickerItems.map(t => t.id === item.id ? {...t, active: e.target.checked} : t))} />

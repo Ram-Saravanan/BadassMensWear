@@ -46,8 +46,6 @@ export default function SearchOverlay() {
     return () => window.removeEventListener('keydown', onKey)
   }, [closeSearch, activeIdx, results, navigate])
 
-  useEffect(() => setActiveIdx(-1), [query])
-
   const handleSearch = (term) => {
     if (!term.trim()) return
     addRecentSearch(term)

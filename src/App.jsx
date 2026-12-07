@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, useLocation, Navigate, Link } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
 import { Suspense, lazy } from 'react'
 import { AnimatePresence } from 'framer-motion'
@@ -18,6 +18,7 @@ const CollectionPage    = lazy(() => import('./pages/CollectionPage'))
 const ProductsPage      = lazy(() => import('./pages/Products'))
 const Dashboard         = lazy(() => import('./pages/Dashboard'))
 const AdminPage         = lazy(() => import('./pages/Admin'))
+const AdminAccessGate   = lazy(() => import('./components/admin/AdminAccessGate'))
 const AdminOverview     = lazy(() => import('./components/admin/AdminOverview'))
 const AdminProducts     = lazy(() => import('./components/admin/AdminProducts'))
 const AdminOrders       = lazy(() => import('./components/admin/AdminOrders'))
@@ -38,7 +39,7 @@ function PageLoader() {
   return (
     <div className="min-h-[70vh] flex items-center justify-center">
       <div className="flex flex-col items-center gap-3">
-        <p className="font-black text-2xl tracking-tighter text-primary animate-pulse">ATELIER</p>
+        <p className="font-black text-2xl tracking-tighter text-primary animate-pulse">BadAss</p>
         <div className="flex gap-1">
           {[0, 1, 2].map(i => (
             <div key={i} className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" style={{ animationDelay: `${i * 0.15}s` }} />
@@ -48,7 +49,6 @@ function PageLoader() {
     </div>
   )
 }
-
 // ── Wrap a page with Suspense + PageTransition ────────────────────────
 function P({ children }) {
   return (
@@ -72,19 +72,21 @@ function AnimatedRoutes() {
         <Route path="/auth/forgot-password" element={<P><ForgotPage /></P>} />
 
         {/* Admin — full-screen, no main layout */}
-        <Route path="/admin" element={<Suspense fallback={<PageLoader />}><AdminPage /></Suspense>}>
-          <Route index element={<Navigate to="overview" replace />} />
-          <Route path="overview" element={<Suspense fallback={<PageLoader />}><AdminOverview /></Suspense>} />
-          <Route path="products" element={<Suspense fallback={<PageLoader />}><AdminProducts /></Suspense>} />
-          <Route path="orders" element={<Suspense fallback={<PageLoader />}><AdminOrders /></Suspense>} />
-          <Route path="customers" element={<Suspense fallback={<PageLoader />}><AdminCustomers /></Suspense>} />
-          <Route path="analytics" element={<Suspense fallback={<PageLoader />}><AdminAnalytics /></Suspense>} />
-          <Route path="marketing" element={<Suspense fallback={<PageLoader />}><AdminMarketing /></Suspense>} />
-          <Route path="storefront" element={<Suspense fallback={<PageLoader />}><AdminStorefront /></Suspense>} />
-          <Route path="inventory" element={<Suspense fallback={<PageLoader />}><AdminInventory /></Suspense>} />
-          <Route path="support" element={<Suspense fallback={<PageLoader />}><AdminSupport /></Suspense>} />
-          <Route path="financials" element={<Suspense fallback={<PageLoader />}><AdminFinancials /></Suspense>} />
-          <Route path="settings" element={<Suspense fallback={<PageLoader />}><AdminSettings /></Suspense>} />
+        <Route path="/admin" element={<Suspense fallback={<PageLoader />}><AdminAccessGate /></Suspense>}>
+          <Route element={<Suspense fallback={<PageLoader />}><AdminPage /></Suspense>}>
+            <Route index element={<Navigate to="overview" replace />} />
+            <Route path="overview" element={<Suspense fallback={<PageLoader />}><AdminOverview /></Suspense>} />
+            <Route path="products" element={<Suspense fallback={<PageLoader />}><AdminProducts /></Suspense>} />
+            <Route path="orders" element={<Suspense fallback={<PageLoader />}><AdminOrders /></Suspense>} />
+            <Route path="customers" element={<Suspense fallback={<PageLoader />}><AdminCustomers /></Suspense>} />
+            <Route path="analytics" element={<Suspense fallback={<PageLoader />}><AdminAnalytics /></Suspense>} />
+            <Route path="marketing" element={<Suspense fallback={<PageLoader />}><AdminMarketing /></Suspense>} />
+            <Route path="storefront" element={<Suspense fallback={<PageLoader />}><AdminStorefront /></Suspense>} />
+            <Route path="inventory" element={<Suspense fallback={<PageLoader />}><AdminInventory /></Suspense>} />
+            <Route path="support" element={<Suspense fallback={<PageLoader />}><AdminSupport /></Suspense>} />
+            <Route path="financials" element={<Suspense fallback={<PageLoader />}><AdminFinancials /></Suspense>} />
+            <Route path="settings" element={<Suspense fallback={<PageLoader />}><AdminSettings /></Suspense>} />
+          </Route>
         </Route>
 
         {/* Main store layout */}
@@ -126,7 +128,6 @@ export default function App() {
         }}
       />
       <AnimatedRoutes />
-      <AdminDemoBanner />
     </BrowserRouter>
   )
 }
@@ -136,25 +137,10 @@ function NotFound() {
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-8">
       <p className="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-4">Page Not Found</p>
       <h1 className="text-8xl font-black text-primary tracking-tighter mb-6">404</h1>
-      <p className="text-on-surface-variant mb-8 max-w-xs">This page doesn't exist in the ATELIER archive.</p>
+      <p className="text-on-surface-variant mb-8 max-w-xs">This page doesn't exist in the BadAss archive.</p>
       <a href="/" className="bg-primary text-on-primary px-8 py-3 text-xs font-bold uppercase tracking-widest hover:bg-secondary transition-colors inline-block">
         Return Home
       </a>
     </div>
-  )
-}
-
-function AdminDemoBanner() {
-  const location = useLocation()
-  if (location.pathname.startsWith('/admin')) return null
-  
-  return (
-    <Link 
-      to="/admin"
-      className="fixed bottom-6 right-6 z-50 bg-red-600 text-white px-6 py-3 font-bold uppercase tracking-widest text-xs shadow-[0_10px_30px_rgba(220,38,38,0.4)] hover:bg-red-700 transition-colors flex items-center gap-2 animate-bounce rounded-sm border-2 border-white"
-    >
-      <span className="material-symbols-outlined text-lg">admin_panel_settings</span>
-      Admin Panel Demo
-    </Link>
   )
 }

@@ -75,7 +75,7 @@ export default function Navbar() {
                 <span className="text-white text-[10px] font-bold uppercase">A</span>
               </div>
               <span className="hidden md:block font-semibold text-[15px] text-[#111111] tracking-tight">
-                ATELIER
+                BadAss
               </span>
             </Link>
           </div>
@@ -119,14 +119,6 @@ export default function Navbar() {
 
           {/* Right: Search + Icons */}
           <div className="flex items-center gap-2 flex-shrink-0">
-            {/* Admin Demo quick access */}
-            <Link
-              to="/admin"
-              className="hidden md:flex items-center gap-1.5 bg-funky-gradient text-white text-[11px] font-semibold px-3 py-1.5 rounded-full hover:opacity-80 transition-opacity whitespace-nowrap glow-funky"
-            >
-              Admin
-            </Link>
-
             <button
               onClick={openSearch}
               className="p-2 hover:bg-[#F5F5F5] rounded-full transition-colors"
@@ -254,7 +246,7 @@ function MobileMenu({ open, onClose, cartCount, wishCount, openSearch, openCart,
                 <div className="w-8 h-8 bg-[#111111] rounded-full flex items-center justify-center">
                   <span className="text-white text-[10px] font-bold uppercase">A</span>
                 </div>
-                <span className="font-semibold text-[15px] text-[#111111]">ATELIER</span>
+                <span className="font-semibold text-[15px] text-[#111111]">BadAss</span>
               </Link>
               <button
                 onClick={onClose}
@@ -315,16 +307,6 @@ function MobileMenu({ open, onClose, cartCount, wishCount, openSearch, openCart,
               ))}
             </div>
 
-            {/* Admin link */}
-            <div className="mt-8 pt-6 border-t border-[#EAEAEA]">
-              <Link
-                to="/admin"
-                onClick={onClose}
-                className="flex items-center justify-center gap-2 bg-[#111111] text-white py-3.5 rounded-full text-[12px] font-semibold"
-              >
-                Admin Panel Demo
-              </Link>
-            </div>
           </div>
         </motion.div>
       )}

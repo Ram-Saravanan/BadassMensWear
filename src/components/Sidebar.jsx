@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
+import { useState } from 'react'
+import { NavLink } from 'react-router-dom'
 import PropTypes from 'prop-types'
 
 const SCREENS = [
@@ -46,14 +46,11 @@ const GROUPS = [
 ]
 
 export default function Sidebar({ isOpen, onToggle }) {
-  const location = useLocation()
   const [search, setSearch] = useState('')
 
   const filtered = SCREENS.filter(s =>
     s.label.toLowerCase().includes(search.toLowerCase())
   )
-
-  const currentScreen = SCREENS.find(s => s.path === location.pathname)
 
   return (
     <>
@@ -72,7 +69,7 @@ export default function Sidebar({ isOpen, onToggle }) {
       <nav className={`nav-sidebar ${isOpen ? '' : 'collapsed'}`}>
         <div className="nav-header">
           <div className="nav-logo">
-            Atelier<span>.</span>
+            BadAss<span>.</span>
           </div>
           <div className="nav-badge">STITCH · 30 PGS</div>
         </div>

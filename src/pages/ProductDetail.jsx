@@ -32,7 +32,6 @@ export default function ProductDetail() {
   const isWishlisted = useWishlistStore(s => s.isWishlisted(product?.id))
 
   useEffect(() => {
-    setLoading(true)
     api.getProductBySlug(slug).then(p => {
       setProduct(p)
       if (p) {

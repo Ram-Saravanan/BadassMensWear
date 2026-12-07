@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAdminStore } from '../store/useAdminStore'
 import { ADMIN_SIDEBAR_ITEMS } from '../constants'
+import { supabase } from '../lib/supabase'
 
 
 
@@ -107,8 +108,7 @@ export default function AdminPage() {
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <button className="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">notifications</button>
-            <div className="w-8 h-8 bg-primary text-on-primary rounded-full flex items-center justify-center font-bold text-sm">A</div>
+            <button onClick={() => supabase?.auth.signOut()} className="rounded-full border border-[#e5e5e5] px-4 py-2 text-[10px] font-semibold uppercase tracking-wider text-[#555] hover:bg-[#f5f5f5]">Sign out</button>
           </div>
         </header>
 

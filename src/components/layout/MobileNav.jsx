@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { useLocation } from 'react-router-dom'
-import useCartStore from '../../store/useCartStore'
 import useWishlistStore from '../../store/useWishlistStore'
 import useSearchStore from '../../store/useSearchStore'
 
@@ -14,9 +13,7 @@ const TABS = [
 
 export default function MobileNav() {
   const { pathname } = useLocation()
-  const cartCount = useCartStore(s => s.getItemCount())
   const wishCount = useWishlistStore(s => s.getCount())
-  const openCart = useCartStore(s => s.openCart)
 
   return (
     <nav className="mobile-nav safe-area-bottom">

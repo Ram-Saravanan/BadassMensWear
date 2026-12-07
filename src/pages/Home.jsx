@@ -2,6 +2,7 @@ import { useEffect, useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import ProductCard from '../components/product/ProductCard'
+import ShoppableCarousel from '../components/product/ShoppableCarousel'
 import { api } from '../services/api'
 import { useAdminStore } from '../store/useAdminStore'
 
@@ -95,7 +96,6 @@ export default function HomePage() {
 
   // Spotlight product
   const spotlightProduct = cms.spotlightProductId
-    // eslint-disable-next-line eqeqeq
     ? (products.find(p => p.id == cms.spotlightProductId) || allProducts.find(p => p.id == cms.spotlightProductId))
     : null
 
@@ -231,6 +231,11 @@ export default function HomePage() {
             </Link>
           </div>
         </section>
+      )}
+
+      {/* ── Shoppable Product Carousel ──────────────────────────────────── */}
+      {allProducts.length > 0 && (
+        <ShoppableCarousel products={allProducts.slice(0, 3)} />
       )}
 
       {/* ── Browse by Categories ─────────────────────────────────────────── */}

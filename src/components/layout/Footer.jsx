@@ -11,7 +11,7 @@ export default function Footer() {
     if (email) {
       setSubscribed(true)
       setEmail('')
-      toast.success('Welcome to the ATELIER circle.')
+      toast.success('Welcome to the BadAss circle.')
     }
   }
 
@@ -35,7 +35,7 @@ export default function Footer() {
       { label: 'Contact Us', href: '#', fn: 'Contact Us' },
     ],
     Company: [
-      { label: 'About ATELIER', href: '#', fn: 'About' },
+      { label: 'About BadAss', href: '#', fn: 'About' },
       { label: 'Sustainability', href: '#', fn: 'Sustainability' },
       { label: 'Privacy Policy', href: '#', fn: 'Privacy Policy' },
       { label: 'Terms of Service', href: '#', fn: 'Terms of Service' },
@@ -55,7 +55,7 @@ export default function Footer() {
               <div className="w-9 h-9 bg-[#111111] rounded-full flex items-center justify-center">
                 <span className="text-white text-[11px] font-bold uppercase">A</span>
               </div>
-              <span className="font-semibold text-[17px] text-[#111111] tracking-tight">ATELIER</span>
+              <span className="font-semibold text-[17px] text-[#111111] tracking-tight">BadAss</span>
             </Link>
             <p className="text-[13px] text-[#666666] leading-relaxed mb-6 max-w-[260px]">
               Crafting a new paradigm of luxury through disciplined design and architectural silhouettes.
@@ -130,7 +130,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-center md:text-left">
           <p className="text-[11px] text-[#999999]">
-            © 2024 ATELIER STUDIOS. ALL RIGHTS RESERVED.
+            © 2024 BadAss STUDIOS. ALL RIGHTS RESERVED.
           </p>
           <div className="flex gap-6">
             {['Privacy', 'Terms', 'Cookies'].map(item => (

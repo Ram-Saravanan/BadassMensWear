@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import useCartStore from '../../store/useCartStore'
-import { formatPrice, cn } from '../../utils'
+import { formatPrice } from '../../utils'
 import { FREE_SHIPPING_THRESHOLD } from '../../constants'
 
 export default function CartDrawer() {

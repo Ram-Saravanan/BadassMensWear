@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useAdminStore } from '../../store/useAdminStore'
 import { cn } from '../../utils'
 import toast from 'react-hot-toast'
@@ -17,10 +17,6 @@ export default function AdminSupport() {
 
   const selectedTicket = supportTickets.find(t => t.id === selectedId)
 
-  useEffect(() => {
-    setReplyText('')
-  }, [selectedId])
-  
   // Customer issue history (mocked by finding other tickets by this customer)
   const customerHistory = selectedTicket 
     ? supportTickets.filter(t => t.email === selectedTicket.email && t.id !== selectedTicket.id) 

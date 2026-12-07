@@ -9,6 +9,7 @@ import { ADMIN_STATUS_COLORS } from '../../constants'
 import toast from 'react-hot-toast'
 
 const ITEMS_PER_PAGE = 10
+const createManualOrderId = () => `PO-${new Date().getFullYear()}-${crypto.randomUUID()}`
 
 const orderSchema = z.object({
   customer: z.string().min(2, 'Customer name required'),
@@ -18,7 +19,7 @@ const orderSchema = z.object({
 })
 
 export default function AdminOrders() {
-  const { orders, bulkUpdateOrders, addOrder } = useAdminStore()
+  const { orders, bulkUpdateOrders } = useAdminStore()
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('all')
   const [selectedOrder, setSelectedOrder] = useState(null)
@@ -484,7 +485,7 @@ function OrderEditorPanel({ onClose }) {
 
   const onSubmit = (data) => {
     const newOrder = {
-      id: `PO-${new Date().getFullYear()}-${Math.floor(100 + Math.random() * 900)}`,
+      id: createManualOrderId(),
       customer: data.customer,
       email: data.email,
       product: data.product,

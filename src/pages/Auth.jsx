@@ -45,7 +45,7 @@ export function LoginPage() {
   return (
     <AuthLayout
       title="Sign In"
-      subtitle="Access your ATELIER account."
+      subtitle="Access your BadAss account."
       footer={<>No account? <Link to="/auth/signup" className="text-secondary underline">Create one</Link></>}
     >
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-gutter">
@@ -80,7 +80,7 @@ export function SignupPage() {
   const onSubmit = async (data) => {
     const result = await signup(data.name, data.email, data.password)
     if (result.success) {
-      toast.success('Account created. Welcome to ATELIER!', TOAST_STYLE)
+      toast.success('Account created. Welcome to BadAss!', TOAST_STYLE)
       navigate('/dashboard')
     } else {
       toast.error(result.message, TOAST_STYLE)
@@ -90,7 +90,7 @@ export function SignupPage() {
   return (
     <AuthLayout
       title="Create Account"
-      subtitle="Join the ATELIER circle."
+      subtitle="Join the BadAss circle."
       footer={<>Already a member? <Link to="/auth/login" className="text-secondary underline">Sign in</Link></>}
     >
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-gutter">
@@ -123,7 +123,7 @@ export function ForgotPasswordPage() {
     resolver: zodResolver(forgotPasswordSchema)
   })
 
-  const onSubmit = (data) => {
+  const onSubmit = () => {
     setSent(true)
   }
 
@@ -160,12 +160,12 @@ function AuthLayout({ title, subtitle, footer, children }) {
         <div className="absolute inset-0">
           <img
             src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYRxRmMDX0B6F3EFXz6XFXIWwqv_DP0sC5ecqL8bYoPKE5gAQ2qyW25O-AdKke7qMircbOJa4vTodokHTZruVJvdi2HtD3grGF9yqkdCgxFikO9kMmu11juATVrjoORZbQKWAw9NajbFnGFOA7sVDe2Cxo-E4JtmLP7L5ensAY_XL7niVgkbm1SnO9fOEvFtSktdU_r_LjMlhcw4dt3S5KTgq1-OMB8bKxKW4GV62Myzu9XWVZyvecGlrJTJhkqIbS_5itZKkraMox"
-            alt="ATELIER"
+            alt="BadAss"
             className="w-full h-full object-cover opacity-20 hero-zoom"
           />
         </div>
         <div className="relative z-10 text-center px-xl">
-          <Link to="/" className="font-display text-display-lg font-bold text-white tracking-tighter">ATELIER</Link>
+          <Link to="/" className="font-display text-display-lg font-bold text-white tracking-tighter">BadAss</Link>
           <p className="font-body-lg text-body-lg text-primary-fixed-dim mt-4 max-w-xs mx-auto">
             The intersection of discipline and desire.
           </p>
@@ -175,7 +175,7 @@ function AuthLayout({ title, subtitle, footer, children }) {
       {/* Right Form */}
       <div className="flex flex-col items-center justify-center px-margin-mobile md:px-margin-desktop py-lg md:py-xl">
         <div className="w-full max-w-md">
-          <Link to="/" className="font-display text-headline-md font-bold text-primary tracking-tighter mb-xl block md:hidden">ATELIER</Link>
+          <Link to="/" className="font-display text-headline-md font-bold text-primary tracking-tighter mb-xl block md:hidden">BadAss</Link>
           <h1 className="font-headline-lg text-headline-lg text-primary uppercase mb-2">{title}</h1>
           <p className="font-body-md text-on-surface-variant mb-xl">{subtitle}</p>
           {children}

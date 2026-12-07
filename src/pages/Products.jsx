@@ -32,7 +32,7 @@ export default function ProductsPage() {
       case 'newest': return list.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0))
       default: return list
     }
-  }, [query, sort])
+  }, [products, query, sort])
 
   return (
     <div className="pt-20 px-margin-mobile md:px-margin-desktop py-lg md:py-xl max-w-8xl mx-auto">
