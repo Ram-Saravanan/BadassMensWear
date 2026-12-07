@@ -1,4 +1,5 @@
 import AccentLast from '../ui/AccentLast'
+import Doodle from '../ui/Doodle'
 import { forwardRef, useEffect, useRef, useState } from 'react'
 import HTMLFlipBook from 'react-pageflip'
 import { Link } from 'react-router-dom'
@@ -56,7 +57,7 @@ function Details({ look, number, sizes, setSizes }) {
   return (
     <div className="paper flex h-full flex-col p-6 md:p-10">
       <p className="font-accent text-[44px] italic leading-none text-[#1c1c1c]">{look.name}</p>
-      <p className="mt-3 max-w-[52ch] font-accent text-[19px] leading-7 text-[#4a4a4a]">{look.text}</p>
+      <p className="mt-3 max-w-[52ch] text-[15px] leading-7 text-[#4a4a4a]">{look.text}</p>
       <ul className="mt-3 flex-1 divide-y divide-dashed divide-[#8a8a8a]/50">
         {items.map(p => (
           <li key={p.id} className="flex items-center gap-4 py-3">
@@ -96,11 +97,38 @@ export default function CompleteTheLook() {
     return () => query.removeEventListener('change', update)
   }, [])
 
-  const turn = by => {
-    if (!wide) setLook(look + by)
-    else if (by > 0) book.current.pageFlip().flipNext()
-    else book.current.pageFlip().flipPrev()
-  }
+  const cover = useRef(null)
+
+  // The first time the book is on screen, turn one page and turn it back, so people see that it is a book.
+  useEffect(() => {
+    const node = cover.current
+    if (!wide || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let timers = []
+    const cancel = () => timers.forEach(clearTimeout)
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      observer.disconnect()
+      timers = [
+        setTimeout(() => book.current?.pageFlip()?.flipNext(), 100),
+        // The turn back is slower than the turn forward; the usual speed returns afterwards.
+        setTimeout(() => {
+          const flip = book.current?.pageFlip()
+          if (!flip) return
+          flip.getSettings().flippingTime = 1100
+          flip.flipPrev()
+          timers.push(setTimeout(() => { flip.getSettings().flippingTime = 800 }, 1200))
+        }, 2600),
+      ]
+    }, { threshold: 0.3 })
+    observer.observe(node)
+    // Anyone who touches the section is in control from then on.
+    const section = node.closest('section')
+    const takeOver = () => { observer.disconnect(); cancel() }
+    section.addEventListener('pointerdown', takeOver)
+    return () => { takeOver(); section.removeEventListener('pointerdown', takeOver) }
+  }, [wide])
+
+  const turn = by => setLook(look + by)
   const details = (l, i) => <Details look={l} number={i + 1} sizes={sizes} setSizes={setSizes} />
   const ARROW = 'grid h-11 w-11 place-items-center rounded-full bg-white text-xl text-[#171717] disabled:opacity-30'
 
@@ -108,16 +136,22 @@ export default function CompleteTheLook() {
     <section className="px-4 pb-10 md:px-8">
       <div className="mx-auto max-w-[1156px]">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <h2 className="text-[28px] font-semibold tracking-tight text-[#111] md:text-[40px]"><AccentLast text="Complete the look" /></h2>
-          <p className="text-[13px] tracking-wide text-[#666666] sm:border-l sm:border-[#EAEAEA] sm:pl-6">
-              {wide ? 'A lookbook: drag a page corner to turn →' : 'A lookbook: use the arrows to turn →'}
+          <div className="flex flex-1 flex-wrap items-center gap-x-6 gap-y-2">
+          <h2 className="text-[24px] font-semibold tracking-tight text-[#111] md:text-[32px]"><AccentLast text="Complete the look" /></h2>
+          </div>
+          {wide ? (
+            <p className="-mb-4 flex items-start gap-1 self-end pr-8 font-accent text-[30px] italic text-[#777]">
+              {/* Same hint as the category carousel, curving down to the page corner. */}
+              (drag any corner to turn)
+              <Doodle viewBox="0 0 60 50" line="M8 6C30 4 46 16 48 42" head="M38 32L48 44L57 31" strokeWidth={3} className="mt-3 h-9 w-auto" />
             </p>
-          </div>
-          <div className="flex gap-2">
-            <button type="button" aria-label="Previous page" onClick={() => turn(-1)} disabled={look === 0} className={ARROW}>‹</button>
-            <button type="button" aria-label="Next page" onClick={() => turn(1)} disabled={look === LOOKS.length - 1} className={ARROW}>›</button>
-          </div>
+          ) : (
+            // Small screens have no page to drag, so they keep the buttons.
+            <div className="flex gap-2">
+              <button type="button" aria-label="Previous page" onClick={() => turn(-1)} disabled={look === 0} className={ARROW}>‹</button>
+              <button type="button" aria-label="Next page" onClick={() => turn(1)} disabled={look === LOOKS.length - 1} className={ARROW}>›</button>
+            </div>
+          )}
         </div>
 
         <svg aria-hidden="true" className="absolute h-0 w-0">
@@ -126,7 +160,7 @@ export default function CompleteTheLook() {
             <feDisplacementMap in="SourceGraphic" scale="9" />
           </filter>
         </svg>
-        <div className="book-cover">
+        <div ref={cover} className="book-cover">
           {wide ? (
             // StPageFlip draws the bending paper; two pages make one spread (one outfit).
             <HTMLFlipBook
@@ -135,7 +169,7 @@ export default function CompleteTheLook() {
               height={640}
               size="fixed"
               startPage={look * 2}
-              flippingTime={window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 1100}
+              flippingTime={window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 800}
               maxShadowOpacity={0.5}
               drawShadow
               usePortrait={false}

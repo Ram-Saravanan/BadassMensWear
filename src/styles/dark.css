@@ -1,12 +1,13 @@
 /* Dark theme for the storefront only (the admin panel stays light).
    The pages use fixed colour classes, so each one is remapped here. */
-.dark body { background: #0E0F11; color: #EDEDEA; }
-.dark .storefront { color: #EDEDEA; color-scheme: dark; }
+/* Only on storefront pages: light text on body made the admin headings invisible. */
+.dark body:has(.storefront) { background: #0F1011; color: #EDEDEC; }
+.dark .storefront { color: #EDEDEC; color-scheme: dark; }
 .dark .storefront .bg-white,
 .dark .storefront .bg-white\/95,
 .dark .storefront .bg-white\/90,
 .dark .storefront .mobile-nav,
-.dark .storefront .search-overlay { background-color: #17181B; }
+.dark .storefront .search-overlay { background-color: #18191A; }
 .dark .storefront .bg-\[\#F5F5F5\],
 .dark .storefront .bg-\[\#f5f5f5\],
 .dark .storefront .bg-\[\#F9F9F9\],
@@ -19,7 +20,7 @@
 .dark .storefront .bg-background,
 .dark .storefront .bg-surface-container,
 .dark .storefront .bg-surface-container-low,
-.dark .storefront .bg-surface-variant { background-color: #1F2024; }
+.dark .storefront .bg-surface-variant { background-color: #202123; }
 .dark .storefront .text-\[\#111111\],
 .dark .storefront .text-\[\#111\],
 .dark .storefront .text-\[\#171717\],
@@ -27,7 +28,7 @@
 .dark .storefront .text-\[\#141210\],
 .dark .storefront .text-primary,
 .dark .storefront .text-black,
-.dark .storefront .text-on-surface { color: #EDEDEA; }
+.dark .storefront .text-on-surface { color: #EDEDEC; }
 .dark .storefront .text-\[\#666666\],
 .dark .storefront .text-\[\#747878\],
 .dark .storefront .text-\[\#777\],
@@ -38,21 +39,21 @@
 .dark .storefront .text-outline,
 .dark .storefront .text-secondary,
 .dark .storefront .text-black\/70,
-.dark .storefront .text-black\/60 { color: #A5A6A3; }
+.dark .storefront .text-black\/60 { color: #A5A6A5; }
 .dark .storefront .border-\[\#EAEAEA\],
 .dark .storefront .border-\[\#e7e7e7\],
 .dark .storefront .border-black\/15,
 .dark .storefront .border-outline-variant,
 .dark .storefront .border-white,
-.dark .storefront .border-white\/60 { border-color: #2E3035; }
+.dark .storefront .border-white\/60 { border-color: #2F3033; }
 .dark .storefront .divide-black\/15 > * + *,
-.dark .storefront .divide-\[\#eee\] > * + * { border-color: #2E3035; }
+.dark .storefront .divide-\[\#eee\] > * + * { border-color: #2F3033; }
 .dark .storefront .bg-white\/45,
 .dark .storefront .bg-white\/50,
-.dark .storefront .bg-white\/40 { background-color: rgba(30,31,35,0.6); }
+.dark .storefront .bg-white\/40 { background-color: rgba(32,33,35,0.6); }
 .dark .storefront :is(button, a, span).bg-\[\#111111\],
 .dark .storefront :is(button, a, span).bg-\[\#111\],
-.dark .storefront :is(button, a, span).bg-primary { background-color: #EDEDEA; color: #111111; }
+.dark .storefront :is(button, a, span).bg-primary { background-color: #EDEDEC; color: #111111; }
 .dark .storefront :is(button, a, span).bg-\[\#111111\].text-white,
 .dark .storefront :is(button, a, span).bg-\[\#111\].text-white,
 .dark .storefront :is(button, a, span).bg-primary.text-white,
@@ -60,7 +61,7 @@
 .dark .storefront .border-\[\#111\],
 .dark .storefront .border-\[\#111111\],
 .dark .storefront .border-primary,
-.dark .storefront .border-black { border-color: #EDEDEA; }
+.dark .storefront .border-black { border-color: #EDEDEC; }
 .dark .storefront .hover\:bg-white\/90:hover,
 .dark .storefront .hover\:bg-\[\#F5F5F5\]:hover,
 .dark .storefront .hover\:bg-\[\#F7F6F4\]:hover,
@@ -68,13 +69,36 @@
 .dark .storefront .hover\:bg-\[\#e9e9e9\]:hover,
 .dark .storefront .hover\:bg-\[\#e8e5df\]:hover,
 .dark .storefront .hover\:bg-white:hover,
-.dark .storefront .hover\:bg-surface-container-lowest:hover { background-color: #2A2C31; }
+.dark .storefront .hover\:bg-surface-container-lowest:hover { background-color: #2C2D30; }
 .dark .storefront .hover\:text-\[\#111111\]:hover,
 .dark .storefront .hover\:text-black:hover,
 .dark .storefront .hover\:text-primary:hover { color: #FFFFFF; }
 .dark .storefront img[src$="logo-mark-dark.png"] { filter: invert(1); }
 
 .dark .storefront .liquid-glass {
-  border-color: rgba(255,255,255,0.14);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -1px 0 rgba(255,255,255,0.06), 0 12px 30px rgba(0,0,0,0.5);
+  background-color: rgba(32,33,35,0.65);
+  border-color: rgba(255,255,255,0.06);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 12px 30px rgba(0,0,0,0.45);
 }
+
+/* Lookbook: charcoal paper with light ink. Its colour classes are its own, so they are remapped here. */
+.dark .storefront .paper::before { background-color: #1E1F20; box-shadow: inset 0 0 40px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.1), 3px 3px 0 #2B2C2E, 6px 6px 0 #35363A; }
+.dark .storefront .paper :is(.text-\[\#1c1c1c\], .text-\[\#4a4a4a\]) { color: #EDEDEC; }
+.dark .storefront .paper .text-\[\#6a6a6a\] { color: #A5A6A5; }
+.dark .storefront .paper select { color: #EDEDEC; }
+.dark .storefront .paper .bg-\[\#1c1c1c\] { background-color: #EDEDEC; color: #111111; }
+.dark .storefront .book-photo { background: #2B2C2E; }
+
+/* Cart drawer and glass cards: their translucent white would hide the light text. */
+.dark .storefront .cart-drawer { background-color: rgba(24,25,26,.96); border-color: #2F3033; }
+.dark .storefront .glass-panel { background-color: #202123; border-color: #2F3033; }
+.dark .storefront .cart-drawer .bg-primary { background-color: #EDEDEC; }
+.dark .storefront .btn-primary { background-color: #EDEDEC; color: #111111; }
+.dark .storefront .cart-drawer .bg-outline-variant { background-color: #36373A; }
+
+/* Secondary buttons stay outlined, and form fields stay dark. */
+.dark .storefront .btn-secondary { background-color: transparent; color: #EDEDEC; border-color: #57595D; }
+.dark .storefront :is(input:not([type="checkbox"], [type="radio"]), textarea) { background-color: #202123; color: #EDEDEC; border-color: #2F3033; }
+
+/* The free Google Maps embed has no dark option, so flip its colours; hue-rotate keeps water blue and parks green. */
+.dark .store-map iframe { filter: invert(0.9) hue-rotate(180deg); }

@@ -1,16 +1,17 @@
 import AccentLast from '../components/ui/AccentLast'
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import ProductCard from '../components/product/ProductCard'
 import BadassPicks from '../components/product/BadassPicks'
-import CompleteTheLook from '../components/home/CompleteTheLook'
 import Hero from '../components/home/Hero'
 import CategoryRing from '../components/home/CategoryRing'
 import InstagramSection from '../components/home/InstagramSection'
 import { api } from '../services/api'
 import { useAdminStore } from '../store/useAdminStore'
 
-const HEADING = 'text-[28px] font-semibold tracking-tight text-[#111] md:text-[40px]'
+const CompleteTheLook = lazy(() => import('../components/home/CompleteTheLook'))
+
+const HEADING = 'text-[24px] font-semibold tracking-tight text-[#111] md:text-[32px]'
 
 // Shown only when the admin sets a real end date for the sale
 function Countdown({ endsAt }) {
@@ -43,6 +44,12 @@ export default function HomePage() {
   const [bestSellers, setBestSellers] = useState([])
   const cms = useAdminStore(st => st.storefrontCMS)
 
+  // The advertised discount is the biggest one actually on a product.
+  const [discount, setDiscount] = useState(0)
+  useEffect(() => {
+    api.getProducts().then(all => setDiscount(Math.max(0, ...all.map(p => p.comparePrice ? Math.round((1 - p.price / p.comparePrice) * 100) : 0))))
+  }, [])
+
   useEffect(() => {
     api.getBestSellers().then(res => setBestSellers(res.slice(0, 4)))
   }, [])
@@ -71,18 +78,22 @@ export default function HomePage() {
         </section>
       )}
 
-      <CompleteTheLook />
+      <Suspense fallback={null}><CompleteTheLook /></Suspense>
 
       {sectionVisible('flashSale') && (
         <section className="px-4 pb-10 md:px-8">
-          <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-8 rounded-[32px] bg-[#111] px-8 py-10 md:flex-row md:py-14">
-            <div className="text-center md:text-left">
-              <h2 className="mb-2 text-[clamp(24px,3.5vw,44px)] font-semibold leading-tight text-white"><AccentLast text={sale.title || 'Sale'} /></h2>
-              <p className="max-w-sm text-[14px] text-white/60">{sale.description}</p>
+          <div className="relative isolate mx-auto flex min-h-[420px] max-w-[1440px] flex-col items-start justify-end gap-5 overflow-hidden rounded-[28px] bg-black px-8 py-8 md:min-h-[250px] md:flex-row md:items-center md:justify-between md:px-14">
+            {/* On wide screens the photo is narrower than the banner and shifted so the collar sits in the middle. */}
+            <img src="/images/sale-banner.jpg" alt="" loading="lazy" className="sale-art absolute inset-0 -z-10 h-full w-full object-cover object-[72%_50%] md:left-[-3%] md:w-[76%] md:object-[50%_22%]" />
+            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/50 to-transparent md:bg-gradient-to-r md:from-black/90 md:via-transparent md:via-40% md:to-transparent" />
+            <div className="text-white">
+              <p className="flex items-center gap-4 text-[11px] uppercase !tracking-[0.35em] text-white/70">Limited time <span aria-hidden="true" className="h-px w-16 bg-white/60" /></p>
+              <h2 className="mt-1 text-[clamp(64px,7vw,100px)] font-semibold leading-none"><AccentLast text={sale.title || 'Sale'} /></h2>
+              {discount > 0 && <p className="mt-2 text-[18px] text-white/85">Up to <strong className="font-bold text-white">{discount}% Off</strong> on selected styles</p>}
             </div>
             {endsAt && <Countdown endsAt={endsAt} />}
-            <Link to={sale.ctaLink || '/collections/sale'} className="whitespace-nowrap rounded-full bg-white px-7 py-3.5 text-[13px] font-semibold text-[#111] transition-opacity hover:opacity-90">
-              {sale.ctaText || 'Shop the sale'}
+            <Link to={sale.ctaLink || '/collections/sale'} className="inline-flex items-center gap-3 whitespace-nowrap rounded-full bg-[#FAFAF9] px-8 py-4 text-[14px] font-semibold text-[#101010] transition-opacity hover:opacity-90">
+              {sale.ctaText || 'Shop the sale'} <span aria-hidden="true">→</span>
             </Link>
           </div>
         </section>
@@ -90,7 +101,7 @@ export default function HomePage() {
 
       <BadassPicks />
 
-      {sectionVisible('community') && <InstagramSection community={cms.community || {}} />}
+      {sectionVisible('community') && <InstagramSection />}
     </div>
   )
 }

@@ -1,4 +1,5 @@
 import ThemeToggle from '../ui/ThemeToggle'
+import TargetCursor from '../ui/TargetCursor'
 import Wordmark from '../ui/Wordmark'
 import RollText from '../ui/RollText'
 import useLiquidGlass from '../ui/useLiquidGlass'
@@ -42,7 +43,6 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const announcement = cms?.announcement;
   const { ref: glassRef, filter: glassFilter, style: glassStyle } = useLiquidGlass(scrolled);
 
   return (
@@ -50,7 +50,7 @@ export default function Navbar() {
       {/* ── Floating Pill Navbar Container ──────────────────────── */}
       <div
         className={`fixed z-50 w-full transition-all duration-300 px-4 md:px-8 
-          ${scrolled ? 'top-3' : announcement?.active ? 'top-[61px]' : 'top-[22px]'}`}
+          ${scrolled ? 'top-3' : 'top-[22px]'}`}
       >
         {glassFilter}
         <motion.nav
@@ -59,15 +59,15 @@ export default function Navbar() {
           initial={{ y: -80, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className={`${scrolled ? 'max-w-[1080px]' : 'max-w-[1240px]'} mx-auto flex items-center justify-between gap-4
-            liquid-glass backdrop-blur-xl backdrop-saturate-200 border rounded-[24px] px-5 md:px-7 transition-all duration-300
+          className={`${scrolled ? 'max-w-[1080px]' : 'max-w-[1240px]'} mx-auto flex items-center justify-between gap-1 sm:gap-4
+            liquid-glass backdrop-blur-xl backdrop-saturate-200 border rounded-[24px] px-2.5 sm:px-5 md:px-7 transition-all duration-300
             ${scrolled 
               ? 'py-2.5 bg-white/45 border-white/60'
               : 'py-3 bg-white/50 border-white'
             }`}
         >
           {/* Left: Hamburger + Logo */}
-          <div className="flex items-center gap-3 flex-shrink-0">
+          <div className="flex items-center gap-1 sm:gap-3 flex-shrink-0">
             <button
               onClick={() => setMobileOpen(true)}
               className="p-1.5 hover:bg-white/90 rounded-[14px] transition duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transform-none motion-reduce:transition-none"
@@ -77,9 +77,9 @@ export default function Navbar() {
             </button>
 
             <Link to="/" className="flex items-center gap-2">
-              <img src="/images/logo-mark-dark.png" alt="" className={`w-auto transition-all duration-300 ${scrolled ? 'h-8' : 'h-9'}`} />
-              <span className="hidden md:block font-bold text-[13px] text-[#111111] tracking-wide">
-                <Wordmark className="text-[28px]" />
+              <img src="/images/logo-mark-dark.png" alt="" className={`w-auto transition-all duration-300 ${scrolled ? 'h-6 md:h-7' : 'h-7 md:h-8'}`} />
+              <span className="block font-bold text-[13px] text-[#111111] tracking-wide">
+                <Wordmark className="text-[18px] md:text-[23px]" />
               </span>
             </Link>
           </div>
@@ -98,7 +98,7 @@ export default function Navbar() {
           </nav>
 
           {/* Right: Search + Icons */}
-          <div className="flex items-center gap-2 flex-shrink-0">
+          <div className="flex items-center gap-0 sm:gap-2 flex-shrink-0">
             <ThemeToggle />
             <button
               onClick={openSearch}
@@ -144,6 +144,8 @@ export default function Navbar() {
           </div>
         </motion.nav>
       </div>
+
+      <TargetCursor container={glassRef} targetSelector="a, button" />
 
       {/* Mobile Drawer */}
       <MobileMenu

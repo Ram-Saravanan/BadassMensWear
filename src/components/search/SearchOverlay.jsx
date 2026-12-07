@@ -80,15 +80,15 @@ export default function SearchOverlay() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: '-100%', opacity: 0 }}
             transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-            className="fixed top-0 left-0 right-0 z-[80] bg-white shadow-2xl max-h-[92vh] flex flex-col"
+            className="fixed top-0 left-0 right-0 z-[80] bg-white shadow-2xl max-h-[92vh] flex flex-col overflow-hidden rounded-b-[28px]"
           >
             {/* ── Search Bar ─────────────────────────────────────── */}
             <div className="border-b border-outline-variant/30 bg-white">
               <div className="max-w-7xl mx-auto px-6 md:px-12">
-                <form onSubmit={handleSubmit} className="flex items-center gap-4 py-5">
+                <form onSubmit={handleSubmit} className="flex items-center gap-3 py-5">
                   <motion.span
                     animate={{ scale: query ? 1.2 : 1, color: query ? '#000' : '#9B9B8E' }}
-                    className="material-symbols-outlined text-3xl flex-shrink-0"
+                    className="material-symbols-outlined text-2xl flex-shrink-0"
                     style={{ transition: 'all 0.2s' }}
                   >
                     search
@@ -100,7 +100,7 @@ export default function SearchOverlay() {
                     value={query}
                     onChange={e => setQuery(e.target.value)}
                     placeholder="Search products, styles, collections..."
-                    className="flex-1 bg-transparent border-none outline-none text-2xl md:text-4xl font-bold tracking-tight text-primary placeholder:text-outline-variant/50 font-sans"
+                    className="min-w-0 flex-1 rounded-full border border-transparent bg-[#F5F5F5] px-5 py-3 text-[15px] font-medium text-primary outline-none placeholder:text-[#999] focus:!border-[#8a8a8a] focus:!shadow-none focus:!ring-0 focus-visible:!outline-none"
                   />
 
                   <AnimatePresence>
@@ -120,20 +120,11 @@ export default function SearchOverlay() {
 
                   <button
                     onClick={closeSearch}
-                    className="hidden md:flex items-center gap-1 text-xs text-on-surface-variant border border-outline-variant px-2 py-1 rounded flex-shrink-0 hover:border-primary hover:text-primary transition-all"
+                    className="hidden md:flex items-center gap-1 text-xs text-on-surface-variant border border-outline-variant px-3 py-1.5 rounded-full flex-shrink-0 hover:border-primary hover:text-primary transition-all"
                   >
                     <span className="text-[10px]">ESC</span>
                   </button>
                 </form>
-
-                {/* Animated underline */}
-                <motion.div
-                  className="h-px bg-primary"
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ duration: 0.4, ease: 'easeOut' }}
-                  style={{ transformOrigin: 'left' }}
-                />
               </div>
             </div>
 
@@ -184,7 +175,7 @@ export default function SearchOverlay() {
                               animate={{ opacity: 1, y: 0 }}
                               transition={{ delay: i * 0.05, duration: 0.25 }}
                               onClick={() => { navigate(`/products/${product.slug}`); closeSearch() }}
-                              className={`text-left group rounded-sm overflow-hidden border-2 transition-all ${activeIdx === i ? 'border-primary' : 'border-transparent'}`}
+                              className={`text-left group rounded-2xl overflow-hidden border-2 transition-all ${activeIdx === i ? 'border-primary' : 'border-transparent'}`}
                             >
                               <div className="aspect-[3/4] bg-surface-container overflow-hidden">
                                 <img
@@ -229,10 +220,10 @@ export default function SearchOverlay() {
                               animate={{ opacity: 1, x: 0 }}
                               transition={{ delay: i * 0.05 }}
                               onClick={() => { navigate(cat.href); closeSearch() }}
-                              className="flex items-center gap-3 border border-outline-variant/50 px-4 py-3 hover:border-primary hover:bg-surface-container-lowest group transition-all text-left"
+                              className="flex items-center gap-3 rounded-full border border-outline-variant/50 px-5 py-3 hover:border-primary hover:bg-surface-container-lowest group transition-all text-left"
                             >
                               <span className="material-symbols-outlined text-xl text-on-surface-variant group-hover:text-primary transition-colors">{cat.icon}</span>
-                              <span className="text-xs font-semibold uppercase tracking-widest text-primary">{cat.label}</span>
+                              <span className="text-[13px] font-semibold text-primary">{cat.label}</span>
                               <span className="material-symbols-outlined text-sm text-outline-variant group-hover:text-primary ml-auto transition-colors">arrow_forward</span>
                             </motion.button>
                           ))}
@@ -254,7 +245,7 @@ export default function SearchOverlay() {
                                 animate={{ opacity: 1, scale: 1 }}
                                 transition={{ delay: i * 0.04 }}
                                 onClick={() => handleSearch(term)}
-                                className="px-4 py-2 text-xs font-semibold uppercase tracking-wider border border-outline-variant hover:border-primary hover:bg-primary hover:text-white transition-all"
+                                className="rounded-full px-4 py-2 text-[13px] font-medium border border-outline-variant hover:border-primary hover:bg-primary hover:text-white transition-all"
                               >
                                 {term}
                               </motion.button>

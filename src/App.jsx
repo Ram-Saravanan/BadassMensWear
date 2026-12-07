@@ -1,7 +1,7 @@
 import Wordmark from './components/ui/Wordmark'
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom'
-import { Toaster } from 'react-hot-toast'
-import { Suspense, lazy } from 'react'
+import toast, { Toaster, useToasterStore } from 'react-hot-toast'
+import { Suspense, lazy, useEffect } from 'react'
 import { AnimatePresence } from 'framer-motion'
 
 // Layout
@@ -36,16 +36,22 @@ const SignupPage        = lazy(() => import('./pages/Auth').then(m => ({ default
 const ForgotPage        = lazy(() => import('./pages/Auth').then(m => ({ default: m.ForgotPasswordPage })))
 
 // ── Page skeleton ─────────────────────────────────────────────────────
+// Only the newest message stays, so quick repeat clicks do not stack up.
+function OneToast() {
+  const { toasts } = useToasterStore()
+  useEffect(() => {
+    toasts.filter(t => t.visible).slice(1).forEach(t => toast.remove(t.id))
+  }, [toasts])
+  return null
+}
+
 function PageLoader() {
   return (
     <div className="min-h-[70vh] flex items-center justify-center">
       <div className="flex flex-col items-center gap-3">
-        <Wordmark className="animate-pulse text-[40px] text-primary" />
-        <div className="flex gap-1">
-          {[0, 1, 2].map(i => (
-            <div key={i} className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" style={{ animationDelay: `${i * 0.15}s` }} />
-          ))}
-        </div>
+        <Wordmark className="text-[40px] text-primary" />
+        <div className="swap-dots text-primary" aria-hidden="true"><span /><span /></div>
+        <span className="sr-only">Loading</span>
       </div>
     </div>
   )
@@ -113,20 +119,21 @@ export default function App() {
     <BrowserRouter>
       <Toaster
         position="bottom-center"
+        containerStyle={{ bottom: 96 }}
         toastOptions={{
-          duration: 2500,
+          duration: 2000,
           style: {
-            background: '#000',
+            background: '#111',
             color: '#fff',
             fontFamily: 'var(--font-body-family)',
-            fontSize: '11px',
-            letterSpacing: '0.1em',
-            textTransform: 'uppercase',
-            borderRadius: '0',
-            padding: '12px 20px',
+            fontSize: '13px',
+            borderRadius: '999px',
+            padding: '10px 16px',
           },
+          success: { iconTheme: { primary: '#fff', secondary: '#111' } },
         }}
       />
+      <OneToast />
       <AnimatedRoutes />
     </BrowserRouter>
   )

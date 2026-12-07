@@ -26,7 +26,7 @@ export const HERO_PAIRS = {
 export const HERO_ACCENTS = {
   '/images/photos/jackets/black-faux-leather-1.jpg': '#D98A84', // red stripe
   '/images/photos/shirts/green-stripe-oxford-1.jpg': '#8FA8E0', // blue check
-  '/images/photos/jackets/beige-blazer-1.jpg': '#E4D3B2', // beige blazer
+  '/images/photos/jackets/beige-blazer-1.jpg': '#D4D4D4', // beige blazer
   '/images/photos/shirts/navy-check-1.jpg': '#5FB295', // green cap
 }
 

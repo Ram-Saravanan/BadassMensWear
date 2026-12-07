@@ -35,7 +35,7 @@ export default function ProductsPage() {
   }, [products, query, sort])
 
   return (
-    <div className="pt-20 px-margin-mobile md:px-margin-desktop py-lg md:py-xl max-w-8xl mx-auto">
+    <div className="pt-28 px-margin-mobile md:px-margin-desktop pb-lg md:pb-xl max-w-8xl mx-auto">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-md md:gap-0 mb-lg">
         <div>
           {query ? (

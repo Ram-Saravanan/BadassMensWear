@@ -1,17 +1,7 @@
 import { MapPin, RefreshCw, Truck, Wallet } from 'lucide-react'
 import AccentLast from '../ui/AccentLast'
-
-function InstagramMark({ size = 16, ...props }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none" />
-    </svg>
-  )
-}
-
-const INSTAGRAM_HOME = 'https://www.instagram.com/badass_mens_wear/'
+import Doodle from '../ui/Doodle'
+import PixelTransition from '../ui/PixelTransition'
 
 const MAPS_LINK = 'https://maps.app.goo.gl/7NpxNdMteYzb3ZBg9'
 const MAP_EMBED = 'https://www.google.com/maps?q=13.0315246,80.1914503&z=16&output=embed'
@@ -23,25 +13,54 @@ const PERKS = [
 ]
 
 // Closing section: where the shop is, then what it promises.
-export default function InstagramSection({ community = {} }) {
-  const instagramUrl = community.instagramUrl?.trim() || INSTAGRAM_HOME
-
+export default function InstagramSection() {
   return (
     <section className="px-4 md:px-8" aria-label="Visit our store">
-      <div className="mx-auto mb-10 grid max-w-[1440px] overflow-hidden rounded-[30px] bg-[#111111] text-white lg:grid-cols-[0.8fr_1.2fr]">
-        <div className="flex flex-col justify-center p-8 md:p-12">
-          <h2 className="text-[34px] font-semibold leading-tight md:text-[48px]"><AccentLast text="Try it on in store" /></h2>
-          <p className="mt-4 max-w-[40ch] text-[15px] leading-7 text-white/70">Feel the fabric, check the fit and walk out wearing it. Find us in Chennai.</p>
-          <a href={MAPS_LINK} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 self-start rounded-full bg-white px-6 py-3.5 text-[13px] font-semibold text-[#111111] transition-opacity hover:opacity-80">
+      {/* The storefront art is empty on the left, which is where the words go. */}
+      <div className="store-banner mx-auto max-w-[1440px] overflow-hidden rounded-[30px] md:relative md:aspect-[1570/488]">
+        <img src="/images/store-dark.jpg?v=3" alt="" loading="lazy" className="h-[210px] w-full object-cover object-right md:absolute md:inset-0 md:h-full" />
+        <div className="relative flex flex-col justify-center p-8 md:h-full md:w-[52%] md:p-10 lg:p-14">
+          <h2 className="text-[28px] font-semibold leading-tight md:text-[36px]"><AccentLast text="Try it on in store" /></h2>
+          <p className="mt-3 max-w-[38ch] text-[15px] leading-7 opacity-70">Feel the fabric, check the fit and walk out wearing it. Find us in Chennai.</p>
+          <a href={MAPS_LINK} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 self-start rounded-full bg-[#EDEDEC] px-6 py-3.5 text-[13px] font-semibold text-[#101010] transition-opacity hover:opacity-80">
             <MapPin size={16} aria-hidden="true" /> Get directions
           </a>
         </div>
-        <div className="map-reveal relative h-[320px] overflow-hidden lg:h-[420px]">
-          <iframe title="Map to Badass Menswear" src={MAP_EMBED} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-full w-full border-0" />
-          <div aria-hidden="true" className="map-veil" />
-          <div aria-hidden="true" className="map-ring" />
-        </div>
       </div>
+
+      {/* A loop-the-loop doodle that draws itself once, when it first comes into view. */}
+      <div aria-hidden="true" className="relative mx-auto h-[150px] max-w-[1440px] text-[#111111]">
+        <Doodle className="absolute right-[calc(50%-30px)] top-0 h-full w-auto max-w-[55%]" />
+        <p className="absolute left-1/2 top-1/2 ml-5 -translate-y-1/2 whitespace-nowrap text-[18px] font-semibold tracking-tight md:ml-16 md:text-[40px]"><AccentLast text="We’re right here" /></p>
+      </div>
+
+      {/* Pixels sweep out from the pointer to uncover the map; clicking it opens Google Maps. */}
+      <PixelTransition
+        once
+        pattern="ripple"
+        pixelAnimation="grow"
+        pixelShape="rounded"
+        gridSize={36}
+        pixelColor="#3A3B3E"
+        aspectRatio="auto"
+        className="store-map mx-auto mb-10 h-[300px] max-w-[1440px] lg:h-[360px]"
+        firstContent={
+          <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#131416] text-white">
+            <MapPin size={30} aria-hidden="true" />
+            <p className="text-[18px] font-semibold">Find us on the map</p>
+            <p className="text-[13px] text-white/60">Hover or tap to open</p>
+          </div>
+        }
+        secondContent={
+          <div className="relative h-full w-full">
+            <iframe title="Map to Badass Menswear" src={MAP_EMBED} tabIndex={-1} referrerPolicy="no-referrer-when-downgrade" className="h-full w-full border-0" />
+            {/* Covers the embed: its pin popup fails to load, so any click opens the real Google Maps. */}
+            <a href={MAPS_LINK} target="_blank" rel="noreferrer" aria-label="Open our store in Google Maps" className="group absolute inset-0">
+              <span className="absolute right-4 top-4 rounded-full bg-[#111] px-4 py-2.5 text-[12px] font-semibold text-white shadow-lg group-hover:opacity-85">Open in Google Maps ↗</span>
+            </a>
+          </div>
+        }
+      />
 
       <div className="mx-auto flex max-w-[1440px] flex-col gap-6 border-y border-[#EAEAEA] py-8 md:flex-row md:items-center md:justify-between">
         {PERKS.map(({ icon: Icon, title, copy }) => (
@@ -53,9 +72,6 @@ export default function InstagramSection({ community = {} }) {
             </div>
           </div>
         ))}
-        <a href={instagramUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 self-start rounded-full bg-[#111111] px-5 py-3 text-[13px] font-semibold text-white transition-opacity hover:opacity-80 md:self-auto">
-          <InstagramMark size={16} aria-hidden="true" /> Follow us on Instagram
-        </a>
       </div>
     </section>
   )

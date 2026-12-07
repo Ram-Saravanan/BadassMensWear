@@ -17,9 +17,10 @@ export default defineConfig({
     include: ['react', 'react-dom', 'react-router-dom', 'zustand', 'framer-motion', 'react-hot-toast'],
   },
   build: {
-    // Main chunk is ~154 kB gzipped — well within acceptable limits.
-    // The 500 kB warning refers to raw minified size, not what users download.
-    chunkSizeWarningLimit: 550,
+    // Libraries change rarely, so a separate file stays cached between deploys.
+    rolldownOptions: {
+      output: { codeSplitting: { groups: [{ name: 'vendor', test: /node_modules[\/](react|react-dom|react-router|react-router-dom|framer-motion|motion-dom|motion-utils|scheduler)[\/]/ }] } },
+    },
   },
 })
 

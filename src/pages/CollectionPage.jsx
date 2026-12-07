@@ -49,6 +49,7 @@ export default function CollectionPage() {
   const { slug } = useParams()
   const [searchParams, setSearchParams] = useSearchParams()
   const [filterOpen, setFilterOpen] = useState(true)
+  const [mobileFilters, setMobileFilters] = useState(false)
   const [view, setView] = useState('grid')
   const [baseProducts, setBaseProducts] = useState([])
 
@@ -126,19 +127,19 @@ export default function CollectionPage() {
         </div>
       </div>
 
-      <div className="flex max-w-[1440px] mx-auto px-4 md:px-8 pb-16 gap-6">
+      <div className="flex flex-col md:flex-row max-w-[1440px] mx-auto px-4 md:px-8 pb-16 gap-4 md:gap-6">
         {/* Filter Sidebar */}
         <AnimatePresence>
-          {filterOpen && (
+          {(filterOpen || mobileFilters) && (
             <motion.aside
               initial={{ width: 0, opacity: 0 }}
               animate={{ width: 240, opacity: 1 }}
               exit={{ width: 0, opacity: 0 }}
               transition={{ duration: 0.22 }}
-              className="flex-shrink-0 overflow-hidden hidden md:block"
+              className={`flex-shrink-0 overflow-hidden ${mobileFilters ? 'max-md:!w-full' : 'max-md:hidden'}`}
             >
               <div
-                className="w-60 bg-white p-6 sticky top-[88px]"
+                className="w-full md:w-60 bg-white p-6 md:sticky md:top-[88px]"
                 style={{ borderRadius: 24 }}
               >
                 <div className="flex justify-between items-center mb-6">
@@ -208,6 +209,15 @@ export default function CollectionPage() {
             className="bg-white px-5 py-3 mb-5 flex justify-between items-center"
             style={{ borderRadius: 16 }}
           >
+            <button
+              type="button"
+              onClick={() => setMobileFilters(o => !o)}
+              aria-expanded={mobileFilters}
+              className="flex md:hidden items-center gap-2 text-[12px] font-semibold text-[#666666] uppercase tracking-wide"
+            >
+              <span aria-hidden="true" className="material-symbols-outlined" style={{ fontSize: 16 }}>tune</span>
+              Filters
+            </button>
             <button
               onClick={() => setFilterOpen(o => !o)}
               className="hidden md:flex items-center gap-2 text-[12px] font-semibold text-[#666666] hover:text-[#111111] transition-colors uppercase tracking-wide"

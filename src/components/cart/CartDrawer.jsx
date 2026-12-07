@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import useCartStore from '../../store/useCartStore'
 import { formatPrice } from '../../utils'
 import { FREE_SHIPPING_THRESHOLD } from '../../constants'
@@ -19,18 +20,30 @@ export default function CartDrawer() {
     return () => { document.body.style.overflow = '' }
   }, [isOpen])
 
-  if (!isOpen) return null
-
+  // AnimatePresence keeps both layers mounted long enough to animate out.
   return (
-    <>
+    <MotionConfig reducedMotion="user">
+    <AnimatePresence>
       {/* Overlay */}
-      <div
-        className="fixed inset-0 bg-white/40 z-40 backdrop-blur-md"
+      {isOpen && <motion.div
+        key="overlay"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.4 }}
+        className="fixed inset-0 bg-white/40 z-[70] backdrop-blur-md"
         onClick={closeCart}
-      />
+      />}
 
       {/* Drawer */}
-      <div className="fixed top-0 right-0 h-full w-full max-w-md bg-white/80 backdrop-blur-2xl border-l border-white/50 z-50 flex flex-col shadow-2xl animate-slide-in-right">
+      {isOpen && <motion.div
+        key="drawer"
+        initial={{ x: '100%' }}
+        animate={{ x: 0 }}
+        exit={{ x: '100%' }}
+        transition={{ duration: 0.45, ease: [0.32, 0.72, 0, 1] }}
+        className="cart-drawer fixed top-0 right-0 h-full w-full max-w-md bg-white/80 backdrop-blur-2xl border-l border-white/50 z-[80] flex flex-col overflow-hidden rounded-l-[28px] shadow-2xl"
+      >
         {/* Header */}
         <div className="flex justify-between items-center px-md py-md border-b border-[#EAEAEA]">
           <div className="flex items-center gap-sm">
@@ -72,12 +85,7 @@ export default function CartDrawer() {
                 <h3 className="font-headline-md text-primary mb-2">Your bag is empty</h3>
                 <p className="font-body-md text-on-surface-variant">Add your first piece to get started.</p>
               </div>
-              <button
-                onClick={closeCart}
-                className="btn-primary"
-              >
-                <Link to="/products">Explore Collections</Link>
-              </button>
+              <Link to="/products" onClick={closeCart} className="btn-primary">Explore Collections</Link>
             </div>
           ) : (
             items.map(item => (
@@ -121,8 +129,9 @@ export default function CartDrawer() {
             </Link>
           </div>
         )}
-      </div>
-    </>
+      </motion.div>}
+    </AnimatePresence>
+    </MotionConfig>
   )
 }
 
@@ -130,7 +139,7 @@ function CartItem({ item, onRemove, onUpdateQty }) {
   return (
     <div className="flex gap-md p-md glass-panel group hover:border-primary/30 transition-colors">
       {/* Image */}
-      <Link to={item.product.collectionPath || `/products/${item.product.slug}`} className="w-20 h-24 bg-surface-container overflow-hidden flex-shrink-0">
+      <Link to={item.product.collectionPath || `/products/${item.product.slug}`} className="w-20 h-24 rounded-2xl bg-surface-container overflow-hidden flex-shrink-0">
         <img
           src={item.product.images[0]}
           alt={item.product.name}

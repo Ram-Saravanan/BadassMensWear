@@ -25,7 +25,7 @@ export default function MobileNav() {
           return (
             <button
               key={tab.label}
-              className="flex flex-col items-center gap-0.5 px-3 py-1 text-[#999999]"
+              className="flex flex-col items-center gap-0.5 px-1.5 py-1 sm:px-3 text-[#999999]"
               onClick={() => useSearchStore?.getState?.()?.openSearch?.()}
             >
               <span className="material-symbols-outlined" style={{ fontSize: 22 }}>{tab.icon}</span>
@@ -38,7 +38,7 @@ export default function MobileNav() {
           <Link
             key={tab.label}
             to={tab.href}
-            className={`flex flex-col items-center gap-0.5 px-3 py-1 relative transition-colors ${isActive ? 'text-[#111111]' : 'text-[#999999]'}`}
+            className={`flex flex-col items-center gap-0.5 px-1.5 py-1 sm:px-3 relative transition-colors ${isActive ? 'text-[#111111]' : 'text-[#999999]'}`}
           >
             <span
               className="material-symbols-outlined"

@@ -6,7 +6,7 @@ import { useAdminStore } from '../../store/useAdminStore'
 import RollText from '../ui/RollText'
 import { DEFAULT_STOREFRONT, HERO_PAIRS, HERO_ACCENTS, HERO_FRAMED } from '../../store/heroDefaults'
 
-const ARROW = 'grid h-11 w-11 place-items-center rounded-full border border-white/25 text-xl transition hover:border-decal hover:text-decal focus-visible:outline focus-visible:outline-2 focus-visible:outline-decal'
+const ARROW = 'grid h-11 w-11 select-none place-items-center rounded-full border border-white/25 text-xl text-white transition hover:border-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white'
 
 const EASE = [0.77, 0, 0.18, 1]
 
@@ -61,33 +61,33 @@ export default function Hero() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <section onFocus={e => e.target.matches(':focus-visible') && setPaused(true)} onBlur={() => setPaused(false)} style={{ '--accent': HERO_ACCENTS[campaign.image || DEFAULT_STOREFRONT.image] }} className="px-4 pb-7 pt-[106px] md:px-8">
-      <div className="mx-auto max-w-[1440px]">
-        <div className="grid overflow-hidden rounded-[26px] text-white lg:grid-cols-[1fr_auto] min-[1360px]:grid-cols-[1fr_auto_auto]">
+    <section onFocus={e => e.target.matches(':focus-visible') && setPaused(true)} onBlur={() => setPaused(false)} style={{ '--accent': HERO_ACCENTS[campaign.image || DEFAULT_STOREFRONT.image] }} className="px-4 pb-7 pt-[106px] md:px-8 lg:flex lg:min-h-svh lg:flex-col lg:justify-center">
+      <div className="mx-auto w-full max-w-[1440px]">
+        <div className="grid overflow-hidden rounded-[26px] text-white lg:grid-cols-[1fr_auto] min-[1500px]:grid-cols-[1fr_auto_auto]">
           {second && (
-            <div className="relative hidden aspect-[4/5] h-[540px] overflow-hidden min-[1360px]:order-2 min-[1360px]:block">
+            <div className="relative hidden aspect-[4/5] h-[540px] overflow-hidden min-[1500px]:order-2 min-[1500px]:block">
               <Glide src={HERO_FRAMED[second] || second} alt="" />
             </div>
           )}
-          <div className="relative aspect-[4/5] overflow-hidden lg:order-2 lg:h-[540px] min-[1360px]:order-3">
+          <div className="relative h-[240px] overflow-hidden sm:h-[420px] lg:order-2 lg:aspect-[4/5] lg:h-[540px] min-[1500px]:order-3">
             <Glide src={HERO_FRAMED[campaign.image] || campaign.image || DEFAULT_STOREFRONT.image} alt={campaign.title} delay={0.15} />
           </div>
 
           <div className="flex flex-col justify-between gap-5 bg-glass p-6 md:p-8">
-            <div className="flex items-center gap-3">
+            <div className="hidden items-center gap-3 lg:flex">
               {/* lighten blends the logo's black background into the panel. */}
-              <img src="/images/badass-mens-wear-logo.png" alt="" className="h-24 w-24 mix-blend-lighten grayscale brightness-150 md:h-28 md:w-28" />
-              <Wordmark className="text-[64px] text-white" />
+              <img src="/images/badass-mens-wear-logo.png" alt="" className="h-10 w-10 mix-blend-lighten grayscale brightness-150" />
+              <Wordmark className="text-[26px] text-white" />
             </div>
 
             <div key={index}>
-              <motion.h1 {...rise(0)} className={`hero-title max-w-[12ch] text-[48px] font-bold leading-[1.02] md:text-[64px] ${sans}`}>
+              <motion.h1 {...rise(0)} className={`hero-title max-w-[12ch] text-[36px] font-semibold leading-[1.05] md:text-[48px] ${sans}`}>
                 {words.length > 0 && <span className="block">{words.join(' ')}</span>}
                 <span className="block font-accent text-[1.15em] font-normal italic text-decal">{accent}</span>
               </motion.h1>
-              <motion.p {...rise(1)} className="mt-4 max-w-[40ch] text-base text-white/70">{campaign.subtitle}</motion.p>
+              <motion.p {...rise(1)} className="mt-4 max-w-[40ch] text-sm text-white/60">{campaign.subtitle}</motion.p>
               <motion.div {...rise(2)}>
-              <Link to={campaign.buttonLink || '/products'} className="group relative mt-7 inline-block overflow-hidden rounded-full bg-decal px-8 py-4 text-sm font-bold text-glass focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-decal">
+              <Link to={campaign.buttonLink || '/products'} className="group relative mt-7 inline-block overflow-hidden rounded-full bg-decal px-6 py-3 text-[13px] font-semibold text-glass focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-decal">
                 {/* White fill rises from the bottom on hover. */}
                 <span aria-hidden="true" className="absolute inset-0 translate-y-full rounded-[50%_50%_0_0] bg-white transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-hover:rounded-none group-focus-visible:translate-y-0 motion-reduce:transition-none" />
                 <span className="relative"><RollText text={campaign.buttonText || 'Shop all'} /></span>

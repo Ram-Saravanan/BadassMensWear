@@ -1,6 +1,6 @@
 import Wordmark from '../ui/Wordmark'
 import { useEffect, useState } from 'react'
-import { Navigate, Outlet } from 'react-router-dom'
+import { Outlet } from 'react-router-dom'
 import { isSupabaseConfigured, supabase } from '../../lib/supabase'
 
 export default function AdminAccessGate() {

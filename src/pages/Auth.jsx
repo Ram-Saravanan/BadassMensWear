@@ -166,7 +166,7 @@ function AuthLayout({ title, subtitle, footer, children }) {
           />
         </div>
         <div className="relative z-10 text-center px-xl">
-          <Link to="/" aria-label="Badass Menswear" className="text-white"><Wordmark className="text-[64px]" /></Link>
+          <Link to="/" aria-label="Badass Menswear" className="text-white"><Wordmark className="mx-auto text-[64px]" /></Link>
         </div>
       </div>
 

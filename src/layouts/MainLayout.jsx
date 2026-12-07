@@ -1,31 +1,31 @@
 import { Outlet, useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 import Navbar from '../components/layout/Navbar'
 import Footer from '../components/layout/Footer'
-import AnnouncementBar from '../components/layout/AnnouncementBar'
 import CartDrawer from '../components/cart/CartDrawer'
 import SearchOverlay from '../components/search/SearchOverlay'
 import MobileNav from '../components/layout/MobileNav'
+import ClickSpark from '../components/ui/ClickSpark'
 
 export default function MainLayout() {
   const { pathname } = useLocation()
 
-  // Scroll to top on route change
-  useEffect(() => {
+  // Scroll to top on route change, before the new page is painted (otherwise the footer flashes)
+  useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [pathname])
 
   return (
-    <div className="storefront min-h-screen flex flex-col">
-      <AnnouncementBar />
+    <ClickSpark className="storefront min-h-screen flex flex-col" style={{ height: 'auto' }} sparkColor="#9CA3AF" sparkSize={10} sparkRadius={22}>
       <Navbar />
-      <main className="flex-1 relative pb-[60px] md:pb-0">
+      {/* At least a screen tall, so the footer cannot jump into view while a page is still loading. */}
+      <main className="flex-1 relative min-h-svh pb-[60px] md:pb-0">
         <Outlet />
       </main>
       <Footer />
       <MobileNav />
       <CartDrawer />
       <SearchOverlay />
-    </div>
+    </ClickSpark>
   )
 }

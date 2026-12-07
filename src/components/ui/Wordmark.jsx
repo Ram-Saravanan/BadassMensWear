@@ -1,10 +1,14 @@
-// The brand lockup. Set its size with a text-[..px] class (the size of "Badass"); colour is inherited.
+import BadassLetters from './BadassLetters'
+
+// The brand lockup. Set its size with a text-[..px] class; colour is inherited.
+// Drawn as one SVG so spacing and alignment stay the same at every size.
 export default function Wordmark({ className = '' }) {
   return (
-    <span className={`inline-flex flex-col text-left normal-case ${className}`}>
-      <span className="font-accent font-normal italic leading-[0.75] tracking-normal">Badass</span>
-      {/* 8px floor keeps the small line readable in the navbar. */}
-      <span className="mt-[0.4em] font-poppins text-[max(0.22em,8px)] font-bold uppercase leading-none tracking-[0.42em]">Menswear</span>
+    <span className={`block w-fit leading-none ${className}`}>
+      <svg role="img" aria-label="Badass Menswear" viewBox="0 0 503 116" fill="currentColor" className="block w-[4em] overflow-visible">
+        <BadassLetters />
+        <text x="0" y="115" textLength="503" fontSize="46" fontWeight="500" className="font-brand">MENSWEAR</text>
+      </svg>
     </span>
   )
 }

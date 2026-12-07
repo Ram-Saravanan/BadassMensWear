@@ -38,6 +38,16 @@ export default function CartPage() {
     if (result.success) setCouponCode('')
   }
 
+  // Do not move on to payment without somewhere to deliver.
+  const nextStep = () => {
+    if (step === 1) {
+      const missing = ['name', 'email', 'street', 'city', 'postal'].some(k => !address[k].trim())
+      if (missing) return toast.error('Please fill in every address field', TOAST_STYLE)
+      if (!/^S+@S+.S+$/.test(address.email.trim())) return toast.error('Enter a valid email address', TOAST_STYLE)
+    }
+    setStep(s => s + 1)
+  }
+
   return (
     <div className="pt-[88px] min-h-screen bg-[#F5F5F5]">
       {/* Free Shipping Progress Bar */}
@@ -280,7 +290,7 @@ export default function CartPage() {
             {items.length > 0 && (
               step < 3 ? (
                 <button
-                  onClick={() => setStep(s => s + 1)}
+                  onClick={nextStep}
                   className="w-full bg-[#111111] text-white py-4 text-[12px] font-semibold hover:opacity-80 transition-opacity uppercase tracking-wider"
                   style={{ borderRadius: 9999 }}
                 >

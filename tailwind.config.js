@@ -12,7 +12,7 @@ export default {
       // ── Design System Color Tokens ─────────────────────────────────────
       colors: {
         // Core
-        decal: "#C9B79C",
+        decal: "#D4D4D4",
         glass: "#101114",
 
         primary: "#111111",
