@@ -7,11 +7,12 @@ export function cn(...inputs) {
 }
 
 // Format currency
-export function formatPrice(amount, currency = 'USD') {
-  return new Intl.NumberFormat('en-US', {
+export function formatPrice(amount, currency = 'INR') {
+  return new Intl.NumberFormat('en-IN', {
     style: 'currency',
     currency,
-    minimumFractionDigits: 2,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
   }).format(amount)
 }
 

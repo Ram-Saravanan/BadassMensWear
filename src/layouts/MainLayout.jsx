@@ -16,7 +16,7 @@ export default function MainLayout() {
   }, [pathname])
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="storefront min-h-screen flex flex-col">
       <AnnouncementBar />
       <Navbar />
       <main className="flex-1 relative pb-[60px] md:pb-0">

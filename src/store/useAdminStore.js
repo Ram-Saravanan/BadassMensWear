@@ -1,6 +1,25 @@
 import { create } from 'zustand'
+import { DEFAULT_STOREFRONT, DEFAULT_HERO_MOODS } from './heroDefaults'
 import { persist } from 'zustand/middleware'
 import { PRODUCTS } from '../mock/products'
+
+// Default storefront content
+const PROMO_CARDS = [
+  { label: 'Linen shirts for hot days', href: '/collections/linen', img: '/images/photos/shirts/red-stripe-linen-1.jpg', bg: '#E4E8EE' },
+  { label: 'Shoes that finish the outfit', href: '/collections/shoes', img: '/images/photos/shoes/brown-horsebit-loafer-1.jpg', bg: '#EAE4DC' },
+]
+const CATEGORY_CARDS = [
+  { id: 'c1', label: 'Shirts', href: '/collections/shirts', img: '/images/photos/shirts/navy-check-1.jpg' },
+  { id: 'c2', label: 'Trousers', href: '/collections/trousers', img: '/images/photos/trousers/brown-pleated-1.jpg' },
+  { id: 'c3', label: 'Shoes', href: '/collections/shoes', img: '/images/photos/shoes/cream-high-top-1.jpg' },
+  { id: 'c4', label: 'Accessories', href: '/collections/accessories', img: '/images/photos/accessories/olive-tote-1.jpg' },
+]
+const COMMUNITY_IMAGES = ['/images/photos/jackets/black-faux-leather-1.jpg', '/images/photos/trousers/black-cargo-1.jpg', '/images/photos/shoes/cream-high-top-1.jpg', '/images/photos/tshirts/stripe-rugby-polo-1.jpg']
+const SOCIAL_PROOF_ITEMS = [
+  { id: 'sp1', text: 'New shirts in every week', active: true },
+  { id: 'sp2', text: 'Cash on delivery available', active: true },
+  { id: 'sp3', text: 'Easy 3-day returns', active: true },
+]
 
 function generateOrders() {
   const statuses = ['Processing', 'Shipped', 'Delivered', 'Cancelled']
@@ -13,7 +32,7 @@ function generateOrders() {
       id: `ATL-${String(10482 + i).padStart(5, '0')}`,
       customer: names[i % names.length],
       email: `user${i + 1}@example.com`,
-      product: PRODUCTS[i % PRODUCTS.length]?.name || 'Metropolis Parka',
+      product: PRODUCTS[i % PRODUCTS.length]?.name || 'Rust Solid Shirt',
       amount: Math.floor(Math.random() * 1200) + 150,
       status,
       date: new Date(Date.now() - Math.random() * 30 * 86400000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
@@ -57,8 +76,8 @@ function generateCustomers() {
     ],
     timeline: [
       { type: 'joined',  icon: 'person_add',   label: 'Account Created',       detail: `via ${c.channel}`,                           date: c.joinDate },
-      { type: 'order',   icon: 'shopping_bag', label: 'First Purchase',         detail: 'Metropolis Parka — $480',                     date: c.joinDate },
-      { type: 'email',   icon: 'mail',         label: 'Welcome Email Sent',     detail: 'Subject: Welcome to ATELIER',                 date: c.joinDate },
+      { type: 'order',   icon: 'shopping_bag', label: 'First Purchase',         detail: 'Black Leather Biker Jacket — ₹3,499',                     date: c.joinDate },
+      { type: 'email',   icon: 'mail',         label: 'Welcome Email Sent',     detail: 'Subject: Welcome to Badass Menswear',                 date: c.joinDate },
       { type: 'loyalty', icon: 'star',         label: 'Loyalty Tier Upgraded',  detail: `Now ${c.segment} member`,                    date: 'Mar 01, 2025' },
     ],
     banned: false,
@@ -76,7 +95,7 @@ const initialActivities = [
 export const useAdminStore = create(persist(
   (set) => ({
     customers: generateCustomers(),
-    products: PRODUCTS.slice(0, 30),
+    products: PRODUCTS,
     orders: generateOrders(),
     activities: initialActivities,
     stats: {
@@ -85,51 +104,30 @@ export const useAdminStore = create(persist(
       customers: 8934,
       conversion: 3.2,
     },
-    storefront: {
-      title: 'The Fall Collection',
-      subtitle: 'Spring / Summer 2026 — Campaign One',
-      buttonText: 'Shop Women',
-      buttonLink: '/collections/women',
-      image: '/hero-bg.jpg',
-    },
+    storefront: DEFAULT_STOREFRONT,
     storefrontCMS: {
-      announcement: { text: "FREE GLOBAL SHIPPING ON ORDERS OVER $500", link: "", active: true },
-      theme: { mode: 'Light', primaryColor: '#000000', font: 'Inter', isFunkyMode: true },
+      announcement: { text: "FREE SHIPPING ON ORDERS ABOVE ₹999", link: "", active: true },
+      theme: { mode: 'Light', primaryColor: '#000000', font: 'Inter' },
 
       // Hero Moods — 3 presets the admin can switch between
       activeHeroMood: null, // null = use main storefront hero
-      heroMoods: [
-        { id: 'summer', name: 'Summer Campaign', image: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1400&q=80', title: 'The Summer Edit', subtitle: 'Light fabrics for warm days — SS26', buttonText: 'Shop Summer', buttonLink: '/collections/women' },
-        { id: 'winter', name: 'Winter Editorial', image: 'https://images.unsplash.com/photo-1520975916090-3105956dac38?w=1400&q=80', title: 'Winter Archive', subtitle: 'The new cold-weather collection — FW25', buttonText: 'Explore Now', buttonLink: '/collections/men' },
-        { id: 'sale', name: 'Sale Mode', image: 'https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1400&q=80', title: 'Archive Sale', subtitle: 'Up to 40% off — limited time only', buttonText: 'Shop The Sale', buttonLink: '/collections/sale' }
-      ],
+      heroMoods: DEFAULT_HERO_MOODS,
 
       // Homepage section order & visibility
       sections: [
         { id: 'hero', label: 'Hero Banner', visible: true },
-        { id: 'promoCards', label: 'Promo Cards', visible: true },
-        { id: 'ticker', label: 'Marquee Ticker', visible: true },
-        { id: 'spotlight', label: 'Spotlight Product', visible: false },
-        { id: 'categories', label: 'Category Grid', visible: true },
-        { id: 'popular', label: 'Popular Products', visible: true },
-        { id: 'theEdit', label: 'The Edit Collection', visible: false },
-        { id: 'newArrivals', label: 'New Arrivals Slider', visible: true },
-        { id: 'flashSale', label: 'Flash Sale Banner', visible: true },
+        { id: 'flashSale', label: 'Sale Banner', visible: true },
         { id: 'bestSellers', label: 'Best Sellers', visible: true },
-        { id: 'brandStory', label: 'Brand Story Strip', visible: false },
         { id: 'community', label: 'Community / UGC', visible: true },
       ],
 
       // Promo Cards
-      promoCards: [
-        { label: 'Where dreams meet couture', href: '/collections/women', img: '/images/bottoms.png', bg: '#E8DDD0' },
-        { label: 'Enchanting styles for every women', href: '/collections/women', img: '/images/outerwear.png', bg: '#EDE5E2' }
-      ],
+      promoCards: PROMO_CARDS,
 
       // Marquee Ticker
       tickerItems: [
         { id: 't1', text: 'New Season Drop', active: true },
-        { id: 't2', text: 'Free Shipping Over $150', active: true },
+        { id: 't2', text: 'Free Shipping Above ₹999', active: true },
         { id: 't3', text: 'Luxury Essentials In', active: true },
         { id: 't4', text: 'Limited Drops Weekly', active: true },
         { id: 't5', text: 'Complimentary Gift Wrapping', active: true }
@@ -139,27 +137,18 @@ export const useAdminStore = create(persist(
       // Social Proof Ticker (replaces or supplements the text marquee)
       socialProof: {
         active: false,
-        items: [
-          { id: 'sp1', text: '🛍 Someone in Paris just bought the Cashmere Overshirt', active: true },
-          { id: 'sp2', text: '⭐ 4.9/5 — 2,400+ verified reviews', active: true },
-          { id: 'sp3', text: '🔥 Silk Midi Dress — only 3 left in stock', active: true }
-        ]
+        items: SOCIAL_PROOF_ITEMS
       },
 
       // Category Cards
-      categoryCards: [
-        { id: 'c1', label: 'Shoes', href: '/collections/footwear', img: '/images/sneakers.png' },
-        { id: 'c2', label: 'Bags', href: '/collections/accessories', img: '/images/accessories.png' },
-        { id: 'c3', label: 'T-Shirts', href: '/collections/women', img: '/images/tops.png' },
-        { id: 'c4', label: 'Outerwear', href: '/collections/men', img: '/images/outerwear.png' }
-      ],
+      categoryCards: CATEGORY_CARDS,
 
       // Flash Sale Banner
       flashSale: {
-        title: 'Archive Sale',
-        description: 'Up to 40% off selected seasonal staples.',
-        discountText: 'Up to 40% off',
-        ctaText: 'Access Sale',
+        title: 'Sale',
+        description: 'Selected shirts, trousers and shoes at lower prices.',
+        discountText: '',
+        ctaText: 'Shop the sale',
         ctaLink: '/collections/sale',
         useDeadlineDate: false, // false = daily countdown; true = specific date
         deadlineDate: '' // ISO date string e.g. '2026-12-31T23:59:59'
@@ -185,19 +174,14 @@ export const useAdminStore = create(persist(
 
       // Community / UGC
       community: {
-        title: 'BADASS MENS WEAR',
+        title: 'Badass Menswear',
         superLabel: 'Instagram Community',
-        description: 'Fresh drops and real fits from Perambur.',
+        description: 'New drops and outfit ideas.',
         hashtag: '#BadassMensWear',
         ctaStyle: 'hashtag', // 'hashtag' | 'instagram'
         instagramHandle: '',
         instagramUrl: '',
-        images: [
-          '/images/outerwear.png',
-          '/images/bottoms.png',
-          '/images/sneakers.png',
-          '/images/knitwear.png'
-        ]
+        images: COMMUNITY_IMAGES
       },
 
       // Section heading labels
@@ -213,15 +197,14 @@ export const useAdminStore = create(persist(
       },
 
       navigation: [
-        { id: 1, label: 'New Arrivals', url: '/collections/new-arrivals' },
-        { id: 2, label: 'Men', url: '/collections/men' },
-        { id: 3, label: 'Women', url: '/collections/women' },
-        { id: 4, label: 'Collections', url: '/products' },
-        { id: 5, label: 'Luxury Essentials', url: '/collections/premium' },
+        { id: 1, label: 'New', url: '/collections/new-arrivals' },
+        { id: 2, label: 'Shirts', url: '/collections/shirts' },
+        { id: 3, label: 'T-shirts', url: '/collections/t-shirts' },
+        { id: 4, label: 'Trousers', url: '/collections/trousers' },
         { id: 6, label: 'Accessories', url: '/collections/accessories' },
-        { id: 7, label: 'Sale', url: '/collections/sale' }
+        { id: 5, label: 'Sale', url: '/collections/sale' }
       ],
-      seo: { metaTitle: 'ATELIER | Official Online Store', metaDescription: 'Luxury ready-to-wear.', ogImage: '/social.jpg' },
+      seo: { metaTitle: 'Badass Menswear | Official Online Store', metaDescription: 'Shirts, trousers, jackets and shoes for men.', ogImage: '/social.jpg' },
       landingPages: [
         { id: 'LP1', title: 'Summer Sale 2026', url: '/pages/summer-2026', status: 'Draft', scheduledDate: '2026-06-15' },
         { id: 'LP2', title: 'The Archives', url: '/pages/archives', status: 'Published', scheduledDate: 'Past' }
@@ -253,7 +236,7 @@ export const useAdminStore = create(persist(
       { id: 'LOG-003', date: 'May 28, 2026', user: 'Admin', action: 'Manual Adjustment', detail: 'Removed 2 units (Damaged)' }
     ],
     settings: {
-      storeName: 'ATELIER', email: 'admin@atelier.com', currency: 'USD',
+      storeName: 'Badass Menswear', email: 'admin@example.com', currency: 'USD',
       taxRate: '8.5', freeShippingThreshold: '200', lowStockAlert: '5',
       enableReviews: true, enableWishlist: true, maintenanceMode: false,
     },
@@ -264,9 +247,9 @@ export const useAdminStore = create(persist(
         { id: 'R3', name: 'Merchandiser', permissions: ['Write Products', 'Read Orders', 'Write Inventory'], users: 4 }
       ],
       auditLogs: [
-        { id: 'AL-901', timestamp: '2026-06-04 14:32:10', user: 'admin@atelier.com', action: 'Modified Shipping Threshold', ip: '192.168.1.104' },
+        { id: 'AL-901', timestamp: '2026-06-04 14:32:10', user: 'admin@example.com', action: 'Modified Shipping Threshold', ip: '192.168.1.104' },
         { id: 'AL-900', timestamp: '2026-06-04 11:15:00', user: 'system', action: 'Automated Database Backup', ip: 'Internal' },
-        { id: 'AL-899', timestamp: '2026-06-03 09:42:15', user: 'admin@atelier.com', action: 'API Key Generated (Stripe Sync)', ip: '192.168.1.104' }
+        { id: 'AL-899', timestamp: '2026-06-03 09:42:15', user: 'admin@example.com', action: 'API Key Generated (Stripe Sync)', ip: '192.168.1.104' }
       ],
       apiKeys: [
         { id: 'AK-01', name: 'Headless Frontend Prod', token: 'sk_prod_a7f9...3b21', created: 'Jan 15, 2026', lastUsed: 'Just now', permissions: 'Read Only' },
@@ -329,7 +312,7 @@ export const useAdminStore = create(persist(
     ],
     abTests: [
       { id: 'AB1', name: 'Checkout Button Color', status: 'Running', duration: '14 days', control: { name: 'Black', cr: 3.1 }, variant: { name: 'Primary Blue', cr: 3.8 }, winner: 'Pending' },
-      { id: 'AB2', name: 'Welcome Email Subject', status: 'Completed', duration: '7 days', control: { name: 'Welcome to ATELIER', cr: 42.1 }, variant: { name: 'Here is your 10% off', cr: 54.3 }, winner: 'Variant' }
+      { id: 'AB2', name: 'Welcome Email Subject', status: 'Completed', duration: '7 days', control: { name: 'Welcome to Badass Menswear', cr: 42.1 }, variant: { name: 'Here is your 10% off', cr: 54.3 }, winner: 'Variant' }
     ],
     supportTickets: [
       { id: 'TCK-092', customer: 'Alex Chen', email: 'user1@example.com', subject: 'Return request for Parka', status: 'Open', date: '2 hrs ago', priority: 'High', slaDeadline: '2 hrs', assignedTo: 'Unassigned', escalationLevel: 0 },
@@ -647,48 +630,14 @@ export const useAdminStore = create(persist(
   }),
   {
     name: 'atelier-admin-v9',
-    version: 5,
-    migrate: persistedState => {
-      const cms = persistedState?.storefrontCMS
-      const promoCards = cms?.promoCards?.map(card => {
-        if (card.label === 'Where dreams meet couture' && card.img === '/images/dress.jpg') return { ...card, img: '/images/bottoms.png' }
-        if (card.label === 'Enchanting styles for every women' && card.img === '/images/knitwear.png') return { ...card, img: '/images/outerwear.png' }
-        return card
-      })
-      const communityImagesFromPreviousUpdate = ['/images/knitwear.png', '/images/dress.jpg', '/images/sneakers.png', '/images/accessories-jewelry.jpg']
-      const shouldRestoreCommunityDefaults = cms?.community?.images?.length === communityImagesFromPreviousUpdate.length && cms.community.images.every((image, index) => image === communityImagesFromPreviousUpdate[index])
-      const imageVariants = {
-        outerwear: ['/images/outerwear.png', '/images/outerwear-parka.jpg', '/images/men-outerwear-moto.jpg', '/images/men-outerwear-blazer.jpg', '/images/men-outerwear-shell.jpg'],
-        knitwear: ['/images/knitwear.png', '/images/men-knitwear-merino.jpg', '/images/men-knitwear-cardigan.jpg', '/images/men-knitwear-quarterzip.jpg'],
-        footwear: ['/images/boots.jpg', '/images/footwear-loafers.jpg', '/images/men-footwear-derby.jpg', '/images/men-footwear-chelsea.jpg', '/images/men-footwear-loafer.jpg'],
-        sneakers: ['/images/sneakers.png', '/images/sneakers-dark.jpg', '/images/sneakers-high-top.jpg', '/images/men-sneakers-white.jpg', '/images/men-sneakers-dark.jpg', '/images/men-sneakers-high.jpg'],
-        accessories: ['/images/accessories.png', '/images/accessories-bag-alt.jpg', '/images/accessories-jewelry.jpg', '/images/accessories-eyewear.jpg', '/images/accessories-watch.jpg'],
-        bottoms: ['/images/bottoms.png', '/images/bottoms-denim.jpg', '/images/picks-pleated-trouser.jpg', '/images/men-bottoms-jeans.jpg', '/images/men-bottoms-cargo.jpg', '/images/men-bottoms-pleated.jpg'],
-        tops: ['/images/tops.png', '/images/printed-tee.jpg', '/images/tops-shirt.jpg', '/images/picks-linen-shirt.jpg', '/images/picks-printed-shirt.jpg', '/images/picks-rust-shirt.jpg', '/images/picks-black-shirt.jpg', '/images/picks-plaid-shirt.jpg', '/images/men-tops-tee.jpg', '/images/men-tops-linen.jpg', '/images/men-tops-plaid.jpg'],
-      }
-      const defaultImageByCategory = { ...Object.fromEntries(Object.keys(imageVariants).map(category => [category, `/images/${category}.png`])), footwear: '/images/sneakers.png' }
-      const products = persistedState.products?.map((product, index) => {
-        if (product.collection !== 'men' || product.images?.[0] !== defaultImageByCategory[product.category]) return product
-        const variants = imageVariants[product.category] || []
-        const seed = Number(product.id) || index
-        return variants.length ? { ...product, images: [variants[Math.abs(seed) % variants.length], ...product.images.slice(1)] } : product
-      })
-      return {
-        ...persistedState,
-        ...(products ? { products } : {}),
-        ...(cms ? {
-          storefrontCMS: {
-            ...cms,
-            ...(promoCards ? { promoCards } : {}),
-            community: {
-              ...cms.community,
-              title: 'BADASS MENS WEAR',
-              hashtag: '#BadassMensWear',
-              ...(shouldRestoreCommunityDefaults ? { images: ['/images/outerwear.png', '/images/bottoms.png', '/images/sneakers.png', '/images/knitwear.png'] } : {}),
-            },
-          },
-        } : {}),
-      }
+    version: 15,
+    // The storefront was redesigned before launch, so saved copies of it are dropped
+    migrate: saved => {
+      const next = { ...saved }
+      delete next.storefront
+      delete next.storefrontCMS
+      delete next.products
+      return next
     },
   }
 ))

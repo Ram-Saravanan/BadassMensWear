@@ -2,11 +2,9 @@
 export const ROUTES = {
   HOME: '/',
   HOME_LIGHT: '/home-light',
-  EDITORIAL: '/editorial',
   PRODUCTS: '/products',
   PRODUCT_DETAIL: '/products/:slug',
   COLLECTION: '/collections/:slug',
-  WOMEN: '/collections/women',
   MEN: '/collections/men',
   SNEAKERS: '/collections/sneakers',
   FOOTWEAR: '/collections/footwear',
@@ -22,8 +20,6 @@ export const ROUTES = {
   WINTER: '/collections/winter',
   FESTIVAL: '/collections/festival',
   STREETWEAR: '/collections/streetwear',
-  ANIME: '/collections/anime',
-  MARVEL: '/collections/marvel',
   COLLAB: '/collections/collab',
   GYM: '/collections/gym',
   CART: '/cart',
@@ -46,14 +42,12 @@ export const ROUTES = {
 
 // ── Product Categories ────────────────────────────────────────────
 export const CATEGORIES = [
-  { label: 'Women', slug: 'women', icon: 'person' },
   { label: 'Men', slug: 'men', icon: 'person_2' },
   { label: 'Sneakers', slug: 'sneakers', icon: 'directions_run' },
   { label: 'Footwear', slug: 'footwear', icon: 'checkroom' },
   { label: 'Accessories', slug: 'accessories', icon: 'watch' },
   { label: 'Oversized', slug: 'oversized', icon: 'dry_cleaning' },
   { label: 'Outerwear', slug: 'outerwear', icon: 'dry' },
-  { label: 'Knitwear', slug: 'knitwear', icon: 'texture' },
 ]
 
 // ── Product Collections ───────────────────────────────────────────
@@ -64,8 +58,6 @@ export const COLLECTIONS = [
   { label: 'Limited Edition', slug: 'limited', badge: 'LTD' },
   { label: 'Sale', slug: 'sale', badge: 'SALE' },
   { label: 'Premium', slug: 'premium', badge: 'PREM' },
-  { label: 'Anime Archive', slug: 'anime', badge: 'COLLAB' },
-  { label: 'Marvel Collab', slug: 'marvel', badge: 'COLLAB' },
   { label: 'Festival Edit', slug: 'festival', badge: 'FEST' },
   { label: 'Summer Edit', slug: 'summer', badge: null },
   { label: 'Winter Edit', slug: 'winter', badge: null },
@@ -84,17 +76,15 @@ export const SORT_OPTIONS = [
   { label: 'Price: Low to High', value: 'price-asc' },
   { label: 'Price: High to Low', value: 'price-desc' },
   { label: 'Best Sellers', value: 'best-sellers' },
-  { label: 'Top Rated', value: 'top-rated' },
-  { label: 'Most Reviewed', value: 'most-reviewed' },
 ]
 
 // ── Price Ranges ──────────────────────────────────────────────────
 export const PRICE_RANGES = [
-  { label: 'Under $100', min: 0, max: 100 },
-  { label: '$100 - $250', min: 100, max: 250 },
-  { label: '$250 - $500', min: 250, max: 500 },
-  { label: '$500 - $1000', min: 500, max: 1000 },
-  { label: 'Over $1000', min: 1000, max: Infinity },
+  { label: 'Under ₹100', min: 0, max: 100 },
+  { label: '₹100 - ₹250', min: 100, max: 250 },
+  { label: '₹250 - ₹500', min: 250, max: 500 },
+  { label: '₹500 - ₹1000', min: 500, max: 1000 },
+  { label: 'Over ₹1000', min: 1000, max: Infinity },
 ]
 
 // ── Nav Links ─────────────────────────────────────────────────────
@@ -107,42 +97,41 @@ export const NAV_LINKS = [
 
 // ── Colors ────────────────────────────────────────────────────────
 export const PRODUCT_COLORS = [
-  { name: 'Obsidian Black', value: '#000000' },
-  { name: 'Slate', value: '#4A4E52' },
-  { name: 'Forest', value: '#2C3531' },
-  { name: 'Ivory', value: '#F5F0E8' },
-  { name: 'Stone', value: '#9B9B8E' },
-  { name: 'Navy', value: '#0C1445' },
-  { name: 'Cream', value: '#F7F3E9' },
-  { name: 'Charcoal', value: '#36454F' },
-  { name: 'Olive', value: '#6B7C4B' },
-  { name: 'Chrome', value: '#C0C0C0' },
+  { name: 'Black', value: '#111111' },
+  { name: 'White', value: '#F4F4F2' },
+  { name: 'Cream', value: '#EFE9DC' },
+  { name: 'Beige', value: '#C9B393' },
+  { name: 'Brown', value: '#4E3122' },
+  { name: 'Rust', value: '#A9492C' },
+  { name: 'Olive', value: '#5F6B45' },
+  { name: 'Green', value: '#27402F' },
+  { name: 'Blue', value: '#8FAFD4' },
+  { name: 'Navy', value: '#1B2440' },
+  { name: 'Charcoal', value: '#3A3D42' },
 ]
 
 // ── Trending Searches ─────────────────────────────────────────────
 export const TRENDING_SEARCHES = [
-  'Metropolis Parka',
-  'Noir Overcoat',
-  'Anime Archive',
-  'Oversized Hoodie',
-  'Marvel Collab',
-  'Technical Cargo',
-  'Limited Drop',
-  'Merino Sweater',
+  'Linen shirt',
+  'Gurkha trousers',
+  'Leather jacket',
+  'Loafers',
+  'Hoodie',
+  'Perfume',
 ]
 
 // ── Coupon Codes (mock) ───────────────────────────────────────────
 export const COUPON_CODES = {
-  ATELIER10: { type: 'percent', value: 10, label: '10% off' },
+  BADASS10: { type: 'percent', value: 10, label: '10% off' },
   ARCHIVE20: { type: 'percent', value: 20, label: '20% off on Archive items' },
-  FIRST50: { type: 'fixed', value: 50, label: '$50 off first order' },
+  FIRST50: { type: 'fixed', value: 50, label: '₹50 off first order' },
   MEMBER: { type: 'percent', value: 15, label: '15% member discount' },
 }
 
 // ── Shipping Thresholds ────────────────────────────────────────────
-export const FREE_SHIPPING_THRESHOLD = 500
-export const EXPRESS_SHIPPING_COST = 25
-export const STANDARD_SHIPPING_COST = 15
+export const FREE_SHIPPING_THRESHOLD = 999
+export const EXPRESS_SHIPPING_COST = 149
+export const STANDARD_SHIPPING_COST = 79
 
 // ── Payment Methods ───────────────────────────────────────────────
 export const PAYMENT_METHODS = [

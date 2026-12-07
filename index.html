@@ -2,10 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/images/badass-mens-wear-logo.png" />
+    <link rel="icon" type="image/png" href="/images/favicon.png?v=2" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BADASS MENS WEAR</title>
-    <meta name="description" content="Shop everyday menswear, fresh drops and new-season styles at BADASS MENS WEAR." />
+    <title>Badass Menswear</title>
+    <meta name="description" content="Shop everyday menswear, fresh drops and new-season styles at Badass Menswear." />
 
     <!-- Fonts: Inter + Material Symbols -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,9 +15,17 @@
       rel="stylesheet"
     />
     <link
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Instrument+Serif:ital@1&family=Poppins:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
       rel="stylesheet"
     />
+    <script>
+      // Apply the saved (or system) theme before first paint, so there is no light flash.
+      if ((localStorage.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark') document.documentElement.classList.add('dark')
+    </script>
   </head>
   <body>
     <div id="root"></div>

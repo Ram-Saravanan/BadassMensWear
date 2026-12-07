@@ -1,3 +1,4 @@
+import Wordmark from '../ui/Wordmark'
 import { useState } from 'react'
 import { useAdminStore } from '../../store/useAdminStore'
 import toast from 'react-hot-toast'
@@ -126,16 +127,6 @@ export default function AdminStorefront() {
                     <option>Light</option>
                     <option>Dark</option>
                   </select>
-                </div>
-                <div className="flex justify-between items-center bg-surface-container-lowest p-3 border border-outline-variant/30">
-                  <label className="text-xs font-semibold uppercase text-on-surface-variant">Funky Neon Mode</label>
-                  <label className="flex items-center cursor-pointer">
-                    <div className="relative">
-                      <input type="checkbox" className="sr-only" checked={cmsState.theme.isFunkyMode} onChange={(e) => updateCMS('theme', { ...cmsState.theme, isFunkyMode: e.target.checked })} />
-                      <div className={`block w-10 h-6 rounded-full transition-colors ${cmsState.theme.isFunkyMode ? 'bg-primary' : 'bg-surface-variant'}`}></div>
-                      <div className={`dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform ${cmsState.theme.isFunkyMode ? 'transform translate-x-4' : ''}`}></div>
-                    </div>
-                  </label>
                 </div>
                 <div>
                   <label className="text-xs font-semibold uppercase text-on-surface-variant block mb-1">Primary Color (Hex)</label>
@@ -323,12 +314,12 @@ export default function AdminStorefront() {
                   {previewMode === 'mobile' ? (
                     <>
                       <span className="material-symbols-outlined text-[16px]">menu</span>
-                      <span className="font-bold tracking-[0.2em] uppercase text-[14px]" style={{ color: cmsState.theme.primaryColor }}>ATELIER</span>
+                      <span style={{ color: cmsState.theme.primaryColor }}><Wordmark className="text-[26px]" /></span>
                       <span className="material-symbols-outlined text-[16px]">shopping_bag</span>
                     </>
                   ) : (
                     <>
-                      <span className="font-bold tracking-[0.2em] uppercase text-[13px]" style={{ color: cmsState.theme.primaryColor }}>ATELIER</span>
+                      <span style={{ color: cmsState.theme.primaryColor }}><Wordmark className="text-[26px]" /></span>
                       <div className="flex gap-5">
                         {(cmsState.navigation || []).slice(0, 5).map(nav => (
                           <span key={nav.id} className="text-[9px] uppercase tracking-[0.12em] font-semibold text-gray-500 hover:text-black transition-colors cursor-pointer">{nav.label}</span>
@@ -995,7 +986,7 @@ export default function AdminStorefront() {
             <div className="border border-outline-variant/30 p-4 bg-[#f8f9fa] rounded-lg">
               <p className="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-3">Google Search Preview</p>
               <div className="space-y-1">
-                <div className="text-[11px] text-[#202124] truncate">https://www.atelier-store.com</div>
+                <div className="text-[11px] text-[#202124] truncate">https://www.example.com</div>
                 <div className="text-[18px] text-[#1a0dab] hover:underline cursor-pointer truncate" style={{ fontFamily: 'var(--font-body-family)' }}>{cmsState.seo.metaTitle}</div>
                 <div className="text-[13px] text-[#4d5156] line-clamp-2" style={{ fontFamily: 'var(--font-body-family)' }}>{cmsState.seo.metaDescription}</div>
               </div>

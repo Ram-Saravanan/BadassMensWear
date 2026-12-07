@@ -1,3 +1,7 @@
+import ThemeToggle from '../ui/ThemeToggle'
+import Wordmark from '../ui/Wordmark'
+import RollText from '../ui/RollText'
+import useLiquidGlass from '../ui/useLiquidGlass'
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -18,7 +22,6 @@ import { useAdminStore } from "../../store/useAdminStore";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [activeMenu, setActiveMenu] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
   const cms = useAdminStore((s) => s.storefrontCMS);
 
@@ -34,45 +37,49 @@ export default function Navbar() {
   };
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
+    const handleScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const announcement = cms?.announcement;
+  const { ref: glassRef, filter: glassFilter, style: glassStyle } = useLiquidGlass(scrolled);
 
   return (
     <>
       {/* ── Floating Pill Navbar Container ──────────────────────── */}
       <div
         className={`fixed z-50 w-full transition-all duration-300 px-4 md:px-8 
-          ${announcement?.active ? 'top-[40px]' : 'top-3'}`}
+          ${scrolled ? 'top-3' : announcement?.active ? 'top-[61px]' : 'top-[22px]'}`}
       >
+        {glassFilter}
         <motion.nav
+          ref={glassRef}
+          style={glassStyle}
           initial={{ y: -80, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className={`max-w-[1240px] mx-auto flex items-center justify-between gap-4
-            bg-white rounded-full px-5 py-[18px] md:px-7 md:py-5 transition-all duration-300
+          className={`${scrolled ? 'max-w-[1080px]' : 'max-w-[1240px]'} mx-auto flex items-center justify-between gap-4
+            liquid-glass backdrop-blur-xl backdrop-saturate-200 border rounded-[24px] px-5 md:px-7 transition-all duration-300
             ${scrolled 
-              ? 'funky-nav-glow border border-[#EAEAEA]' 
-              : 'shadow-[0_2px_16px_rgba(0,0,0,0.06)] border border-[#F0F0F0]'
+              ? 'py-2.5 bg-white/45 border-white/60'
+              : 'py-3 bg-white/50 border-white'
             }`}
         >
           {/* Left: Hamburger + Logo */}
           <div className="flex items-center gap-3 flex-shrink-0">
             <button
               onClick={() => setMobileOpen(true)}
-              className="p-1.5 hover:bg-[#F5F5F5] rounded-full transition-colors"
+              className="p-1.5 hover:bg-white/90 rounded-[14px] transition duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transform-none motion-reduce:transition-none"
               aria-label="Menu"
             >
               <Menu size={18} className="text-[#111111]" />
             </button>
 
             <Link to="/" className="flex items-center gap-2">
-              <img src="/images/badass-mens-wear-logo.png" alt="" className="h-9 w-8 rounded-md bg-black object-contain object-center" />
+              <img src="/images/logo-mark-dark.png" alt="" className={`w-auto transition-all duration-300 ${scrolled ? 'h-8' : 'h-9'}`} />
               <span className="hidden md:block font-bold text-[13px] text-[#111111] tracking-wide">
-                BADASS MENS WEAR
+                <Wordmark className="text-[28px]" />
               </span>
             </Link>
           </div>
@@ -80,45 +87,22 @@ export default function Navbar() {
           {/* Center: Category nav links (desktop) */}
           <nav className="hidden lg:flex items-center gap-1 flex-1 justify-center">
             {(cms?.navigation || []).map((nav) => (
-              <div
+              <Link
                 key={nav.id}
-                className="relative"
-                onMouseEnter={() => setActiveMenu(nav.label)}
-                onMouseLeave={() => setActiveMenu("")}
+                to={nav.url}
+                className="px-3.5 py-2.5 rounded-[14px] text-[13px] font-medium flex items-center gap-1 group relative isolate text-[#111111] hover:bg-black/[0.07] transition duration-300 motion-reduce:transition-none"
               >
-                <Link
-                  to={nav.url}
-                  className={`px-3.5 py-3 rounded-full text-[13px] font-medium transition-all duration-200 flex items-center gap-1
-                    ${activeMenu === nav.label 
-                      ? 'bg-funky-gradient text-white glow-funky' 
-                      : 'text-[#666666] hover:text-[#111111] nav-link-funky'
-                    }`}
-                >
-                  {nav.label}
-                </Link>
-                {/* Dropdown indicator */}
-                {(nav.label === "Men" || nav.label === "Women" || nav.label === "Collections") && (
-                  <AnimatePresence>
-                    {activeMenu === nav.label && (
-                      <div
-                        className="absolute top-full left-0 pt-3 z-50"
-                        onMouseEnter={() => setActiveMenu(nav.label)}
-                        onMouseLeave={() => setActiveMenu("")}
-                      >
-                        <MegaMenu title={nav.label} />
-                      </div>
-                    )}
-                  </AnimatePresence>
-                )}
-              </div>
+                <RollText text={nav.label} />
+              </Link>
             ))}
           </nav>
 
           {/* Right: Search + Icons */}
           <div className="flex items-center gap-2 flex-shrink-0">
+            <ThemeToggle />
             <button
               onClick={openSearch}
-              className="p-2 hover:bg-[#F5F5F5] rounded-full transition-colors"
+              className="p-2 hover:bg-white/90 rounded-[14px] transition duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transform-none motion-reduce:transition-none"
               aria-label="Search"
             >
               <Search size={18} className="text-[#111111]" />
@@ -126,12 +110,12 @@ export default function Navbar() {
 
             <Link
               to="/wishlist"
-              className="relative p-2 hover:bg-[#F5F5F5] rounded-full transition-colors"
+              className="relative p-2 hover:bg-white/90 rounded-[14px] transition duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transform-none motion-reduce:transition-none"
               aria-label="Wishlist"
             >
               <Heart size={18} className="text-[#111111]" />
               {wishCount > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#ff007f] text-[9px] font-bold text-white glow-funky">
+                <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-glass text-[9px] font-bold text-white">
                   {wishCount > 9 ? "9+" : wishCount}
                 </span>
               )}
@@ -139,12 +123,12 @@ export default function Navbar() {
 
             <button
               onClick={openCart}
-              className="relative p-2 hover:bg-[#F5F5F5] rounded-full transition-colors"
+              className="relative p-2 hover:bg-white/90 rounded-[14px] transition duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transform-none motion-reduce:transition-none"
               aria-label="Cart"
             >
               <ShoppingBag size={18} className="text-[#111111]" />
               {cartCount > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#00f2fe] text-[9px] font-bold text-white glow-funky">
+                <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-glass text-[9px] font-bold text-white">
                   {cartCount > 9 ? "9+" : cartCount}
                 </span>
               )}
@@ -152,7 +136,7 @@ export default function Navbar() {
 
             <Link
               to={isAuthenticated ? "/dashboard" : "/auth/login"}
-              className="p-2 hover:bg-[#F5F5F5] rounded-full transition-colors hidden md:flex"
+              className="p-2 hover:bg-white/90 rounded-[14px] transition duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transform-none motion-reduce:transition-none hidden md:flex"
               aria-label="Account"
             >
               <User size={18} className="text-[#111111]" />
@@ -176,54 +160,6 @@ export default function Navbar() {
   );
 }
 
-function MegaMenu({ title }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 6, scale: 0.98 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 6, scale: 0.98 }}
-      transition={{ duration: 0.18 }}
-      className="bg-white border border-[#EAEAEA] rounded-3xl shadow-[0_8px_40px_rgba(0,0,0,0.10)] p-8 min-w-[640px]"
-    >
-      <div className="grid grid-cols-3 gap-8">
-        {/* Featured Image */}
-        <div className="col-span-2 relative overflow-hidden rounded-2xl group h-[280px]">
-          <Link to="/products" className="block w-full h-full">
-            <img
-              src="/images/knitwear.png"
-              alt="Featured Collection"
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-            />
-            <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors rounded-2xl" />
-            <div className="absolute bottom-6 left-6 text-white">
-              <p className="text-xs font-semibold tracking-widest uppercase mb-1">New Collection</p>
-              <h3 className="text-2xl font-semibold">Spring/Summer 2026</h3>
-            </div>
-          </Link>
-        </div>
-
-        {/* Links */}
-        <div className="flex flex-col pt-1">
-          <h3 className="mb-5 text-[11px] font-bold uppercase tracking-[0.15em] text-[#111111]">
-            {title}
-          </h3>
-          <div className="space-y-3">
-            {["Jackets", "Shirts", "Knitwear", "Outerwear", "Denim", "Trousers", "Accessories"].map((item) => (
-              <Link
-                key={item}
-                to={`/collections/${item.toLowerCase()}`}
-                className="block text-[13px] text-[#666666] hover:text-[#111111] transition-colors font-medium"
-              >
-                {item}
-              </Link>
-            ))}
-          </div>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
 function MobileMenu({ open, onClose, cartCount, wishCount, openSearch, openCart, isAuthenticated, navigation }) {
   return (
     <AnimatePresence>
@@ -240,12 +176,12 @@ function MobileMenu({ open, onClose, cartCount, wishCount, openSearch, openCart,
             {/* Header */}
             <div className="flex items-center justify-between mb-8">
               <Link to="/" onClick={onClose} className="flex items-center gap-2">
-                <img src="/images/badass-mens-wear-logo.png" alt="" className="h-10 w-8 rounded-md bg-black object-contain object-center" />
-                <span className="font-bold text-[13px] tracking-wide text-[#111111]">BADASS MENS WEAR</span>
+                <img src="/images/logo-mark-dark.png" alt="" className="h-10 w-auto" />
+                <Wordmark className="text-[28px] text-[#111111]" />
               </Link>
               <button
                 onClick={onClose}
-                className="p-2 hover:bg-[#F5F5F5] rounded-full transition-colors"
+                className="p-2 hover:bg-white/90 rounded-[14px] transition duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transform-none motion-reduce:transition-none"
               >
                 <X size={20} className="text-[#111111]" />
               </button>

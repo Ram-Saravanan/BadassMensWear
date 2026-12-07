@@ -67,12 +67,11 @@ export const api = {
   
   getRelatedProducts: async (product, count = 4) => {
     await delay()
-    const allProducts = [...getActiveProducts(), ...PRODUCTS.filter(p => p.collection === 'men')]
-    return allProducts.filter(p => p.id !== product.id && (p.category === product.category || p.collection === product.collection)).slice(0, count)
+    return getActiveProducts().filter(p => p.id !== product.id && p.category === product.category).slice(0, count)
   },
 
   getMenCollectionProducts: async () => {
     await delay()
-    return PRODUCTS.filter(p => p.collection === 'men')
+    return getActiveProducts()
   }
 }

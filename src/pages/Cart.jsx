@@ -1,3 +1,4 @@
+import { FREE_SHIPPING_THRESHOLD } from '../constants'
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import useCartStore from '../store/useCartStore'
@@ -44,12 +45,11 @@ export default function CartPage() {
         <div className="max-w-[1440px] mx-auto bg-white px-6 py-4" style={{ borderRadius: 16 }}>
           <div className="flex justify-between items-end mb-2">
             <p className="text-[11px] font-semibold text-[#111111] uppercase tracking-wide">
-              {subtotal >= 500 ? '✓ You qualify for free shipping!' : `$${(500 - subtotal).toFixed(0)} away from free express shipping`}
+              {subtotal >= FREE_SHIPPING_THRESHOLD ? '✓ You qualify for free shipping!' : `${formatPrice(FREE_SHIPPING_THRESHOLD - subtotal)} away from free shipping`}
             </p>
-            <p className="text-[10px] text-[#999999] uppercase tracking-wide">ELIGIBLE REGIONS: GLOBAL</p>
           </div>
           <div className="h-1.5 w-full bg-[#F5F5F5] rounded-full overflow-hidden">
-            <div className="h-full bg-[#111111] transition-all duration-700 ease-out rounded-full" style={{ width: `${Math.min((subtotal / 500) * 100, 100)}%` }} />
+            <div className="h-full bg-[#111111] transition-all duration-700 ease-out rounded-full" style={{ width: `${Math.min((subtotal / FREE_SHIPPING_THRESHOLD) * 100, 100)}%` }} />
           </div>
         </div>
       </div>

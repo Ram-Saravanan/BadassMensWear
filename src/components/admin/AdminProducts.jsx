@@ -345,7 +345,7 @@ function ProductEditorPanel({ productId, isNew, onClose }) {
         comparePrice: data.comparePrice || null,
         description: data.description || '',
         category: 'outerwear',
-        images: ['/images/outerwear.png'],
+        images: ['/images/photos/shirts/black-oxford-1.jpg'],
         inStock: true,
         rating: 0,
         reviewCount: 0,

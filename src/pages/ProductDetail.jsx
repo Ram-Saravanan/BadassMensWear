@@ -5,7 +5,7 @@ import { api } from '../services/api'
 import useCartStore from '../store/useCartStore'
 import useWishlistStore from '../store/useWishlistStore'
 import ProductCard from '../components/product/ProductCard'
-import { formatPrice, getRatingStars } from '../utils'
+import { formatPrice } from '../utils'
 import toast from 'react-hot-toast'
 
 const TOAST_STYLE = {
@@ -22,8 +22,6 @@ export default function ProductDetail() {
   const [selectedSize, setSelectedSize] = useState(null)
   const [selectedColor, setSelectedColor] = useState(null)
   const [activeImg, setActiveImg] = useState(0)
-  const [zipCode, setZipCode] = useState('')
-  const [deliveryMsg, setDeliveryMsg] = useState(null)
   const [addingToCart, setAddingToCart] = useState(false)
   const [sizeDrawerOpen, setSizeDrawerOpen] = useState(false)
 
@@ -43,7 +41,6 @@ export default function ProductDetail() {
   }, [slug])
 
   if (loading) return <div className="pt-32 pb-20 text-center uppercase tracking-widest text-xs font-bold">Loading...</div>
-  if (!product) return <div className="pt-32 pb-20 text-center uppercase tracking-widest text-xs font-bold text-red-500">Product not found</div>
 
   if (!product) {
     return (
@@ -53,7 +50,6 @@ export default function ProductDetail() {
       </div>
     )
   }
-  const { full, half } = getRatingStars(product.rating)
 
   const handleAddToCart = async () => {
     if (!selectedSize) {
@@ -70,20 +66,6 @@ export default function ProductDetail() {
   const handleWishlist = () => {
     const added = toggleItem(product)
     toast.success(added ? 'Added to wishlist' : 'Removed from wishlist', TOAST_STYLE)
-  }
-
-  const checkDelivery = () => {
-    if (!zipCode.trim()) {
-      toast.error('Please enter a zip code', TOAST_STYLE)
-      return
-    }
-    setDeliveryMsg(`Standard delivery (3-5 days) available to ${zipCode}. Express (1-2 days) also available.`)
-    toast.success('Delivery estimate updated', TOAST_STYLE)
-    setZipCode('')
-  }
-
-  const showFeatureToast = (feature) => {
-    toast(`${feature} coming soon`, { ...TOAST_STYLE, icon: '⏳' })
   }
 
   return (
@@ -146,20 +128,16 @@ export default function ProductDetail() {
               {product.comparePrice && (
                 <p className="font-body-md text-body-md text-outline line-through">{formatPrice(product.comparePrice)}</p>
               )}
-              <span className="font-label-sm text-label-sm text-outline">Duties and taxes included</span>
+              <span className="font-label-sm text-label-sm text-outline">Taxes included</span>
             </div>
           </div>
 
-          {/* Rating */}
-          <div className="flex items-center gap-sm">
-            <div className="flex text-primary">
-              {[...Array(full)].map((_, i) => (
-                <span key={i} className="material-symbols-outlined icon-sm" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-              ))}
-              {half > 0 && <span className="material-symbols-outlined icon-sm" style={{ fontVariationSettings: "'FILL' 1" }}>star_half</span>}
-            </div>
-            <span className="font-body-md text-on-surface-variant">{product.rating} ({product.reviewCount} reviews)</span>
-          </div>
+          <p className="font-body-md text-on-surface-variant">{product.description}</p>
+          {product.features?.length > 0 && (
+            <ul className="list-disc pl-5 font-body-md text-on-surface-variant">
+              {product.features.map(feature => <li key={feature}>{feature}</li>)}
+            </ul>
+          )}
 
           <div className="border-y border-outline-variant py-md flex flex-col gap-md">
             {/* Color Selector */}
@@ -237,132 +215,18 @@ export default function ProductDetail() {
             </button>
           </div>
 
-          {/* Delivery Checker */}
-          <div className="bg-surface-container-low p-md border border-outline-variant flex flex-col gap-sm">
-            <div className="flex items-center gap-sm">
-              <span className="material-symbols-outlined text-primary">local_shipping</span>
-              <p className="font-label-md text-label-md text-primary">Delivery Checker</p>
-            </div>
-            <div className="flex gap-xs">
-              <input
-                className="bg-white border border-outline-variant text-label-sm h-8 flex-1 px-sm outline-none focus:border-secondary"
-                placeholder="Enter Zip Code"
-                value={zipCode}
-                onChange={e => setZipCode(e.target.value)}
-                onKeyDown={e => e.key === 'Enter' && checkDelivery()}
-              />
-              <button onClick={checkDelivery} className="px-sm h-8 bg-primary text-on-primary font-label-sm hover:bg-secondary transition-colors">
-                Check
-              </button>
-            </div>
-            {deliveryMsg && <p className="font-body-md text-body-md text-secondary">{deliveryMsg}</p>}
-          </div>
-
-          {/* Share + Info */}
-          <div className="flex items-center justify-between py-sm">
-            <button onClick={() => showFeatureToast('Share')} className="flex items-center gap-sm text-outline hover:text-primary transition-colors">
-              <span className="material-symbols-outlined">share</span>
-              <span className="font-label-sm text-label-sm">Share this look</span>
-            </button>
-            <div className="flex gap-md">
-              <span onClick={() => showFeatureToast('Live Chat')} className="material-symbols-outlined text-outline cursor-pointer hover:text-primary">chat_bubble</span>
-              <span onClick={() => showFeatureToast('Product Info')} className="material-symbols-outlined text-outline cursor-pointer hover:text-primary">info</span>
-            </div>
-          </div>
         </div>
       </section>
 
-      {/* Fabric & Craft */}
-      {product.features?.length > 0 && (
-        <section className="bg-primary text-on-primary py-lg md:py-xl">
-          <div className="px-margin-mobile md:px-margin-desktop max-w-8xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-lg items-center">
-            <div className="flex flex-col gap-md">
-              <h2 className="font-display text-headline-lg text-white uppercase tracking-tight">Fabric & Craft</h2>
-              <p className="font-body-lg text-body-lg text-primary-fixed-dim max-w-md">{product.description}</p>
-              <ul className="flex flex-col gap-sm">
-                {product.features.map((feat, i) => {
-                  const [title, desc] = feat.split(' — ')
-                  return (
-                    <li key={i} className="flex items-start gap-md">
-                      <span className="material-symbols-outlined text-secondary-container">shield</span>
-                      <div>
-                        <h4 className="font-label-md text-label-md text-on-primary">{title}</h4>
-                        {desc && <p className="font-body-md text-body-md text-primary-fixed-dim">{desc}</p>}
-                      </div>
-                    </li>
-                  )
-                })}
-              </ul>
-            </div>
-            <div className="aspect-square bg-surface-container overflow-hidden">
-              <img src={product.images[0]} alt={product.name} className="w-full h-full object-cover mix-blend-luminosity opacity-80" />
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Complete The Look */}
+      {/* Related */}
       {related.length > 0 && (
         <section className="px-margin-mobile md:px-margin-desktop max-w-8xl mx-auto py-lg md:py-xl">
-          <h3 className="font-headline-md text-headline-md text-primary uppercase mb-md">Complete the Look</h3>
+          <h3 className="font-headline-md text-headline-md text-primary uppercase mb-md">You may also like</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-sm">
             {related.map(p => <ProductCard key={p.id} product={p} />)}
           </div>
         </section>
       )}
-
-      {/* Reviews */}
-      <section className="bg-surface-container-low py-lg md:py-xl">
-        <div className="px-margin-mobile md:px-margin-desktop max-w-8xl mx-auto flex flex-col gap-lg">
-          <div className="flex justify-between items-end">
-            <div>
-              <h3 className="font-headline-md text-headline-md text-primary uppercase">Customer Feedback</h3>
-              <div className="flex items-center gap-sm mt-sm">
-                <div className="flex text-primary">
-                  {[...Array(5)].map((_, i) => (
-                    <span key={i} className="material-symbols-outlined icon-sm" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                  ))}
-                </div>
-                <span className="font-headline-md text-headline-md">{product.rating}</span>
-                <span className="font-body-md text-outline">Based on {product.reviewCount} reviews</span>
-              </div>
-            </div>
-            <div className="p-md border border-outline-variant bg-white flex flex-col gap-xs">
-              <span className="material-symbols-outlined text-secondary">verified</span>
-              <p className="font-label-md text-label-md text-primary">Quality Guarantee</p>
-              <p className="font-body-md text-on-surface-variant">Each piece inspected individually.</p>
-            </div>
-          </div>
-
-          {/* Sample Reviews */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-md">
-            {[
-              { name: 'Marcus T.', date: '2 weeks ago', title: 'Exceptional craftsmanship', body: 'The attention to detail is outstanding. The oversized fit is exactly as described—modern but not overwhelming.', stars: 5 },
-              { name: 'Elena R.', date: '1 month ago', title: 'The ultimate urban shell', body: 'A true investment piece. I\'ve received so many compliments on the silhouette. ATELIER has really peaked with this collection.', stars: 5 },
-            ].map((r, i) => (
-              <div key={i} className="border-b border-outline-variant pb-md">
-                <div className="flex justify-between items-center mb-sm">
-                  <div className="flex items-center gap-sm">
-                    <div className="flex text-primary">
-                      {[...Array(r.stars)].map((_, j) => (
-                        <span key={j} className="material-symbols-outlined icon-sm" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                      ))}
-                    </div>
-                    <span className="font-label-md text-label-md uppercase">{r.name}</span>
-                    <span className="bg-surface-container-high px-xs py-[1px] font-label-sm text-label-sm flex items-center gap-xs">
-                      <span className="material-symbols-outlined icon-sm" style={{ fontVariationSettings: "'FILL' 1" }}>verified</span>
-                      Verified
-                    </span>
-                  </div>
-                  <span className="font-label-sm text-label-sm text-outline">{r.date}</span>
-                </div>
-                <h4 className="font-label-md text-label-md text-primary uppercase mb-xs">{r.title}</h4>
-                <p className="font-body-md text-body-md text-on-surface-variant">{r.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ── Size Guide Drawer ────────────────────────────────────── */}
       <AnimatePresence>

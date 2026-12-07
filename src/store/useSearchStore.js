@@ -8,8 +8,8 @@ const useSearchStore = create((set, get) => ({
   isSearching: false,
   recentSearches: JSON.parse(localStorage.getItem('atelier-searches') || '[]'),
   trendingSearches: [
-    'Metropolis Parka', 'Noir Overcoat', 'Anime Archive',
-    'Oversized Hoodie', 'Marvel Collab', 'Technical Cargo', 'Limited Drop',
+    'Linen shirt', 'Gurkha trousers', 'Leather jacket',
+    'Loafers', 'Hoodie', 'Perfume',
   ],
 
   openSearch: () => set({ isOpen: true }),

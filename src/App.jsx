@@ -1,3 +1,4 @@
+import Wordmark from './components/ui/Wordmark'
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
 import { Suspense, lazy } from 'react'
@@ -39,7 +40,7 @@ function PageLoader() {
   return (
     <div className="min-h-[70vh] flex items-center justify-center">
       <div className="flex flex-col items-center gap-3">
-        <p className="font-bold text-2xl tracking-tighter text-primary animate-pulse">BadAss</p>
+        <Wordmark className="animate-pulse text-[40px] text-primary" />
         <div className="flex gap-1">
           {[0, 1, 2].map(i => (
             <div key={i} className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" style={{ animationDelay: `${i * 0.15}s` }} />
@@ -100,7 +101,6 @@ function AnimatedRoutes() {
           <Route path="/wishlist"           element={<P><WishlistPage /></P>} />
           <Route path="/dashboard"          element={<P><Dashboard /></P>} />
           <Route path="/dashboard/:tab"     element={<P><Dashboard /></P>} />
-          <Route path="/editorial"          element={<P><CollectionPage /></P>} />
           <Route path="*"                   element={<P><NotFound /></P>} />
         </Route>
       </Routes>
@@ -137,7 +137,7 @@ function NotFound() {
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-8">
       <p className="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-4">Page Not Found</p>
       <h1 className="text-8xl font-bold text-primary tracking-tighter mb-6">404</h1>
-      <p className="text-on-surface-variant mb-8 max-w-xs">This page doesn't exist in the BadAss archive.</p>
+      <p className="text-on-surface-variant mb-8 max-w-xs">This page doesn't exist.</p>
       <a href="/" className="bg-primary text-on-primary px-8 py-3 text-xs font-bold uppercase tracking-widest hover:bg-secondary transition-colors inline-block">
         Return Home
       </a>

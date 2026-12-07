@@ -215,7 +215,7 @@ function DashboardHome({ user, orders }) {
       {/* Rewards */}
       <div className="bg-[#111111] p-6 md:p-8" style={{ borderRadius: 24 }}>
         <div className="flex justify-between items-center mb-5">
-          <h3 className="text-[18px] font-semibold text-white uppercase tracking-tight">ATELIER Rewards</h3>
+          <h3 className="text-[18px] font-semibold text-white uppercase tracking-tight">Badass Menswear Rewards</h3>
           <span className="text-[11px] font-bold text-white/40 uppercase tracking-widest">{user.tier}</span>
         </div>
         <div className="mb-4">

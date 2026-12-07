@@ -154,7 +154,7 @@ h1, h2, h3, h4, h5, h6 {
     margin-bottom: 8px;
   }
 
-  /* ── Pill category tab (ALL / WOMAN / CHILDREN style) */
+  /* ── Pill category tab (filter buttons) */
   .pill-tab {
     @apply inline-flex items-center justify-center px-5 py-2 rounded-full
            text-[12px] font-semibold transition-all duration-200 cursor-pointer border;
@@ -294,43 +294,8 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: 9999px;
 }
 .badge-quiet.sale {
-  background: linear-gradient(90deg, #ff6b6b, #ff8e53);
-  color: #ffffff;
-  border: none;
-}
-.badge-quiet.new {
-  background: linear-gradient(90deg, #11998e, #38ef7d);
-  color: #ffffff;
-  border: none;
-}
-.badge-quiet.limited {
-  background: linear-gradient(90deg, #8a2be2, #4a00e0);
-  color: #ffffff;
-  border: none;
-}
-
-/* ── Funky Utility Classes ──────────────────────────────────────── */
-.gradient-text-funky {
-  background: linear-gradient(90deg, #00f2fe, #4facfe);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-.bg-funky-gradient {
-  background: linear-gradient(90deg, #ff007f, #7f00ff);
-}
-.glow-funky {
-  box-shadow: 0 0 20px rgba(127, 0, 255, 0.4);
-}
-.funky-nav-glow {
-  box-shadow: 0 4px 30px rgba(255, 0, 127, 0.15), 0 1px 3px rgba(0, 242, 254, 0.1);
-}
-.nav-link-funky {
-  position: relative;
-  transition: all 0.3s ease;
-}
-.nav-link-funky:hover {
-  background: linear-gradient(90deg, rgba(255,0,127,0.1), rgba(0,242,254,0.1));
-  color: #7f00ff;
+  background: #C9B79C;
+  color: #101114;
 }
 
 /* ── Hover Image Crossfade ──────────────────────────────────────── */
@@ -386,4 +351,110 @@ h1, h2, h3, h4, h5, h6 {
 .promo-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 12px 40px rgba(0,0,0,0.10);
+}
+
+/* Liquid-glass rim: inset light and shade make the edges look raised like a lens. */
+.liquid-glass {
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 1px rgba(255, 255, 255, 0.7),
+    inset 0 10px 14px -6px rgba(255, 255, 255, 0.85),
+    inset 0 -12px 16px -8px rgba(0, 0, 0, 0.22),
+    inset 14px 0 18px -10px rgba(255, 255, 255, 0.9),
+    inset -14px 0 18px -10px rgba(255, 255, 255, 0.9),
+    0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+/* Tight heading kerning. !important beats the per-heading tracking-* classes. */
+h1, h2, h3, h1 span, h2 span, h3 span {
+  letter-spacing: -0.07em !important;
+}
+
+/* Hero title is large, so it needs less tightening than other headings. */
+h1.hero-title, h1.hero-title span {
+  letter-spacing: -0.03em !important;
+}
+
+/* Also declared here: the running dev server does not reload tailwind.config.js. */
+.font-accent { font-family: 'Instrument Serif', Georgia, serif; }
+.font-poppins { font-family: 'Poppins', var(--font-body-family); }
+
+/* Accent colour, also declared here: the running dev server does not reload tailwind.config.js. */
+.text-decal { color: var(--accent, #C9B79C); }
+.bg-decal { background-color: var(--accent, #C9B79C); }
+.hover\:text-decal:hover { color: var(--accent, #C9B79C); }
+.hover\:border-decal:hover { border-color: var(--accent, #C9B79C); }
+.focus-visible\:outline-decal:focus-visible { outline-color: var(--accent, #C9B79C); }
+
+/* Footer name: photos slide sideways while hovered. */
+.footer-drift { animation: footer-drift 14s linear infinite paused; }
+a:hover .footer-drift, a:focus-visible .footer-drift { animation-play-state: running; }
+@keyframes footer-drift { to { transform: translateX(-1000px); } }
+@media (prefers-reduced-motion: reduce) { .footer-drift { animation: none; } }
+
+/* Rotating category cylinder. radius = card width / (2 * tan(7.5deg)) plus a gap. */
+.category-stage { --card: 190px; --radius: 760px; perspective: 1900px; height: 310px; display: flex; justify-content: center; align-items: center; }
+.category-ring { position: relative; width: var(--card); height: 252px; transform-style: preserve-3d; }
+.category-card { position: absolute; inset: 0; backface-visibility: hidden; transform: rotateY(var(--angle)) translateZ(var(--radius)); }
+/* pan-y keeps vertical page scrolling on touch while sideways swipes turn the ring. */
+.category-stage { cursor: grab; touch-action: pan-y; user-select: none; }
+.category-stage:active { cursor: grabbing; }
+@media (min-width: 768px) {
+  .category-stage { --card: 270px; --radius: 1100px; height: 400px; }
+  .category-ring { height: 336px; }
+}
+/* No motion: a plain row that scrolls sideways. */
+@media (prefers-reduced-motion: reduce) {
+  .category-stage { display: block; height: auto; cursor: auto; touch-action: auto; }
+  .category-ring { display: flex; gap: 12px; width: auto; height: auto; overflow-x: auto; padding-bottom: 16px; transform: none !important; }
+  .category-card { position: static; flex: 0 0 var(--card); transform: none; }
+}
+
+/* Book: leather cover, stacked page edges, ragged, cracked paper. */
+.book-cover {
+  padding: 18px; border-radius: 12px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .2 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(135deg, #5a3a22, #2f1d10 55%, #4a2f1b);
+  box-shadow: inset 0 0 0 2px rgba(214,178,110,.35), inset 0 0 30px rgba(0,0,0,.5), 0 30px 50px -20px rgba(0,0,0,.55);
+}
+.paper { position: relative; isolation: isolate; }
+/* The sheet is a separate layer, so the torn-edge filter never blurs text or photos. */
+.paper::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 600' preserveAspectRatio='none' fill='none' stroke='%23777777' stroke-opacity='.45'%3E%3Cpath d='M0 74l14 5 7 11 13 2 6 9M21 90l-3 13M400 468l-16 4-5 12-15 3-4 10-11 2M379 484l5 15M118 600l4-15 9-6 2-13M287 0l-5 12 6 9-3 14'/%3E%3C/svg%3E") center / 100% 100%,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .2 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+    #f7f6f3;
+  box-shadow: inset 0 0 40px rgba(0,0,0,.14), 0 0 0 1px rgba(0,0,0,.18), 3px 3px 0 #dedcd7, 6px 6px 0 #c9c7c2;
+  filter: url(#torn-paper);
+}
+.book-photo { background: #ffffff; box-shadow: 0 6px 14px -6px rgba(20,20,20,.6); transform: rotate(-1.2deg); }
+.book-photo:nth-child(even) { transform: rotate(1.4deg); }
+
+
+
+/* One spacing rhythm for the whole home page, in place of each section's own padding. */
+.home-sections > section { padding-bottom: 0; }
+.home-sections > section + section { padding-top: 0; margin-top: clamp(56px, 7vw, 96px); }
+
+/* Store map: on hover, colour spreads out from the pin behind a ring, and the map eases closer.
+   The veil greys what is behind it; its mask opens a growing hole. */
+@property --reveal { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.map-veil {
+  position: absolute; inset: 0; pointer-events: none; backdrop-filter: grayscale(1);
+  mask-image: radial-gradient(circle, transparent var(--reveal), #000 calc(var(--reveal) + 40px));
+  transition: --reveal 1s cubic-bezier(.22,1,.36,1);
+}
+.map-reveal iframe { transition: transform 1.2s cubic-bezier(.22,1,.36,1); }
+.map-ring {
+  position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px; pointer-events: none;
+  border: 2px solid #111; border-radius: 9999px; opacity: 0;
+}
+.map-reveal:hover .map-veil, .map-reveal:focus-within .map-veil { --reveal: 900px; }
+.map-reveal:hover iframe, .map-reveal:focus-within iframe { transform: scale(1.05); }
+.map-reveal:hover .map-ring { animation: map-ring 1.6s ease-out; }
+@keyframes map-ring { from { transform: scale(.4); opacity: .9; } to { transform: scale(7); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .map-veil, .map-reveal iframe { transition: none; }
+  .map-reveal:hover iframe { transform: none; }
+  .map-reveal:hover .map-ring { animation: none; }
 }

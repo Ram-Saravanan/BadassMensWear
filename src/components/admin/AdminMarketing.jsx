@@ -310,7 +310,7 @@ export default function AdminMarketing() {
               {influencers.map(inf => (
                 <div key={inf.id} className="flex items-center justify-between p-4 border border-outline-variant/30 hover:border-primary transition-colors">
                   <div className="flex items-center gap-4">
-                    <div className={`w-10 h-10 flex items-center justify-center rounded-full text-white font-bold ${inf.platform === 'Instagram' ? 'bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-500' : inf.platform === 'TikTok' ? 'bg-black' : 'bg-red-600'}`}>
+                    <div className={`w-10 h-10 flex items-center justify-center rounded-full text-white font-bold ${inf.platform === 'Instagram' ? 'bg-glass' : inf.platform === 'TikTok' ? 'bg-black' : 'bg-red-600'}`}>
                       <span className="material-symbols-outlined text-[20px]">{inf.platform === 'Instagram' ? 'photo_camera' : inf.platform === 'TikTok' ? 'music_note' : 'play_arrow'}</span>
                     </div>
                     <div>

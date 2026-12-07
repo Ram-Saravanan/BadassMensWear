@@ -1,3 +1,4 @@
+import Wordmark from '../ui/Wordmark'
 import { useEffect, useState } from 'react'
 import { Navigate, Outlet } from 'react-router-dom'
 import { isSupabaseConfigured, supabase } from '../../lib/supabase'
@@ -54,7 +55,7 @@ export default function AdminAccessGate() {
   return (
     <main className="min-h-screen bg-[#f5f5f5] grid place-items-center p-5">
       <section className="w-full max-w-md rounded-3xl bg-white p-8 shadow-sm">
-        <a href="/" className="text-xs uppercase tracking-[0.2em] text-[#777]">BadAss Store</a>
+        <a href="/" aria-label="Badass Menswear" className="text-[#777]"><Wordmark className="text-[28px]" /></a>
         <h1 className="mt-5 text-2xl font-semibold">Admin sign in</h1>
         {status === 'unconfigured' ? (
           <div className="mt-4 space-y-3 text-sm text-[#555]">

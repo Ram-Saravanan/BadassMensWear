@@ -1,4 +1,4 @@
-# ATELIER — Premium Streetwear E-Commerce Platform
+# Badass Menswear — Premium Streetwear E-Commerce Platform
 
 <div align="center">
 
@@ -38,7 +38,7 @@ Editorial aesthetics. AI-driven curation. Zero compromise.
 
 ## 🎯 Overview
 
-**ATELIER** is a storefront prototype for a luxury streetwear brand. It is built with React and Vite, with a local product catalog, browser-persisted cart and wishlist, and demo admin screens.
+**Badass Menswear** is a storefront prototype for a luxury streetwear brand. It is built with React and Vite, with a local product catalog, browser-persisted cart and wishlist, and demo admin screens.
 
 > **Production status:** The current app is a frontend demo. Authentication, checkout, orders, inventory, admin access, and analytics are not backed by trusted server services. Do not accept payments or treat the admin screens as secured until a real commerce backend and server-side authorization are connected.
 

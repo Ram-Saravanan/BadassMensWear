@@ -35,6 +35,8 @@ const useWishlistStore = create(
     }),
     {
       name: 'atelier-wishlist',
+      version: 3,
+      migrate: () => ({ items: [] }), // the catalogue was replaced
     }
   )
 )

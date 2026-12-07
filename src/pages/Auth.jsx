@@ -1,3 +1,4 @@
+import Wordmark from '../components/ui/Wordmark'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
@@ -45,7 +46,7 @@ export function LoginPage() {
   return (
     <AuthLayout
       title="Sign In"
-      subtitle="Access your BadAss account."
+      subtitle="Access your Badass Menswear account."
       footer={<>No account? <Link to="/auth/signup" className="text-secondary underline">Create one</Link></>}
     >
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-gutter">
@@ -80,7 +81,7 @@ export function SignupPage() {
   const onSubmit = async (data) => {
     const result = await signup(data.name, data.email, data.password)
     if (result.success) {
-      toast.success('Account created. Welcome to BadAss!', TOAST_STYLE)
+      toast.success('Account created. Welcome to Badass Menswear!', TOAST_STYLE)
       navigate('/dashboard')
     } else {
       toast.error(result.message, TOAST_STYLE)
@@ -90,7 +91,7 @@ export function SignupPage() {
   return (
     <AuthLayout
       title="Create Account"
-      subtitle="Join the BadAss circle."
+      subtitle="Create your Badass Menswear account."
       footer={<>Already a member? <Link to="/auth/login" className="text-secondary underline">Sign in</Link></>}
     >
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-gutter">
@@ -154,28 +155,25 @@ export function ForgotPasswordPage() {
 
 function AuthLayout({ title, subtitle, footer, children }) {
   return (
-    <div className="min-h-screen grid grid-cols-1 md:grid-cols-2">
+    <div className="storefront min-h-screen grid grid-cols-1 md:grid-cols-2">
       {/* Left Visual */}
       <div className="hidden md:flex items-center justify-center bg-primary relative overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYRxRmMDX0B6F3EFXz6XFXIWwqv_DP0sC5ecqL8bYoPKE5gAQ2qyW25O-AdKke7qMircbOJa4vTodokHTZruVJvdi2HtD3grGF9yqkdCgxFikO9kMmu11juATVrjoORZbQKWAw9NajbFnGFOA7sVDe2Cxo-E4JtmLP7L5ensAY_XL7niVgkbm1SnO9fOEvFtSktdU_r_LjMlhcw4dt3S5KTgq1-OMB8bKxKW4GV62Myzu9XWVZyvecGlrJTJhkqIbS_5itZKkraMox"
-            alt="BadAss"
+            src="/images/photos/jackets/beige-blazer-1.jpg"
+            alt="Badass Menswear"
             className="w-full h-full object-cover opacity-20 hero-zoom"
           />
         </div>
         <div className="relative z-10 text-center px-xl">
-          <Link to="/" className="font-display text-display-lg font-bold text-white tracking-tighter">BadAss</Link>
-          <p className="font-body-lg text-body-lg text-primary-fixed-dim mt-4 max-w-xs mx-auto">
-            The intersection of discipline and desire.
-          </p>
+          <Link to="/" aria-label="Badass Menswear" className="text-white"><Wordmark className="text-[64px]" /></Link>
         </div>
       </div>
 
       {/* Right Form */}
       <div className="flex flex-col items-center justify-center px-margin-mobile md:px-margin-desktop py-lg md:py-xl">
         <div className="w-full max-w-md">
-          <Link to="/" className="font-display text-headline-md font-bold text-primary tracking-tighter mb-xl block md:hidden">BadAss</Link>
+          <Link to="/" aria-label="Badass Menswear" className="text-primary mb-xl block md:hidden"><Wordmark className="text-[40px]" /></Link>
           <h1 className="font-headline-lg text-headline-lg text-primary uppercase mb-2">{title}</h1>
           <p className="font-body-md text-on-surface-variant mb-xl">{subtitle}</p>
           {children}

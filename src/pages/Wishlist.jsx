@@ -30,7 +30,7 @@ export default function WishlistPage() {
               My Wishlist
               {items.length > 0 && <span className="text-[#999999] font-normal text-[22px] ml-3">({items.length})</span>}
             </h1>
-            <p className="text-[13px] text-[#666666] mt-1">Save your future ATELIER pieces here.</p>
+            <p className="text-[13px] text-[#666666] mt-1">Save your future Badass Menswear pieces here.</p>
           </div>
           {items.length > 0 && (
             <button

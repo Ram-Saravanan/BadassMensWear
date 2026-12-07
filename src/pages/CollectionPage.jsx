@@ -6,27 +6,25 @@ import { api } from '../services/api'
 import { SORT_OPTIONS, CLOTHING_SIZES, PRODUCT_COLORS } from '../constants'
 import { cn } from '../utils'
 
-const COLLECTION_META = {
-  'new-arrivals': { title: 'New Arrivals', desc: 'The latest drops from the ATELIER studio.' },
-  'best-sellers': { title: 'Best Sellers', desc: 'Our most loved pieces, as chosen by the community.' },
-  trending: { title: 'Trending Now', desc: 'What the zeitgeist is reaching for.' },
-  limited: { title: 'Limited Edition', desc: "Once it's gone, it's gone. Numbered, certified, permanent." },
-  sale: { title: 'Archive Sale', desc: 'Past seasons, permanent aesthetics.' },
-  premium: { title: 'Premium Edit', desc: 'The pinnacle of the ATELIER craft.' },
-  women: { title: "Women's", desc: 'Structured silhouettes, feminine power.' },
-  men: { title: "Men's", desc: 'Raw, refined, and deliberately considered.' },
-  accessories: { title: 'Accessories', desc: 'The details that define the look.' },
-  footwear: { title: 'Footwear', desc: 'The foundation of every outfit.' },
-  sneakers: { title: 'Sneakers', desc: 'Sculptural footwear for the urban explorer.' },
-  oversized: { title: 'Oversized', desc: 'Volume as a design principle.' },
-  streetwear: { title: 'Streetwear', desc: 'Underground luxury meets street authenticity.' },
-  anime: { title: 'Anime Archive', desc: 'Subculture meets high-craftsmanship.' },
-  marvel: { title: 'Marvel × ATELIER', desc: 'Collaborative drops with the House of Ideas.' },
-  collab: { title: 'Collaborations', desc: 'Limited capsules with cultural icons.' },
-  gym: { title: 'Gym & Active', desc: 'Performance engineered for elite output.' },
-  summer: { title: 'Summer Edit', desc: 'Lightweight luxury for the warmer season.' },
-  winter: { title: 'Winter Edit', desc: 'Technical warmth with editorial intent.' },
-  festival: { title: 'Festival Edit', desc: 'Statement pieces for the front row.' },
+const TITLES = {
+  'new-arrivals': 'New arrivals',
+  'best-sellers': 'Best sellers',
+  sale: 'Sale',
+  men: 'All menswear',
+  shirts: 'Shirts',
+  't-shirts': 'T-shirts',
+  trousers: 'Trousers',
+  jackets: 'Jackets',
+  shoes: 'Shoes',
+  accessories: 'Accessories',
+  solid: 'Solid shirts',
+  printed: 'Printed',
+  stripes: 'Stripes',
+  linen: 'Linen',
+  check: 'Check shirts',
+  formal: 'Formal trousers',
+  denim: 'Denim',
+  perfume: 'Perfumes',
 }
 
 async function getProducts(slug) {
@@ -42,8 +40,6 @@ async function getProducts(slug) {
     case 'sneakers': return api.getProductsByCategory('sneakers')
     default: {
       const all = await api.getProducts()
-      if (slug === 'women') return all.filter(p => p.category === 'tops' || p.tags?.includes('women'))
-      if (slug === 'men') return all.filter(p => p.category === 'bottoms' || p.tags?.includes('men') || p.collection === 'men')
       return all.filter(p => p.collection === slug || p.category === slug || p.tags?.includes(slug))
     }
   }
@@ -91,7 +87,7 @@ export default function CollectionPage() {
   const toggleColor = (color) => updateParam('color', color, true)
   const setSort = (val) => updateParam('sort', val)
 
-  const meta = COLLECTION_META[slug] || { title: (slug || 'Collection').replace(/-/g, ' ').toUpperCase(), desc: '' }
+  const title = TITLES[slug] || (slug || 'Collection').replace(/-/g, ' ')
 
   const sortedFiltered = useMemo(() => {
     let list = [...baseProducts]
@@ -103,17 +99,9 @@ export default function CollectionPage() {
       case 'price-asc': return list.sort((a, b) => a.price - b.price)
       case 'price-desc': return list.sort((a, b) => b.price - a.price)
       case 'best-sellers': return list.sort((a, b) => b.reviewCount - a.reviewCount)
-      case 'top-rated': return list.sort((a, b) => b.rating - a.rating)
       default: return list
     }
   }, [baseProducts, sort, selectedSizes, selectedColors])
-
-  const [allProducts, setAllProducts] = useState([])
-  useEffect(() => {
-    api.getProducts().then(setAllProducts)
-  }, [])
-
-  const displayProducts = sortedFiltered.length > 0 ? sortedFiltered : allProducts.slice(0, 12)
 
   return (
     <div className="pt-[88px] min-h-screen bg-[#F5F5F5]">
@@ -123,7 +111,7 @@ export default function CollectionPage() {
         <nav className="flex items-center gap-2 text-[11px] text-[#999999] mb-4">
           <Link to="/" className="hover:text-[#111111] transition-colors">Home</Link>
           <span>/</span>
-          <span className="text-[#111111] font-medium">{meta.title}</span>
+          <span className="text-[#111111] font-medium">{title}</span>
         </nav>
 
         {/* Title area */}
@@ -132,10 +120,9 @@ export default function CollectionPage() {
           style={{ borderRadius: 24 }}
         >
           <div>
-            <h1 className="font-semibold text-[32px] md:text-[40px] text-[#111111] tracking-tight leading-tight">{meta.title}</h1>
-            {meta.desc && <p className="text-[13px] text-[#666666] mt-2 max-w-lg">{meta.desc}</p>}
+            <h1 className="font-semibold text-[32px] md:text-[40px] text-[#111111] tracking-tight leading-tight">{title}</h1>
           </div>
-          <p className="text-[12px] font-semibold text-[#999999] uppercase tracking-wide">{displayProducts.length} Products</p>
+          <p className="text-[12px] font-semibold text-[#999999] uppercase tracking-wide">{sortedFiltered.length} Products</p>
         </div>
       </div>
 
@@ -292,11 +279,16 @@ export default function CollectionPage() {
             className={cn('grid gap-4', view === 'list' ? 'grid-cols-1' : 'grid-cols-2 md:grid-cols-3')}
           >
             <AnimatePresence>
-              {displayProducts.map((p, i) => (
+              {sortedFiltered.map((p, i) => (
                 <ProductCard key={p.id} product={p} index={i} />
               ))}
             </AnimatePresence>
           </motion.div>
+          {baseProducts.length > 0 && sortedFiltered.length === 0 && (
+            <p className="py-16 text-center text-[14px] text-[#666666]">
+              Nothing matches these filters. <button type="button" onClick={clearFilters} className="font-semibold text-[#111111] underline">Clear filters</button>
+            </p>
+          )}
         </div>
       </div>
     </div>

@@ -84,14 +84,6 @@ export default function ProductCard({ product, className, index = 0 }) {
             />
           )}
 
-          {/* Subtle hover gradient */}
-          <motion.div
-            animate={{ opacity: hovering ? 1 : 0 }}
-            transition={{ duration: 0.25 }}
-            className="absolute inset-0 bg-gradient-to-t from-[#7f00ff]/30 via-[#00f2fe]/10 to-transparent pointer-events-none mix-blend-overlay"
-            style={{ borderRadius: 24 }}
-          />
-
           {/* Badge */}
           {product.badge && (
             <span
@@ -116,8 +108,8 @@ export default function ProductCard({ product, className, index = 0 }) {
             aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
           >
             <span
-              className={cn('material-symbols-outlined transition-colors duration-300', isWishlisted ? 'text-[#ff007f]' : 'text-[#111111]')}
-              style={{ fontSize: 16, filter: isWishlisted ? 'drop-shadow(0 0 6px rgba(255,0,127,0.6))' : 'none', ...(isWishlisted ? { fontVariationSettings: "'FILL' 1" } : {}) }}
+              className={cn('material-symbols-outlined transition-colors duration-300', isWishlisted ? 'text-red-600' : 'text-[#111111]')}
+              style={{ fontSize: 16, ...(isWishlisted ? { fontVariationSettings: "'FILL' 1" } : {}) }}
             >
               favorite
             </span>
@@ -129,7 +121,7 @@ export default function ProductCard({ product, className, index = 0 }) {
             disabled={isLoading}
             animate={{ y: hovering ? 0 : 50, opacity: hovering ? 1 : 0 }}
             transition={{ type: 'spring', damping: 24, stiffness: 280 }}
-            className="absolute bottom-3 left-3 right-3 bg-funky-gradient text-white py-2.5 text-[11px] font-semibold flex items-center justify-center gap-1.5 z-10 glow-funky hover:opacity-90"
+            className="absolute bottom-3 left-3 right-3 bg-glass text-white py-2.5 text-[11px] font-semibold flex items-center justify-center gap-1.5 z-10 hover:bg-black"
             style={{ borderRadius: 9999 }}
           >
             {isLoading ? (
@@ -173,19 +165,6 @@ export default function ProductCard({ product, className, index = 0 }) {
 
         {/* ── Info Panel ─────────────────────────────────── */}
         <div className="px-1 space-y-1">
-          {/* Category label + Rating */}
-          <div className="flex items-center justify-between">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#999999]">
-              {product.category}
-            </p>
-            <div className="flex items-center gap-1">
-              <span className="text-amber-400 text-[11px]">★</span>
-              <span className="text-[10px] font-semibold text-[#999999]">
-                {Number(product.rating).toFixed(1)}
-              </span>
-            </div>
-          </div>
-
           {/* Product Name */}
           <h4 className="font-medium text-[14px] text-[#111111] leading-snug group-hover:opacity-70 transition-opacity">
             {product.name}
@@ -198,7 +177,7 @@ export default function ProductCard({ product, className, index = 0 }) {
               <span className="text-[12px] text-[#999999] line-through">{formatPrice(product.comparePrice)}</span>
             )}
             {product.discount && (
-              <span className="text-[10px] font-bold text-white bg-[#ff007f] px-1.5 py-0.5 rounded-full glow-funky">
+              <span className="text-[10px] font-bold text-glass bg-decal px-1.5 py-0.5 rounded-full">
                 -{product.discount}%
               </span>
             )}

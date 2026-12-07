@@ -1,275 +1,102 @@
-// ─────────────────────────────────────────────────────────────────
-//  ATELIER — Mock Product Data
-//  480+ Products across all collections — fully curated names & images
-// ─────────────────────────────────────────────────────────────────
+// Demo catalogue: every name matches its photos. Prices are placeholders.
+// Photos live in public/images/photos/<folder>/<id>-1.jpg, -2.jpg, ...
 
-// High-quality product images (Local Assets)
-const IMGS = {
-  outerwear:  '/images/outerwear.png',
-  knitwear:   '/images/knitwear.png',
-  sneakers:   '/images/sneakers.png',
-  accessories:'/images/accessories.png',
-  bottoms:    '/images/bottoms.png',
-  tops:       '/images/tops.png',
+const COLORS = {
+  Black: '#111111', White: '#F4F4F2', Cream: '#EFE9DC', Beige: '#C9B393', Brown: '#4E3122',
+  Rust: '#A9492C', Olive: '#5F6B45', Green: '#27402F', Blue: '#8FAFD4', Navy: '#1B2440',
+  Charcoal: '#3A3D42', Silver: '#C4C6C8', Amber: '#C98A1B', Red: '#A4524E',
 }
 
-// Keep the general catalog imagery intact; men's collection products use a
-// varied male-only photo pool so a filtered row does not repeat the same shot.
-const CAT_IMGS = {
-  outerwear: [IMGS.outerwear], knitwear: [IMGS.knitwear], footwear: [IMGS.sneakers],
-  sneakers: [IMGS.sneakers], accessories: [IMGS.accessories], bottoms: [IMGS.bottoms], tops: [IMGS.tops],
+// Per category: sizes, description, features
+const KINDS = {
+  tops: [['S', 'M', 'L', 'XL', 'XXL'], 'An everyday top that works tucked in or worn loose.', ['Regular fit', 'Machine washable']],
+  outerwear: [['S', 'M', 'L', 'XL', 'XXL'], 'The layer that finishes the outfit.', ['Regular fit', 'Front pockets']],
+  bottoms: [['S', 'M', 'L', 'XL', 'XXL'], 'A clean leg line that pairs with shirts and tees.', ['Side and back pockets', 'Machine washable']],
+  footwear: [['39', '40', '41', '42', '43', '44', '45'], 'Dress footwear for work and occasions.', ['Cushioned insole', 'Rubber sole']],
+  sneakers: [['39', '40', '41', '42', '43', '44', '45'], 'An easy pair for long days on your feet.', ['Cushioned insole', 'Lace-up front']],
+  accessories: [['ONE SIZE'], 'A small thing that makes the outfit look planned.', ['One size']],
 }
 
-const MEN_CAT_IMGS = {
-  outerwear: [IMGS.outerwear, '/images/outerwear-parka.jpg', '/images/men-outerwear-moto.jpg', '/images/men-outerwear-blazer.jpg', '/images/men-outerwear-shell.jpg'],
-  knitwear: [IMGS.knitwear, '/images/men-knitwear-merino.jpg', '/images/men-knitwear-cardigan.jpg', '/images/men-knitwear-quarterzip.jpg'],
-  footwear: ['/images/boots.jpg', '/images/footwear-loafers.jpg', '/images/men-footwear-derby.jpg', '/images/men-footwear-chelsea.jpg', '/images/men-footwear-loafer.jpg'],
-  sneakers: [IMGS.sneakers, '/images/sneakers-dark.jpg', '/images/sneakers-high-top.jpg', '/images/men-sneakers-white.jpg', '/images/men-sneakers-dark.jpg', '/images/men-sneakers-high.jpg'],
-  accessories: [IMGS.accessories, '/images/accessories-bag-alt.jpg', '/images/accessories-jewelry.jpg', '/images/accessories-eyewear.jpg', '/images/accessories-watch.jpg'],
-  bottoms: [IMGS.bottoms, '/images/bottoms-denim.jpg', '/images/picks-pleated-trouser.jpg', '/images/men-bottoms-jeans.jpg', '/images/men-bottoms-cargo.jpg', '/images/men-bottoms-pleated.jpg'],
-  tops: [IMGS.tops, '/images/printed-tee.jpg', '/images/tops-shirt.jpg', '/images/picks-linen-shirt.jpg', '/images/picks-printed-shirt.jpg', '/images/picks-rust-shirt.jpg', '/images/picks-black-shirt.jpg', '/images/picks-plaid-shirt.jpg', '/images/men-tops-tee.jpg', '/images/men-tops-linen.jpg', '/images/men-tops-plaid.jpg'],
-}
-
-const MEN_PRODUCT_NAMES = {
-  outerwear: ['Metropolis Oversized Parka', 'Noir Moto Jacket', 'Structured Blazer', 'Field Technical Parka', 'Oversized Wool Topcoat', 'Urban Shell Parka', 'Tactical Layer Jacket', 'Chrome Wind Shell'],
-  knitwear: ['Merino Ribbed Sweater', 'Core Heavyweight Hoodie', 'Winter Tech Fleece', 'Oversized Cable-Knit', 'Thermal Half-Zip', 'Fisherman Chunky Knit', 'Reverse Weave Hoodie'],
-  footwear: ['Apex Terrain Boot', 'Noir Chelsea Boot', 'Platform Derby', 'Lug Sole Loafer', 'Tactical Combat Boot', 'Chunky Derby Shoe', 'Suede Chukka Boot'],
-  sneakers: ['Osseous Runner', 'Street Sneaker V2', 'Lunar Trail Sneaker', 'High-Top Canvas', 'Tech Knit Runner', 'Archive Vintage Trainer', 'Triple Black Sneaker'],
-  accessories: ['Transit Sling Bag', 'Module Rig v1', 'Chrome Spectrum Eyewear', 'Steel Tempo Watch', 'Structured Tote Bag', 'Utility Belt', 'Tech Backpack'],
-  bottoms: ['Modular Cargo Pants', 'Tailored Pleated Trousers', 'Raw Selvedge Denim', 'Wide Leg Trousers', 'Track Pants Classic', 'Jogger Sweat Pants', 'Parachute Cargo Pants'],
-  tops: ['Linen Vertical-Stripe Shirt', 'Basic Heavyweight Tee', 'Plaid Check Shirt', 'Graphic Print Tee', 'Solid Full Sleeve Shirt', 'Oxford Button-Down', 'Oversized Pocket Tee'],
-}
-
-const getProductImage = (category, variant, collection, name) => {
-  if (collection !== 'men') return CAT_IMGS[category][0]
-  let variants = MEN_CAT_IMGS[category] || CAT_IMGS[category]
-  if (category === 'outerwear' && /parka/i.test(name)) variants = ['/images/outerwear-parka.jpg', '/images/men-outerwear-shell.jpg']
-  else if (category === 'outerwear' && /moto/i.test(name)) variants = ['/images/men-outerwear-moto.jpg']
-  else if (category === 'outerwear' && /blazer/i.test(name)) variants = ['/images/men-outerwear-blazer.jpg']
-  if (category === 'footwear' && /chelsea/i.test(name)) variants = ['/images/men-footwear-chelsea.jpg']
-  else if (category === 'footwear' && /derby/i.test(name)) variants = ['/images/men-footwear-derby.jpg']
-  else if (category === 'footwear' && /loafer/i.test(name)) variants = ['/images/men-footwear-loafer.jpg']
-  else if (category === 'footwear' && /boot|chukka/i.test(name)) variants = ['/images/boots.jpg']
-  if (category === 'accessories' && /eyewear|shades/.test(name)) variants = ['/images/accessories-eyewear.jpg']
-  else if (category === 'accessories' && /sling|rig|tote|backpack/.test(name)) variants = [IMGS.accessories, '/images/accessories-bag-alt.jpg']
-  if (category === 'bottoms' && /cargo/.test(name)) variants = [IMGS.bottoms, '/images/men-bottoms-cargo.jpg']
-  else if (category === 'bottoms' && /denim/.test(name)) variants = ['/images/bottoms-denim.jpg', '/images/men-bottoms-jeans.jpg']
-  else if (category === 'bottoms') variants = ['/images/men-bottoms-pleated.jpg', '/images/picks-pleated-trouser.jpg']
-  if (category === 'tops' && /plaid/i.test(name)) variants = ['/images/men-tops-plaid.jpg', '/images/picks-plaid-shirt.jpg']
-  else if (category === 'tops' && /tee/i.test(name)) variants = ['/images/men-tops-tee.jpg', '/images/printed-tee.jpg']
-  else if (category === 'tops' && /shirt/i.test(name)) variants = ['/images/men-tops-linen.jpg', '/images/tops-shirt.jpg', '/images/picks-linen-shirt.jpg', '/images/picks-rust-shirt.jpg', '/images/picks-black-shirt.jpg']
-  return variants[Math.abs(variant) % variants.length]
-}
-
-// Curated product name pools for each category — no generic names
-const PRODUCT_NAMES = {
-  outerwear: [
-    'Metropolis Oversized Parka','Noir Moto Jacket','Structured Blazer',
-    'Field Technical Parka','Oversized Wool Topcoat','Noir Overcoat v2',
-    'Urban Shell Parka','Anime Archive Bomber','Collab Capsule Jacket',
-    'Tactical Layer Jacket','Archive Blazer','Chrome Wind Shell',
-    'Phantom Shell Jacket','Satin Coach Jacket','Wool Boucle Coat',
-    'Monochrome Puffer','Military Surplus Jacket','Utility Trench Coat',
-    'Avant-Garde Blazer','Quilted Tech Jacket',
-  ],
-  knitwear: [
-    'Merino Ribbed Sweater','Core Heavyweight Hoodie','Moss Hoodie',
-    'Winter Tech Fleece','Streetwear Core Hoodie','Festival Mesh Layer',
-    'Oversized Cable-Knit','Gradient Knit Crewneck','Mohair Blend Cardigan',
-    'Thermal Half-Zip','Cropped Knit Polo','Distressed Hem Sweater',
-    'Reverse Weave Hoodie','Patchwork Knit Top','Fisherman Chunky Knit',
-    'Silk Blend Crewneck','Tech Fleece Zip-Up','Balaclava Knit',
-    'Statement Logo Hoodie','Zip-Through Knitwear',
-  ],
-  footwear: [
-    'Apex Terrain Boot','Osseous Runner','Street Sneaker V2',
-    'Noir Chelsea Boot','Platform Derby','Lug Sole Loafer',
-    'Tactical Combat Boot','Sculptural Mule','Sock Boot v3',
-    'Chunky Derby Shoe','Leather Slip-On','Pointed Toe Mule',
-    'Patent Leather Boot','Harness Platform Boot','Triple-Layer Sneaker',
-    'Suede Chukka Boot','Clog Hybrid','Neoprene Ankle Boot',
-    'Tech Knit Runner','Vibram Sole Derby',
-  ],
-  sneakers: [
-    'Osseous Runner','Street Sneaker V2','Lunar Trail Sneaker',
-    'High-Top Canvas','Platform Air Sneaker','Tech Knit Runner',
-    'Archive Vintage Trainer','Chrome Pod Sneaker','Foam Runner',
-    'Triple Black Sneaker','Skate Low Sneaker','Minimalist Sneaker',
-    'Collab Capsule Sneaker','Iridescent Runner','Bio-Mech Sneaker',
-    'Classic Retro Trainer','Neon Accent Runner','Chunky Sole Trainer',
-    'Court Sneaker Classic','Hidden Wedge Sneaker',
-  ],
-  accessories: [
-    'Transit Sling Bag','Module Rig v1','Chrome Spectrum Eyewear',
-    'Steel Tempo Watch','Noir Aviator Shades','Structured Tote Bag',
-    'Leather Phone Case','Signet Ring Set','Utility Belt',
-    'Neoprene Neck Gaiter','Baseball Cap','Leather Bifold Wallet',
-    'Tactical Chest Rig','Chain Necklace','Suede Gloves',
-    'Tech Backpack','Crossbody Micro Bag','Titanium Bracelet',
-    'Bucket Hat','Knitted Beanie',
-  ],
-  bottoms: [
-    'Modular Cargo Pants','Tailored Pleated Trousers','Raw Selvedge Denim',
-    'Gym Compression Set','Wide Leg Trousers','Sweat Shorts v2',
-    'Track Pants Classic','Cropped Wide Jeans','Leather Trousers',
-    'Pleated Mini Skirt','Plisse Midi Skirt','Jogger Sweat Pants',
-    'Linen Wide Trousers','Vinyl Flared Pants','Technical Running Short',
-    'Asymmetric Hem Skirt','Suit Trouser Classic','Washed Black Jeans',
-    'Parachute Cargo Pants','Knit Midi Skirt',
-  ],
-  tops: [
-    'Neo-Kyoto Graphic Tee','Basic Heavyweight Tee','Summer Linen Set',
-    'Marvel × ATELIER Tee','Silk Drape Blouse','Festival Mesh Layer',
-    'Cropped Logo Tank','Cut-Out Knit Top','Structured Corset Top',
-    'Sheer Organza Blouse','Oversized Denim Shirt','Zip-Front Crop Top',
-    'Distressed Band Tee','Ribbed Long Sleeve','Smocked Bodice Top',
-    'Anime Print Tee','Tech Fabric Turtleneck','Lace Trim Cami',
-    'Drape Front Blouse','Utility Cropped Jacket',
-  ],
-}
-
-// Rich descriptions per category
-const DESCRIPTIONS = {
-  outerwear:   'Precision-constructed outerwear for the urban pioneer. Premium fabrics, architectural silhouettes.',
-  knitwear:    'Heavyweight knitwear engineered for elevated streetwear aesthetics. Premium yarns, oversized comfort.',
-  footwear:    'Sculptural footwear at the intersection of art and function. Built to carry the look.',
-  sneakers:    'Gallery-ready sneakers. Organic forms, premium materials, zero compromise on silhouette.',
-  accessories: 'The detail that defines the entire look. Handcrafted hardware, premium construction throughout.',
-  bottoms:     'Tailored and technical bottoms for the modern wardrobe. Precision construction, premium drape.',
-  tops:        'Statement tops from graphic-heavy statements to refined silks. Each designed to anchor the look.',
-}
-
-const FEATURES = {
-  outerwear:   ['Premium shell fabrication', 'YKK zippers throughout', 'Signature ATELIER lining'],
-  knitwear:    ['Heavyweight knit construction', 'Brushed interior fleece', 'Ribbed trim detail'],
-  footwear:    ['Full-grain upper materials', 'Cushioned insole', 'Lug-sole grip'],
-  sneakers:    ['Bio-foam midsole', 'Recycled upper materials', 'Gallery-inspired silhouette'],
-  accessories: ['Premium Cordura nylon', 'Matte metal hardware', 'Weatherproof lining'],
-  bottoms:     ['Tapered premium construction', 'Reinforced stress points', 'Signature woven label'],
-  tops:        ['Heavyweight cotton base', 'Drop-shoulder cut', 'Double-stitched seams'],
-}
-
-const ALL_COLORS = [
-  [{ name: 'Obsidian Black', value: '#000000' }],
-  [{ name: 'Charcoal', value: '#36454F' }],
-  [{ name: 'Olive', value: '#6B7C4B' }],
-  [{ name: 'Ivory', value: '#F5F0E8' }, { name: 'Stone', value: '#9B9B8E' }],
-  [{ name: 'White', value: '#ffffff' }],
-  [{ name: 'Navy', value: '#0C1445' }],
-  [{ name: 'Forest Green', value: '#2C3531' }],
+// [name, photo id, photo count, category, price, price before sale (0 = no sale), colour, tags, flag]
+const CATALOG = [
+  ['Red Striped Linen Shirt', 'shirts/red-stripe-linen', 6, 'tops', 899, 1499, 'Red', 'shirts linen stripes', 'new'],
+  ['Black Faux Leather Jacket', 'jackets/black-faux-leather', 6, 'outerwear', 2999, 0, 'Black', 'jackets', 'new'],
+  ['Brown Horsebit Loafers', 'shoes/brown-horsebit-loafer', 3, 'footwear', 2199, 0, 'Brown', 'shoes'],
+  ['Brown Pleated Trousers', 'trousers/brown-pleated', 3, 'bottoms', 999, 1799, 'Brown', 'trousers formal', 'new'],
+  ['Cream High-Top Sneakers', 'shoes/cream-high-top', 3, 'sneakers', 1899, 0, 'Cream', 'shoes', 'new'],
+  ['Navy Check Flannel Shirt', 'shirts/navy-check', 6, 'tops', 899, 1499, 'Navy', 'shirts check', 'new'],
+  ['Striped Rugby Polo', 'tshirts/stripe-rugby-polo', 5, 'tops', 899, 0, 'Navy', 't-shirts stripes', 'new'],
+  ['Black Oxford Shirt', 'shirts/black-oxford', 5, 'tops', 799, 1299, 'Black', 'shirts solid'],
+  ['Blue Check Overshirt', 'shirts/blue-check-overshirt', 5, 'tops', 1199, 0, 'Blue', 'shirts check'],
+  ['Green Striped Oxford Shirt', 'shirts/green-stripe-oxford', 5, 'tops', 799, 1199, 'Green', 'shirts stripes'],
+  ['White Pinstripe Shirt', 'shirts/white-pinstripe', 5, 'tops', 799, 0, 'White', 'shirts stripes'],
+  ['Black Crew Neck Tee', 'tshirts/black-crew', 4, 'tops', 499, 0, 'Black', 't-shirts solid'],
+  ['Black Polo T-Shirt', 'tshirts/black-polo', 1, 'tops', 599, 799, 'Black', 't-shirts solid'],
+  ['Beige Slim Trousers', 'trousers/beige-slim', 4, 'bottoms', 999, 0, 'Beige', 'trousers formal'],
+  ['Black Cargo Trousers', 'trousers/black-cargo', 4, 'bottoms', 1099, 0, 'Black', 'trousers'],
+  ['Black Washed Baggy Jeans', 'trousers/black-washed-jeans', 3, 'bottoms', 1299, 0, 'Charcoal', 'trousers denim'],
+  ['Light Blue Straight Jeans', 'trousers/light-blue-jeans', 4, 'bottoms', 1199, 1699, 'Blue', 'trousers denim'],
+  ['Beige Slim Blazer', 'jackets/beige-blazer', 6, 'outerwear', 2999, 0, 'Beige', 'jackets formal'],
+  ['Black Printed Zip Hoodie', 'jackets/black-zip-hoodie', 3, 'outerwear', 1099, 1599, 'Black', 'jackets printed'],
+  ['Black Chelsea Boots', 'shoes/black-chelsea', 3, 'footwear', 2499, 2999, 'Black', 'shoes'],
+  ['Brown Suede Loafers', 'shoes/brown-suede-loafer', 3, 'footwear', 1999, 0, 'Brown', 'shoes'],
+  ['Beige Knit Sneakers', 'shoes/beige-knit-sneaker', 3, 'sneakers', 1599, 2199, 'Beige', 'shoes'],
+  ['Steel Octagon Watch', 'accessories/steel-watch', 3, 'accessories', 1999, 0, 'Silver', ''],
+  ['Black Octagon Watch', 'accessories/black-watch', 1, 'accessories', 2199, 0, 'Black', ''],
+  ['Brown Square Sunglasses', 'accessories/sunglasses', 3, 'accessories', 699, 999, 'Brown', ''],
+  ['Black Braided Belt', 'accessories/braided-belt', 3, 'accessories', 499, 0, 'Black', ''],
+  ['Olive Tote Bag', 'accessories/olive-tote', 3, 'accessories', 1299, 0, 'Olive', ''],
+  ['Strike Eau de Parfum', 'perfume/strike', 3, 'accessories', 899, 0, 'Blue', 'perfume'],
+  ['Sinful Eau de Parfum', 'perfume/sinful', 2, 'accessories', 799, 999, 'Amber', 'perfume'],
+  ['No Saint Eau de Parfum Duo', 'perfume/no-saint', 2, 'accessories', 1299, 1899, 'Black', 'perfume'],
 ]
 
-const ALL_SIZES = {
-  outerwear: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
-  knitwear:  ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
-  footwear:  ['38', '39', '40', '41', '42', '43', '44', '45'],
-  sneakers:  ['38', '39', '40', '41', '42', '43', '44', '45'],
-  accessories:['ONE SIZE'],
-  bottoms:   ['XS', 'S', 'M', 'L', 'XL'],
-  tops:      ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
-}
+export const PRODUCTS = CATALOG.map(([name, photo, photos, category, price, was, color, tags, flag], index) => {
+  const id = index + 1
+  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+  const [sizes, description, features] = KINDS[category]
+  const comparePrice = was || null
+  const isNew = flag === 'new'
+  const isLimited = flag === 'limited'
+  const revenue = (id * 7919) % 50000 // fixed fake admin numbers
 
-// All active collections in the app
-const COLLECTIONS = [
-  'new-arrivals','best-sellers','trending','limited','sale','premium',
-  'women','men','accessories','footwear','sneakers','oversized',
-  'streetwear','anime','marvel','collab','gym','summer','winter','festival',
-]
-
-// Helper: create a product
-const p = (id, slug, name, category, collection, price, comparePrice, img, colors, sizes, desc, features = [], rating = 4.5, reviewCount = 48, isNew = false, isLimited = false) => {
-  const lifecycle = Math.random() > 0.8 ? 'Draft' : (Math.random() > 0.9 ? 'Archived' : 'Active')
-  const revenue = Math.floor(Math.random() * 50000)
   return {
-    id, slug, name, category, collection, price,
-    comparePrice: comparePrice || null,
+    id, slug, name, category, price, comparePrice,
+    collection: 'men',
     discount: comparePrice ? Math.round(((comparePrice - price) / comparePrice) * 100) : null,
-    images: [img],
-    colors: colors || [{ name: 'Obsidian Black', value: '#000000' }],
-    sizes: sizes || ['XS', 'S', 'M', 'L', 'XL'],
-    description: desc || DESCRIPTIONS[category] || 'Premium ATELIER piece.',
-    features: features || FEATURES[category] || [],
-    rating, reviewCount, isNew, isLimited,
+    images: Array.from({ length: photos }, (_, i) => `/images/photos/${photo}-${i + 1}.jpg`),
+    colors: [{ name: color, value: COLORS[color] }],
+    sizes,
+    description,
+    features,
+    rating: 4.2 + ((id * 3) % 8) / 10,
+    reviewCount: 12 + ((id * 53) % 400),
+    isNew, isLimited,
     inStock: true,
     badge: isLimited ? 'LIMITED' : isNew ? 'NEW' : comparePrice ? 'SALE' : null,
-    tags: [category, collection, isNew ? 'new-in' : ''].filter(Boolean),
-    lifecycleStatus: lifecycle,
-    publishDate: lifecycle === 'Draft' ? '2026-07-01' : null,
-    inventoryCount: Math.floor(Math.random() * 200),
+    tags: [category, 'men', ...tags.split(' '), isNew ? 'new-in' : ''].filter(Boolean),
+    lifecycleStatus: 'Active',
+    publishDate: null,
+    inventoryCount: (id * 37) % 200,
     analytics: {
       revenueYTD: revenue,
-      views: Math.floor(revenue / (price * 0.05)), // Rough mock for views
-      conversionRate: (Math.random() * 4 + 1).toFixed(1), // 1.0 to 5.0%
-      performanceScore: Math.floor(Math.random() * 40) + 60 // 60 to 100
+      views: Math.floor(revenue / (price * 0.05)),
+      conversionRate: (1 + ((id * 7) % 40) / 10).toFixed(1),
+      performanceScore: 60 + ((id * 11) % 40),
     },
-    seoScore: Math.floor(Math.random() * 30) + 70, // 70 to 100
-    variants: (sizes || ['S', 'M', 'L']).map(size => ({
+    seoScore: 70 + ((id * 13) % 30),
+    variants: sizes.map(size => ({
       sku: `${slug.toUpperCase()}-${size}`,
       title: size,
-      inventory: Math.floor(Math.random() * 50),
-      priceOffset: 0
-    }))
+      inventory: (id * 17 + size.length) % 50,
+      priceOffset: 0,
+    })),
   }
-}
+})
 
-let _idCounter = 1
-const generateProducts = () => {
-  const products = []
-  _idCounter = 1
-
-  COLLECTIONS.forEach((col, collectionIndex) => {
-    const categories = Object.keys(CAT_IMGS)
-    
-    for (let i = 0; i < 24; i++) {
-      const cat = categories[i % categories.length]
-      // Use curated real names — cycle through the pool
-      const namePool = col === 'men' ? MEN_PRODUCT_NAMES[cat] : PRODUCT_NAMES[cat]
-      const name = namePool[col === 'men' ? Math.floor(i / categories.length) % namePool.length : i % namePool.length]
-      const img = getProductImage(cat, _idCounter + collectionIndex, col, name)
-
-      const basePrice = Math.round((Math.random() * 700 + 80) / 10) * 10
-      const isSale = col === 'sale' || (i % 5 === 0 && col !== 'new-arrivals')
-      const comparePrice = isSale ? basePrice + Math.round((Math.random() * 200 + 100) / 10) * 10 : null
-      const isNew = col === 'new-arrivals' || i % 4 === 0
-      const isLimited = col === 'limited' || i % 6 === 0
-
-      products.push(p(
-        _idCounter,
-        `${col}-${cat}-${_idCounter}`,
-        name,
-        cat,
-        col,
-        basePrice,
-        comparePrice,
-        img,
-        ALL_COLORS[_idCounter % ALL_COLORS.length],
-        ALL_SIZES[cat] || ['S', 'M', 'L'],
-        DESCRIPTIONS[cat],
-        FEATURES[cat],
-        parseFloat((Math.random() * 0.8 + 4.2).toFixed(1)),
-        Math.floor(Math.random() * 400 + 10),
-        isNew,
-        isLimited,
-      ))
-
-      _idCounter++
-    }
-  })
-
-  return products
-}
-
-export const PRODUCTS = generateProducts()
-
-export const getProductBySlug = (slug) => PRODUCTS.find(p => p.slug === slug)
-export const getProductById = (id) => PRODUCTS.find(p => p.id === id)
-export const getProductsByCategory = (cat) => PRODUCTS.filter(p => p.category === cat)
-export const getProductsByCollection = (col) => PRODUCTS.filter(p => p.collection === col)
-export const getFeaturedProducts = () => PRODUCTS.filter(p => p.rating >= 4.7).slice(0, 12)
-export const getNewArrivals = () => PRODUCTS.filter(p => p.isNew).slice(0, 12)
-export const getLimitedProducts = () => PRODUCTS.filter(p => p.isLimited)
-export const getSaleProducts = () => PRODUCTS.filter(p => p.comparePrice)
-export const getBestSellers = () => [...PRODUCTS].sort((a, b) => b.reviewCount - a.reviewCount).slice(0, 12)
-export const getTrending = () => [...PRODUCTS].sort((a, b) => b.rating - a.rating).slice(0, 12)
-export const getRelatedProducts = (product, count = 4) =>
-  PRODUCTS.filter(p => p.id !== product.id && (p.category === product.category || p.collection === product.collection)).slice(0, count)
+// Outfits on the home page; the first item supplies the large photo
+export const LOOKS = [
+  { name: 'Weekend', text: 'Easy layers for slow mornings. A blue check overshirt over light denim, suede loafers you slip into, and a tote that swallows the day.', slugs: ['blue-check-overshirt', 'light-blue-straight-jeans', 'brown-suede-loafers', 'olive-tote-bag'] },
+  { name: 'Office', text: 'Sharp without trying. A soft green stripe, clean beige trousers, a braided belt to tie it together and a watch that keeps the meetings short.', slugs: ['green-striped-oxford-shirt', 'beige-slim-trousers', 'black-braided-belt', 'black-octagon-watch'] },
+  { name: 'Night out', text: 'Dark, simple, confident. A black polo and Chelsea boots, tinted frames for the walk in, and a scent that stays after you leave.', slugs: ['black-polo-t-shirt', 'black-chelsea-boots', 'brown-square-sunglasses', 'sinful-eau-de-parfum'] },
+]

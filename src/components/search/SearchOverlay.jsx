@@ -6,7 +6,7 @@ import { formatPrice } from '../../utils'
 
 const CATEGORIES_QUICK = [
   { label: 'Outerwear', icon: 'check_box_outline_blank', href: '/collections/outerwear' },
-  { label: 'Knitwear', icon: 'grid_view', href: '/collections/knitwear' },
+  { label: 'Jackets', icon: 'grid_view', href: '/collections/jackets' },
   { label: 'Footwear', icon: 'sprint', href: '/collections/footwear' },
   { label: 'Accessories', icon: 'watch', href: '/collections/accessories' },
   { label: 'New Arrivals', icon: 'new_releases', href: '/collections/new-arrivals' },
@@ -173,7 +173,7 @@ export default function SearchOverlay() {
                           className="text-center py-20"
                         >
                           <span className="material-symbols-outlined text-6xl text-outline-variant mb-4 block">search_off</span>
-                          <p className="text-on-surface-variant">Try "parka", "oversized", or "knitwear"</p>
+                          <p className="text-on-surface-variant">Try "linen", "jeans", or "loafers"</p>
                         </motion.div>
                       ) : (
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">

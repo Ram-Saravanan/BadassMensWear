@@ -12,6 +12,9 @@ export default {
       // ── Design System Color Tokens ─────────────────────────────────────
       colors: {
         // Core
+        decal: "#C9B79C",
+        glass: "#101114",
+
         primary: "#111111",
         "on-primary": "#ffffff",
         "primary-container": "#1c1b1b",
@@ -78,6 +81,9 @@ export default {
       // ── Typography System ────────────────────────────────────────────────
       fontFamily: {
         sans: ["var(--font-body-family)"],
+        decal: ["'Big Shoulders Display'", "Impact", "sans-serif"],
+        accent: ["'Instrument Serif'", "Georgia", "serif"],
+        poppins: ["'Poppins'", "var(--font-body-family)"],
         display: ["var(--font-heading-family)"],
         mono: ["var(--font-body-family)"],
       },

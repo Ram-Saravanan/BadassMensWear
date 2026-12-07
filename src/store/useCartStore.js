@@ -95,7 +95,7 @@ const useCartStore = create(
 
       getShipping: () => {
         const subtotal = get().getSubtotal()
-        return subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_COST
+        return subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_COST
       },
 
       getTax: () => {
@@ -118,6 +118,8 @@ const useCartStore = create(
     }),
     {
       name: 'atelier-cart',
+      version: 3,
+      migrate: () => ({ items: [], coupon: null }), // the catalogue was replaced
       partialize: (state) => ({ items: state.items, coupon: state.coupon }),
     }
   )

@@ -1,144 +1,86 @@
 import { Link } from 'react-router-dom'
-import { useState } from 'react'
-import toast from 'react-hot-toast'
+
+const SHOP = [
+  ['New', '/collections/new-arrivals'],
+  ['Shirts', '/collections/shirts'],
+  ['T-shirts', '/collections/t-shirts'],
+  ['Trousers', '/collections/trousers'],
+  ['Jackets', '/collections/jackets'],
+  ['Shoes', '/collections/shoes'],
+  ['Accessories', '/collections/accessories'],
+  ['Sale', '/collections/sale'],
+]
+
+const VISIT = [
+  ['Find our store', 'https://maps.app.goo.gl/7NpxNdMteYzb3ZBg9'],
+  ['Instagram', 'https://www.instagram.com/badass_mens_wear/'],
+]
+
+const PHOTOS = [
+  'jackets/black-faux-leather-2', 'shirts/red-stripe-linen-5', 'shirts/navy-check-6', 'jackets/beige-blazer-6', 'shirts/blue-check-overshirt-1',
+].map(name => `/images/photos/${name}.jpg`)
+
+const STORE = VISIT[0][1]
+const ROW = 'block border-b border-black/15 py-3.5 text-[15px] transition-opacity hover:opacity-60'
+const TITLE = 'mb-3 text-[12px] font-semibold uppercase !tracking-[0.15em] text-black/60'
+const CELL = 'border-b border-black/15 px-6 py-10 md:px-12'
 
 export default function Footer() {
-  const [email, setEmail] = useState('')
-  const [subscribed, setSubscribed] = useState(false)
-
-  const handleSubscribe = (e) => {
-    e.preventDefault()
-    if (email) {
-      setSubscribed(true)
-      setEmail('')
-      toast.success('You’re on the BADASS list.')
-    }
-  }
-
-  const showComingSoon = (e, feature) => {
-    e.preventDefault()
-    toast(`${feature} coming soon`, { icon: '⏳' })
-  }
-
-  const footerLinks = {
-    Collections: [
-      { label: 'New Arrivals', href: '/collections/new-arrivals' },
-      { label: 'Best Sellers', href: '/collections/best-sellers' },
-      { label: 'Women', href: '/collections/women' },
-      { label: 'Men', href: '/collections/men' },
-      { label: 'Sale', href: '/collections/sale' },
-    ],
-    'Customer Service': [
-      { label: 'Track Order', href: '#', fn: 'Track Order' },
-      { label: 'Returns & Exchanges', href: '#', fn: 'Returns & Exchanges' },
-      { label: 'Size Guide', href: '#', fn: 'Size Guide' },
-      { label: 'Contact Us', href: '#', fn: 'Contact Us' },
-    ],
-    Company: [
-      { label: 'About BADASS', href: '#', fn: 'About' },
-      { label: 'Sustainability', href: '#', fn: 'Sustainability' },
-      { label: 'Privacy Policy', href: '#', fn: 'Privacy Policy' },
-      { label: 'Terms of Service', href: '#', fn: 'Terms of Service' },
-    ],
-  }
-
   return (
-    <footer className="bg-white border-t border-[#EAEAEA] mt-16 pb-[90px] md:pb-0">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-10 py-12 md:py-16">
-        
-        {/* Top Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-10 md:gap-8 pb-12 border-b border-[#EAEAEA]">
-          
-          {/* Brand Column */}
-          <div className="md:col-span-2">
-            <Link to="/" className="flex items-center gap-2 mb-5">
-              <img src="/images/badass-mens-wear-logo.png" alt="BADASS MENS WEAR logo" className="h-12 w-9 rounded-md bg-black object-contain object-center" />
-              <span className="font-bold text-[15px] text-[#111111] tracking-wide">BADASS MENS WEAR</span>
-            </Link>
-            <p className="text-[13px] text-[#666666] leading-relaxed mb-6 max-w-[260px]">
-              Everyday menswear, fresh drops and easy styling from BADASS MENS WEAR.
-            </p>
-            {/* Newsletter */}
-            <h4 className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#111111] mb-3">Newsletter</h4>
-            {subscribed ? (
-              <p className="text-[13px] text-emerald-600 font-medium">✓ Welcome to the circle.</p>
-            ) : (
-              <form onSubmit={handleSubscribe} className="flex gap-2">
-                <input
-                  type="email"
-                  value={email}
-                  onChange={e => setEmail(e.target.value)}
-                  placeholder="Your email address"
-                  className="flex-1 bg-[#F5F5F5] border border-[#EAEAEA] rounded-full px-4 py-2.5 text-[13px] outline-none focus:border-[#111111] transition-colors"
-                  required
-                />
-                <button
-                  type="submit"
-                  className="bg-[#111111] text-white px-5 py-2.5 rounded-full text-[12px] font-semibold hover:opacity-80 transition-opacity whitespace-nowrap"
-                >
-                  Join
-                </button>
-              </form>
-            )}
-            {/* Social */}
-            <div className="flex gap-3 mt-6">
-              <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Open Instagram" className="w-9 h-9 bg-[#F5F5F5] rounded-full flex items-center justify-center hover:bg-[#EAEAEA] transition-colors">
-                <span className="material-symbols-outlined text-[#666666]" style={{ fontSize: 17 }}>camera</span>
-              </a>
-              <a href="#" onClick={e => showComingSoon(e, 'WhatsApp')} aria-label="WhatsApp coming soon" className="w-9 h-9 bg-[#F5F5F5] rounded-full flex items-center justify-center hover:bg-[#EAEAEA] transition-colors">
-                <span className="material-symbols-outlined text-[#666666]" style={{ fontSize: 17 }}>chat</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Link Columns */}
-          {Object.entries(footerLinks).map(([title, links]) => (
-            <div key={title}>
-              <h4 className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#111111] mb-4">{title}</h4>
-              <ul className="space-y-3">
-                {links.map(l => (
-                  <li key={l.label}>
-                    {l.href === '#' ? (
-                      <a
-                        href="#"
-                        onClick={(e) => showComingSoon(e, l.fn)}
-                        className="text-[13px] text-[#666666] hover:text-[#111111] transition-colors"
-                      >
-                        {l.label}
-                      </a>
-                    ) : (
-                      <Link
-                        to={l.href}
-                        className="text-[13px] text-[#666666] hover:text-[#111111] transition-colors"
-                      >
-                        {l.label}
-                      </Link>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        {/* Bottom bar */}
-        <div className="pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-center md:text-left">
-          <p className="text-[11px] text-[#999999]">
-            © 2026 BADASS MENS WEAR. ALL RIGHTS RESERVED.
+    <footer className="mt-16 bg-[#E9E5DF] pb-[90px] text-[#141210] md:pb-0">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-[1.9fr_1fr_1fr] lg:divide-x lg:divide-black/15">
+        <div className={`${CELL} sm:col-span-2 lg:col-span-1`}>
+          <p className="max-w-[18ch] text-[34px] leading-[1.1] tracking-tight md:text-[42px]">
+            Everyday menswear for men who dress with <span className="font-accent italic">intent.</span>
           </p>
-          <div className="flex gap-6">
-            {['Privacy', 'Terms', 'Cookies'].map(item => (
-              <a
-                key={item}
-                href="#"
-                onClick={(e) => showComingSoon(e, item)}
-                className="text-[11px] text-[#999999] hover:text-[#111111] transition-colors"
-              >
-                {item}
-              </a>
-            ))}
-          </div>
+          <a href={STORE} target="_blank" rel="noreferrer" className="mt-9 inline-block rounded-full bg-white px-6 py-3.5 text-[14px] font-medium shadow-lg transition-transform hover:-translate-y-0.5">
+            Find our store →
+          </a>
         </div>
+
+        <div className={CELL}>
+          <h2 className={TITLE}>Shop</h2>
+          <ul>{SHOP.map(([label, to]) => <li key={to}><Link to={to} className={ROW}>{label}</Link></li>)}</ul>
+        </div>
+
+        <div className={CELL}>
+          <h2 className={TITLE}>Visit</h2>
+          <ul>{VISIT.map(([label, href]) => <li key={href}><a href={href} target="_blank" rel="noreferrer" className={ROW}>{label}</a></li>)}</ul>
+        </div>
+      </div>
+
+      {/* The name is a clip path: hovering reveals drifting, dotted photos inside the letters. */}
+      <Link to="/" aria-label="Badass Menswear" className="group block border-b border-black/15 px-6 py-8 md:px-12">
+        <svg viewBox="0 0 1000 190" className="block w-full" aria-hidden="true">
+          <defs>
+            <clipPath id="footer-name">
+              <text x="0" y="145" textLength="1000" lengthAdjust="spacingAndGlyphs">
+                <tspan className="font-accent italic" fontSize="190">Badass</tspan>
+                <tspan fontSize="150" fontWeight="700" letterSpacing="-6">menswear</tspan>
+              </text>
+            </clipPath>
+            <pattern id="footer-dots" width="4" height="4" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1.3" fill="#141210" />
+            </pattern>
+          </defs>
+          <g clipPath="url(#footer-name)">
+            <rect width="1000" height="190" fill="currentColor" />
+            <g className="opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
+              <g className="footer-drift">
+                {/* Listed twice so the loop has no gap. */}
+                {[...PHOTOS, ...PHOTOS].map((src, i) => (
+                  <image key={i} href={src} x={i * 200} y="-20" width="200" height="250" preserveAspectRatio="xMidYMid slice" />
+                ))}
+              </g>
+              <rect width="1000" height="190" fill="url(#footer-dots)" opacity="0.75" />
+            </g>
+          </g>
+        </svg>
+      </Link>
+
+      <div className="flex flex-wrap justify-between gap-2 px-6 py-6 text-[13px] text-black/70 md:px-12">
+        <p>© 2026 Badass Menswear</p>
+        <p>Dress like you mean it.</p>
       </div>
     </footer>
   )
