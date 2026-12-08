@@ -1,8 +1,15 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 
 // Only Chromium browsers can run an SVG filter on the backdrop; others keep the CSS blur.
 const SUPPORTED = typeof navigator !== 'undefined' && Boolean(navigator.userAgentData)
-const EDGE = 22 // width in px of the rim that bends
+const EDGE = 30 // width in px of the rim that bends
+
+// Keep only red, only green, only blue.
+const CHANNELS = [
+  '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0',
+  '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0',
+  '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0',
+]
 
 // Red says how far to shift sideways, blue how far up or down; 128 (the middle) means no shift.
 // Each gradient stays neutral except near its two edges, so the centre is never distorted.
@@ -35,10 +42,18 @@ export default function useLiquidGlass(calm) {
     <svg aria-hidden="true" className="absolute h-0 w-0">
       <filter id="liquid-glass" colorInterpolationFilters="sRGB">
         <feImage href={displacementMap(size.w, size.h)} x="0" y="0" width={size.w} height={size.h} result="map" />
-        <feDisplacementMap in="SourceGraphic" in2="map" scale={calm ? -24 : -48} xChannelSelector="R" yChannelSelector="B" />
+        {/* Each colour bends a little differently, which gives the rim a prism fringe like real glass. */}
+        {[1.05, 1.025, 1].map((spread, i) => (
+          <Fragment key={i}>
+            <feDisplacementMap in="SourceGraphic" in2="map" scale={(calm ? -52 : -90) * spread} xChannelSelector="R" yChannelSelector="B" />
+            <feColorMatrix values={CHANNELS[i]} result={`c${i}`} />
+          </Fragment>
+        ))}
+        <feBlend in="c0" in2="c1" mode="screen" />
+        <feBlend in2="c2" mode="screen" />
       </filter>
     </svg>
   )
 
-  return { ref, filter, style: size ? { backdropFilter: `url(#liquid-glass) blur(4px) saturate(1.8)` } : undefined }
+  return { ref, filter, style: size ? { backdropFilter: `url(#liquid-glass) blur(1.5px) saturate(1.6)` } : undefined }
 }

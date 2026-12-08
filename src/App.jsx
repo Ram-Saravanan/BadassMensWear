@@ -1,8 +1,8 @@
-import Wordmark from './components/ui/Wordmark'
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom'
 import toast, { Toaster, useToasterStore } from 'react-hot-toast'
-import { Suspense, lazy, useEffect } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
+import { createPortal } from 'react-dom'
 
 // Layout
 import MainLayout from './layouts/MainLayout'
@@ -45,21 +45,33 @@ function OneToast() {
   return null
 }
 
-function PageLoader() {
+function PageLoader({ spacer = true }) {
+  // Centred on the screen, like the first-load splash. The portal escapes the page transition's transform.
   return (
-    <div className="min-h-[70vh] flex items-center justify-center">
-      <div className="flex flex-col items-center gap-3">
-        <Wordmark className="text-[40px] text-primary" />
-        <div className="swap-dots text-primary" aria-hidden="true"><span /><span /></div>
-        <span className="sr-only">Loading</span>
-      </div>
+    <div className={spacer ? 'min-h-screen' : ''}>
+      {createPortal(
+        <div role="status" className="fixed inset-0 z-[900] flex flex-col items-center justify-center gap-[22px] bg-[#f5f5f5] dark:bg-[#202123]">
+          <div className="scorpion" aria-hidden="true" />
+          <div className="swap-dots text-primary" aria-hidden="true"><span /><span /></div>
+          <span className="sr-only">Loading</span>
+        </div>,
+        document.body,
+      )}
     </div>
   )
 }
 // ── Wrap a page with Suspense + PageTransition ────────────────────────
 function P({ children }) {
+  // Every page opens behind the loader for a moment, even when it is already downloaded.
+  const [busy, setBusy] = useState(true)
+  useEffect(() => {
+    const done = setTimeout(() => setBusy(false), 700)
+    return () => clearTimeout(done)
+  }, [])
+
   return (
     <PageTransition>
+      {busy && <PageLoader spacer={false} />}
       <Suspense fallback={<PageLoader />}>
         {children}
       </Suspense>

@@ -62,15 +62,15 @@ export default function Navbar() {
           className={`${scrolled ? 'max-w-[1080px]' : 'max-w-[1240px]'} mx-auto flex items-center justify-between gap-1 sm:gap-4
             liquid-glass backdrop-blur-xl backdrop-saturate-200 border rounded-[24px] px-2.5 sm:px-5 md:px-7 transition-all duration-300
             ${scrolled 
-              ? 'py-2.5 bg-white/45 border-white/60'
-              : 'py-3 bg-white/50 border-white'
+              ? 'py-2.5 bg-white/45 border-white/30'
+              : 'py-3 bg-white/20 border-white/40'
             }`}
         >
-          {/* Left: Hamburger + Logo */}
+          {/* Left: Hamburger (only where the category links are hidden) + Logo */}
           <div className="flex items-center gap-1 sm:gap-3 flex-shrink-0">
             <button
               onClick={() => setMobileOpen(true)}
-              className="p-1.5 hover:bg-white/90 rounded-[14px] transition duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transform-none motion-reduce:transition-none"
+              className="lg:hidden p-1.5 hover:bg-white/90 rounded-[14px] transition duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transform-none motion-reduce:transition-none"
               aria-label="Menu"
             >
               <Menu size={18} className="text-[#111111]" />
@@ -90,7 +90,7 @@ export default function Navbar() {
               <Link
                 key={nav.id}
                 to={nav.url}
-                className="px-3.5 py-2.5 rounded-[14px] text-[13px] font-medium flex items-center gap-1 group relative isolate text-[#111111] hover:bg-black/[0.07] transition duration-300 motion-reduce:transition-none"
+                className="px-3.5 py-2.5 rounded-[14px] font-decal text-[17px] font-bold uppercase tracking-wide flex items-center gap-1 group relative isolate text-[#111111] hover:bg-black/[0.07] transition duration-300 motion-reduce:transition-none"
               >
                 <RollText text={nav.label} />
               </Link>

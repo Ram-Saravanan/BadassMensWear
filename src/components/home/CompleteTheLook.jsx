@@ -1,9 +1,10 @@
 import AccentLast from '../ui/AccentLast'
 import Wordmark from '../ui/Wordmark'
-import { motion } from 'framer-motion'
+import { motion, useMotionValue, useMotionValueEvent, useScroll, useTransform } from 'framer-motion'
 import Doodle from '../ui/Doodle'
 import { forwardRef, useEffect, useRef, useState } from 'react'
 import HTMLFlipBook from 'react-pageflip'
+import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import useCartStore from '../../store/useCartStore'
@@ -98,25 +99,63 @@ export default function CompleteTheLook() {
     return () => query.removeEventListener('change', update)
   }, [])
 
-  const cover = useRef(null)
-  // The book starts shut: closed -> opening -> open. No cover for people who turned motion off.
-  const [stage, setStage] = useState(() => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'open' : 'closed'))
-  const shut = wide && stage !== 'open'
-  const opening = stage === 'opening'
-  const swing = { duration: 1.4, ease: [0.45, 0, 0.2, 1] }
+  const track = useRef(null)
+  const book = useRef(null)
+  const [still] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  // Scroll drives the entrance on wide screens, unless motion is turned off.
+  const scrolled = wide && !still
+  const [open, setOpen] = useState(false)
+  const [hint, setHint] = useState(false) // shown as soon as the book lands
+  const shut = scrolled && !open
 
-  // Let the closed book be seen for a moment, then open it.
+  const { scrollYProgress } = useScroll({ target: track, offset: ['start 0.6', 'end end'] })
+  const progress = useMotionValue(0)
+  // Follows the scroll both ways, so scrolling up plays the entrance backwards.
+  useMotionValueEvent(scrollYProgress, 'change', v => {
+    if (!scrolled) return
+    // On the way up, leaf back to the first spread before the cover shuts.
+    const flip = book.current?.pageFlip()
+    if (v < progress.get() && v < 0.95 && flip?.getCurrentPageIndex() > 0 && flip.getState() === 'read') flip.flip(0)
+    progress.set(v)
+    setHint(v >= 0.42)
+    setOpen(v >= 0.7)
+  })
+
+  // Huge from the left, slam down into place, then the cover swings open.
+  const full = () => Math.max(window.innerWidth / 560, window.innerHeight / 600) * 1.05
+  const scale = useTransform(progress, p => {
+    if (p < 0.25) return full()
+    if (p < 0.42) return full() + (0.93 - full()) * ((p - 0.25) / 0.17) ** 2
+    return Math.min(0.93 + 0.07 * ((p - 0.42) / 0.08), 1)
+  })
+  const part = (p, from, to) => Math.min(Math.max((p - from) / (to - from), 0), 1)
+  // While shut, only the right half shows, so it is slid to the middle of the page.
+  const x = useTransform(progress, p => -(1 - part(p, 0, 0.25)) * (window.innerWidth / 2 + 280 * full()) - 280 * (1 - part(p, 0.45, 0.7)))
+  const rotateY = useTransform(progress, p => -180 * part(p, 0.45, 0.7))
+  const clipPath = useTransform(progress, p => `inset(-60px -60px -60px ${50 * (1 - part(p, 0.575, 0.7))}%)`)
+
+  // Turn one page by itself to show that the pages move.
   useEffect(() => {
-    if (!wide || stage !== 'closed') return
-    let timer
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return
-      observer.disconnect()
-      timer = setTimeout(() => setStage('opening'), 900)
-    }, { threshold: 0.5 })
-    observer.observe(cover.current)
-    return () => { observer.disconnect(); clearTimeout(timer) }
-  }, [wide, stage])
+    if (!open) return
+    const flip = setTimeout(() => book.current?.pageFlip()?.flipNext(), 150)
+    return () => { clearTimeout(flip) }
+  }, [open])
+
+  const openNow = () => window.scrollTo({ top: track.current.getBoundingClientRect().bottom + window.scrollY - window.innerHeight, behavior: 'smooth' })
+
+  // Pulling the right page of the last spread does nothing, so point at the corner that works.
+  const [stuck, setStuck] = useState(null) // screen position of the corner to drag
+  useEffect(() => {
+    if (!stuck) return
+    const clear = () => setStuck(null)
+    const hide = setTimeout(clear, 6000)
+    window.addEventListener('scroll', clear, { passive: true }) // the spotlight would be left behind
+    return () => { clearTimeout(hide); window.removeEventListener('scroll', clear) }
+  }, [stuck])
+  const grab = e => {
+    const box = e.currentTarget.getBoundingClientRect()
+    setStuck(wide && look === LOOKS.length - 1 && e.clientX > box.left + box.width / 2 ? { x: box.left, y: box.top } : null)
+  }
 
   const turn = by => setLook(look + by)
   const details = (l, i) => <Details look={l} number={i + 1} sizes={sizes} setSizes={setSizes} />
@@ -124,16 +163,19 @@ export default function CompleteTheLook() {
 
   return (
     <section className="overflow-x-clip px-4 pb-10 md:px-8">
-      <div className="mx-auto max-w-[1156px]">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+      {/* The tall track is the scroll distance; the book stays pinned inside it. */}
+      <div ref={track} className={scrolled ? 'h-[280vh]' : ''}>
+      <div className={scrolled ? `sticky top-0 flex min-h-svh flex-col justify-center pt-[88px] ${shut ? 'pointer-events-none z-[100]' : ''}` : ''}>
+      <div className="mx-auto w-full max-w-[1156px]">
+        <div className={`flex flex-wrap items-center justify-between gap-4 ${scrolled ? 'mb-3' : 'mb-6'}`}>
           <div className="flex flex-1 flex-wrap items-center gap-x-6 gap-y-2">
           <h2 className="text-[24px] font-semibold tracking-tight text-[#111] md:text-[32px]"><AccentLast text="Steal the look" /></h2>
           </div>
           {wide ? (
-            <p className="-mb-4 flex items-start gap-1 self-end pr-8 font-accent text-[30px] italic text-[#777]">
+            <p className={`-mb-4 flex items-start gap-1 self-end pr-8 font-accent text-[30px] italic text-[#777] transition-opacity duration-700 ${still || hint ? 'opacity-100' : 'opacity-0'}`}>
               {/* Same hint as the category carousel, curving down to the page corner. */}
-              (drag any corner to turn the book)
-              <Doodle viewBox="0 0 60 50" line="M8 6C30 4 46 16 48 42" head="M38 32L48 44L57 31" strokeWidth={3} className="mt-3 h-9 w-auto" />
+              (drag or click here)
+              <Doodle key={String(hint)} viewBox="0 0 60 50" line="M8 6C30 4 46 16 48 42" head="M38 32L48 44L57 31" strokeWidth={3} className="mt-3 h-9 w-auto" />
             </p>
           ) : (
             // Small screens have no page to drag, so they keep the buttons.
@@ -150,22 +192,30 @@ export default function CompleteTheLook() {
             <feDisplacementMap in="SourceGraphic" scale="9" />
           </filter>
         </svg>
-        {/* While shut, only the right half shows, so it is slid to the middle of the page. */}
-        <motion.div ref={cover} className={wide ? 'relative mx-auto w-fit [perspective:2400px]' : ''} initial={false} animate={{ x: shut && !opening ? '-25%' : '0%' }} transition={swing}>
+        <motion.div className={wide ? 'relative mx-auto w-fit [perspective:2400px]' : ''} style={shut ? { x, scale, originX: 0.75 } : { x: 0, scale: 1 }} onPointerDownCapture={grab}>
+        {stuck && look === LOOKS.length - 1 && createPortal(
+          // Clicks pass through, so the corner can be dragged while the rest is blurred.
+          <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[200]">
+            <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" style={{ maskImage: `radial-gradient(circle at ${stuck.x}px ${stuck.y}px, transparent 90px, black 130px)` }} />
+            <div className="absolute text-[#777]" style={{ left: stuck.x - 40, top: stuck.y - 28 }}>
+              <Doodle viewBox="0 0 60 50" line="M8 6C30 4 46 16 48 42" head="M38 32L48 44L57 31" strokeWidth={3} className="h-9 w-auto" />
+            </div>
+          </div>,
+          document.body,
+        )}
         <motion.div
           className={`book-cover ${wide ? 'open-book' : ''}`}
-          initial={false}
-          animate={shut ? { clipPath: opening ? 'inset(-60px -60px -60px 0%)' : 'inset(-60px -60px -60px 50%)' } : { clipPath: 'none', transition: { duration: 0 } }}
-          transition={{ duration: 0.7, delay: opening ? 0.7 : 0 }}
+          style={{ clipPath: shut ? clipPath : 'none' }}
         >
           {wide ? (
             // StPageFlip draws the bending paper; two pages make one spread (one outfit).
             <HTMLFlipBook
+              ref={book}
               width={560}
-              height={640}
+              height={600}
               size="fixed"
               startPage={look * 2}
-              flippingTime={window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 800}
+              flippingTime={still ? 1 : 650}
               maxShadowOpacity={1}
               drawShadow
               usePortrait={false}
@@ -186,14 +236,8 @@ export default function CompleteTheLook() {
           )}
         </motion.div>
         {shut && (
-          <motion.div
-            className="front-cover"
-            initial={false}
-            animate={{ rotateY: opening ? -180 : 0 }}
-            transition={swing}
-            onAnimationComplete={() => opening && setStage('open')}
-          >
-            <button type="button" aria-label="Open the lookbook" onClick={() => setStage('opening')} className="front book-cover flex flex-col items-center justify-center gap-6 text-[#f1efe9]">
+          <motion.div className="front-cover" style={{ rotateY }}>
+            <button type="button" aria-label="Open the lookbook" onClick={openNow} className="front book-cover pointer-events-auto flex flex-col items-center justify-center gap-6 text-[#f1efe9]">
               <Wordmark className="text-[72px]" />
               <span className="font-accent text-[44px] italic">The Lookbook</span>
               <span className="text-[12px] font-semibold uppercase !tracking-[0.3em] opacity-70">{LOOKS.length} outfits inside</span>
@@ -203,6 +247,8 @@ export default function CompleteTheLook() {
           </motion.div>
         )}
         </motion.div>
+      </div>
+      </div>
       </div>
     </section>
   )

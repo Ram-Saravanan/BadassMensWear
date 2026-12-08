@@ -630,7 +630,7 @@ export const useAdminStore = create(persist(
   }),
   {
     name: 'atelier-admin-v9',
-    version: 16,
+    version: 17,
     // The storefront was redesigned before launch, so saved copies of it are dropped
     migrate: saved => {
       const next = { ...saved }

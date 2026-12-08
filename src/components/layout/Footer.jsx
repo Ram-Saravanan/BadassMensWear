@@ -25,8 +25,9 @@ const SHOP = [
   ['Sale', '/collections/sale'],
 ]
 
-// Shrinks the 1000 x 252 lettering to the 0-1 space that a clip path on an HTML element uses.
-const UNIT = 'scale(0.001 0.0039683)'
+const PHOTOS = [
+  'jackets/black-faux-leather-2', 'shirts/red-stripe-linen-5', 'shirts/navy-check-6', 'jackets/beige-blazer-6', 'shirts/blue-check-overshirt-1',
+].map(name => `/images/photos/${name}.jpg`)
 
 const INSTAGRAM_HOME = 'https://www.instagram.com/badass_mens_wear/'
 
@@ -36,13 +37,6 @@ const CELL = 'border-b border-black/15 px-6 py-10 md:px-12'
 
 export default function Footer() {
   const targets = useRef(null)
-  const video = useRef(null)
-
-  // The video is downloaded and played only on hover or keyboard focus; never if motion is turned off.
-  const play = () => {
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) video.current.play().catch(() => {})
-  }
-  const pause = () => video.current.pause()
   const instagramUrl = useAdminStore(s => s.storefrontCMS?.community?.instagramUrl)?.trim() || INSTAGRAM_HOME
 
   return (
@@ -66,17 +60,32 @@ export default function Footer() {
       {/* Corner brackets that lock on to links, only over the area above. Mouse users only. */}
       <TargetCursor container={targets} />
 
-      {/* The name is solid until hovered; then a video cut to the shape of the letters fades in. */}
-      <Link to="/" aria-label="Badass Menswear" onMouseEnter={play} onMouseLeave={pause} onFocus={play} onBlur={pause} className="group block border-b border-black/15">
-        <svg aria-hidden="true" className="absolute h-0 w-0">
-          <clipPath id="footer-name" clipPathUnits="objectBoundingBox">
-            <BadassLetters transform={`${UNIT} translate(0 -1.9) scale(1.988)`} />
-            <text transform={UNIT} x="-3" y="249" textLength="1005" lengthAdjust="spacingAndGlyphs" fontSize="128" className="font-brand">MENSWEAR</text>
-          </clipPath>
+      {/* The name is a clip path: hovering reveals drifting, dotted photos inside the letters. */}
+      <Link to="/" aria-label="Badass Menswear" className="group block border-b border-black/15">
+        <svg viewBox="0 0 1000 252" className="block w-full" aria-hidden="true">
+          <defs>
+            <clipPath id="footer-name">
+              {/* Two lines, each the full width, so the name fills the band edge to edge. */}
+              <BadassLetters transform="translate(0 -1.9) scale(1.988)" />
+              <text x="0" y="252" textLength="1000" lengthAdjust="spacingAndGlyphs" fontSize="145" fontWeight="500" className="font-brand">MENSWEAR</text>
+            </clipPath>
+            <pattern id="footer-dots" width="4" height="4" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1.3" fill="#141210" />
+            </pattern>
+          </defs>
+          <g clipPath="url(#footer-name)">
+            <rect width="1000" height="252" fill="currentColor" />
+            <g className="opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
+              <g className="footer-drift">
+                {/* Listed twice so the loop has no gap. */}
+                {[...PHOTOS, ...PHOTOS].map((src, i) => (
+                  <image key={i} href={src} x={i * 200} y="0" width="200" height="252" preserveAspectRatio="xMidYMid slice" />
+                ))}
+              </g>
+              <rect width="1000" height="252" fill="url(#footer-dots)" opacity="0.75" />
+            </g>
+          </g>
         </svg>
-        <div aria-hidden="true" className="aspect-[1000/252] w-full bg-current [clip-path:url(#footer-name)]">
-          <video ref={video} src="/video/footer.mp4" muted loop playsInline preload="none" className="h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:hidden" />
-        </div>
       </Link>
 
       <div className="flex flex-wrap justify-between gap-2 px-6 py-6 text-[13px] text-black/70 md:px-12">

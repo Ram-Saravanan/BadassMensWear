@@ -353,16 +353,16 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 12px 40px rgba(0,0,0,0.10);
 }
 
-/* Liquid-glass rim: inset light and shade make the edges look raised like a lens. */
+/* Liquid-glass rim: hairline glints on opposite corners and a soft inner shade read as thick clear glass. */
 .liquid-glass {
   box-shadow:
-    inset 0 2px 1px rgba(255, 255, 255, 0.95),
-    inset 0 -2px 1px rgba(255, 255, 255, 0.7),
-    inset 0 10px 14px -6px rgba(255, 255, 255, 0.85),
-    inset 0 -12px 16px -8px rgba(0, 0, 0, 0.22),
-    inset 14px 0 18px -10px rgba(255, 255, 255, 0.9),
-    inset -14px 0 18px -10px rgba(255, 255, 255, 0.9),
-    0 12px 30px rgba(0, 0, 0, 0.18);
+    inset 1px 1px 1px -0.5px rgba(255, 255, 255, 0.95),
+    inset -1px -1px 1px -0.5px rgba(255, 255, 255, 0.8),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.15),
+    inset 0 0 12px rgba(0, 0, 0, 0.07),
+    inset 0 -8px 12px -8px rgba(0, 0, 0, 0.14),
+    0 0 0 1px rgba(0, 0, 0, 0.05),
+    0 12px 30px rgba(0, 0, 0, 0.14);
 }
 
 /* Tight heading kerning. !important beats the per-heading tracking-* classes. */
@@ -435,13 +435,6 @@ h1.hero-title, h1.hero-title span {
 /* The React Bits card is 300px wide with 16px corners by default. */
 .pixelated-image-card.store-map { width: 100%; border-radius: 30px; }
 
-/* Page loader: two dots trade places, one passing above and one below. */
-.swap-dots { position: relative; width: 34px; height: 24px; }
-.swap-dots span { position: absolute; top: 7px; width: 10px; height: 10px; border-radius: 9999px; background: currentColor; animation: swap-over 1.1s ease-in-out infinite; }
-.swap-dots span:last-child { left: 24px; opacity: .45; animation-name: swap-under; }
-@keyframes swap-over { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(12px, -7px); } 50% { transform: translate(24px, 0); } 75% { transform: translate(12px, 7px); } }
-@keyframes swap-under { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-12px, 7px); } 50% { transform: translate(-24px, 0); } 75% { transform: translate(-12px, -7px); } }
-@media (prefers-reduced-motion: reduce) { .swap-dots span { animation: none; } }
 
 /* Store banner: dark in both themes; the ground colour matches the picture. */
 .store-banner { background: #131416; color: #F2F2F0; }
@@ -456,3 +449,9 @@ h1.hero-title, h1.hero-title span {
 
 
 
+
+/* Footer name: photos slide sideways while hovered. */
+.footer-drift { animation: footer-drift 14s linear infinite paused; }
+a:hover .footer-drift, a:focus-visible .footer-drift { animation-play-state: running; }
+@keyframes footer-drift { to { transform: translateX(-1000px); } }
+@media (prefers-reduced-motion: reduce) { .footer-drift { animation: none; } }
