@@ -19,10 +19,6 @@
     @apply box-border;
   }
 
-  html {
-    @apply scroll-smooth;
-  }
-
   body {
     @apply bg-background text-on-background antialiased;
     font-family: var(--font-body-family);
@@ -455,3 +451,13 @@ h1.hero-title, h1.hero-title span {
 a:hover .footer-drift, a:focus-visible .footer-drift { animation-play-state: running; }
 @keyframes footer-drift { to { transform: translateX(-1000px); } }
 @media (prefers-reduced-motion: reduce) { .footer-drift { animation: none; } }
+
+/* Rounded size dropdown in the lookbook. Browsers without base-select keep their own list. */
+@supports (appearance: base-select) {
+  .paper select, .paper select::picker(select) { appearance: base-select; }
+  .paper select { min-width: 5rem; justify-content: space-between; align-items: center; padding-inline: 12px; border-radius: 14px; }
+  .paper select::picker(select) { margin-top: 4px; padding: 4px; border: 1px solid rgb(138 138 138 / .4); border-radius: 14px; background: #fff; color: #1c1c1c; box-shadow: 0 12px 24px -10px rgb(0 0 0 / .35); }
+  .paper select option { padding: 6px 10px; border-radius: 10px; }
+  .paper select option:hover, .paper select option:focus-visible { background: #ececec; }
+  .paper select option:checked { background: #1c1c1c; color: #fff; }
+}

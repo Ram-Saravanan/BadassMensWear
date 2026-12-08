@@ -59,7 +59,10 @@ function Details({ look, number, sizes, setSizes }) {
 
   return (
     <div className="paper paper-right flex h-full flex-col p-6 md:p-10">
-      <p className="font-accent text-[44px] italic leading-none text-[#1c1c1c]">{look.name}</p>
+      <div className="flex items-start justify-between gap-4">
+        <p className="font-accent text-[44px] italic leading-none text-[#1c1c1c]">{look.name}</p>
+        <p className="font-accent text-[30px] italic leading-none text-[#1c1c1c]">{number}/{LOOKS.length}</p>
+      </div>
       <p className="mt-3 max-w-[52ch] text-[15px] leading-7 text-[#4a4a4a]">{look.text}</p>
       <ul className="mt-3 flex-1 divide-y divide-dashed divide-[#8a8a8a]/50">
         {items.map(p => (
@@ -79,7 +82,6 @@ function Details({ look, number, sizes, setSizes }) {
       <button ref={noFlip} type="button" onClick={addAll} className="mt-4 rounded-md bg-[#1c1c1c] px-6 py-4 text-[14px] font-bold text-[#f7f6f3] transition-colors hover:bg-[#4a4a4a]">
         Add all {items.length} to cart · {formatPrice(total)}
       </button>
-      <p className="mt-3 text-center font-accent text-[16px] italic text-[#6a6a6a]">— {number} of {LOOKS.length} —</p>
     </div>
   )
 }

@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import AccentLast from '../ui/AccentLast'
 import CircularCarousel from '../ui/CircularCarousel'
@@ -31,10 +31,28 @@ export default function CategoryRing() {
     return { src: `/images/photos/tiles/${photo}.jpg`, title: name, subtitle: `${count} ${count === 1 ? 'style' : 'styles'}`, tag }
   }), [products])
 
+  // The "Drag" pill trails the mouse. Moved through a ref, so the ring is not re-rendered on every move.
+  const pill = useRef(null)
+  const follow = e => {
+    if (e.pointerType !== 'mouse') return
+    const box = e.currentTarget.getBoundingClientRect()
+    pill.current.style.transform = `translate(${e.clientX - box.left}px, ${e.clientY - box.top}px)`
+    // Only on or within 24px of a card, not the empty space around the ring.
+    const near = [...e.currentTarget.querySelectorAll('.circular-carousel__tile')].some(tile => {
+      const r = tile.getBoundingClientRect()
+      return e.clientX > r.left - 24 && e.clientX < r.right + 24 && e.clientY > r.top - 24 && e.clientY < r.bottom + 24
+    })
+    pill.current.style.opacity = near ? 1 : 0
+  }
+  const hide = () => { pill.current.style.opacity = 0 }
+
   return (
     <section className="overflow-hidden px-4 pb-8 md:px-8">
       <h2 className="mb-2 text-center text-[26px] font-semibold text-[#111] md:text-[36px]"><AccentLast text="Find your fit" /></h2>
-      <div className="relative">
+      <div className="relative" onPointerMove={follow} onPointerLeave={hide}>
+      <span ref={pill} aria-hidden="true" className="pointer-events-none absolute left-0 top-0 z-30 ml-4 mt-4 flex h-10 items-center gap-1.5 rounded-full bg-[#1a1a1a] px-3.5 text-[13px] font-medium text-white opacity-0 shadow-[0_8px_20px_-8px_rgba(0,0,0,0.45)] transition-[opacity,transform] duration-150 ease-out motion-reduce:transition-none">
+        <span className="opacity-60">←</span> Drag <span className="opacity-60">→</span>
+      </span>
       {/* Keeps the same side space as the other sections and fades the cards out at both edges. */}
       <div className="mx-auto max-w-[1440px] overflow-hidden">
       {/* The carousel shrinks the whole ring to fit its box, so the box is wider than the screen to keep cards large. */}
@@ -44,10 +62,10 @@ export default function CategoryRing() {
           captions
           cardWidth={280}
           gap={22}
-          speed={8}
-          // Free glide after a drag instead of jumping to the nearest card.
-          snap={false}
-          momentum={0.9}
+          // Drifts on its own; with the mouse over a card, a drag settles on a card.
+          speed={14}
+          snap
+          momentum={0.65}
           stretch={0.15}
           focusOnClick={false}
           fadeColor="var(--ring-fade)"

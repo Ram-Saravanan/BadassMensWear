@@ -15,9 +15,9 @@ export default function CartDrawer() {
 
   // Trap scroll when open
   useEffect(() => {
-    if (isOpen) document.body.style.overflow = 'hidden'
-    else document.body.style.overflow = ''
-    return () => { document.body.style.overflow = '' }
+    if (isOpen) document.documentElement.style.overflow = 'hidden'
+    else document.documentElement.style.overflow = ''
+    return () => { document.documentElement.style.overflow = '' }
   }, [isOpen])
 
   // AnimatePresence keeps both layers mounted long enough to animate out.

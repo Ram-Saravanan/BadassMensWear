@@ -1,69 +1,3 @@
-// ── App Routes ────────────────────────────────────────────────────
-export const ROUTES = {
-  HOME: '/',
-  HOME_LIGHT: '/home-light',
-  PRODUCTS: '/products',
-  PRODUCT_DETAIL: '/products/:slug',
-  COLLECTION: '/collections/:slug',
-  MEN: '/collections/men',
-  SNEAKERS: '/collections/sneakers',
-  FOOTWEAR: '/collections/footwear',
-  ACCESSORIES: '/collections/accessories',
-  OVERSIZED: '/collections/oversized',
-  PREMIUM: '/collections/premium',
-  BEST_SELLERS: '/collections/best-sellers',
-  TRENDING: '/collections/trending',
-  NEW_ARRIVALS: '/collections/new-arrivals',
-  LIMITED: '/collections/limited',
-  SALE: '/collections/sale',
-  SUMMER: '/collections/summer',
-  WINTER: '/collections/winter',
-  FESTIVAL: '/collections/festival',
-  STREETWEAR: '/collections/streetwear',
-  COLLAB: '/collections/collab',
-  GYM: '/collections/gym',
-  CART: '/cart',
-  WISHLIST: '/wishlist',
-  CHECKOUT: '/checkout',
-  ORDER_SUCCESS: '/order-success',
-  LOGIN: '/auth/login',
-  SIGNUP: '/auth/signup',
-  FORGOT_PASSWORD: '/auth/forgot-password',
-  DASHBOARD: '/dashboard',
-  ORDERS: '/dashboard/orders',
-  PROFILE: '/dashboard/profile',
-  ADDRESSES: '/dashboard/addresses',
-  REWARDS: '/dashboard/rewards',
-  ADMIN: '/admin',
-  ADMIN_PRODUCTS: '/admin/products',
-  ADMIN_ORDERS: '/admin/orders',
-  ADMIN_ANALYTICS: '/admin/analytics',
-}
-
-// ── Product Categories ────────────────────────────────────────────
-export const CATEGORIES = [
-  { label: 'Men', slug: 'men', icon: 'person_2' },
-  { label: 'Sneakers', slug: 'sneakers', icon: 'directions_run' },
-  { label: 'Footwear', slug: 'footwear', icon: 'checkroom' },
-  { label: 'Accessories', slug: 'accessories', icon: 'watch' },
-  { label: 'Oversized', slug: 'oversized', icon: 'dry_cleaning' },
-  { label: 'Outerwear', slug: 'outerwear', icon: 'dry' },
-]
-
-// ── Product Collections ───────────────────────────────────────────
-export const COLLECTIONS = [
-  { label: 'New Arrivals', slug: 'new-arrivals', badge: 'NEW' },
-  { label: 'Best Sellers', slug: 'best-sellers', badge: 'HOT' },
-  { label: 'Trending Now', slug: 'trending', badge: 'TREND' },
-  { label: 'Limited Edition', slug: 'limited', badge: 'LTD' },
-  { label: 'Sale', slug: 'sale', badge: 'SALE' },
-  { label: 'Premium', slug: 'premium', badge: 'PREM' },
-  { label: 'Festival Edit', slug: 'festival', badge: 'FEST' },
-  { label: 'Summer Edit', slug: 'summer', badge: null },
-  { label: 'Winter Edit', slug: 'winter', badge: null },
-  { label: 'Gym & Active', slug: 'gym', badge: null },
-]
-
 // ── Sizes ─────────────────────────────────────────────────────────
 export const CLOTHING_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL']
 export const SHOE_SIZES_EU = ['38', '39', '40', '41', '42', '43', '44', '45', '46']
@@ -130,16 +64,7 @@ export const COUPON_CODES = {
 
 // ── Shipping Thresholds ────────────────────────────────────────────
 export const FREE_SHIPPING_THRESHOLD = 999
-export const EXPRESS_SHIPPING_COST = 149
 export const STANDARD_SHIPPING_COST = 79
-
-// ── Payment Methods ───────────────────────────────────────────────
-export const PAYMENT_METHODS = [
-  { id: 'card', label: 'Credit / Debit Card', icon: 'credit_card' },
-  { id: 'upi', label: 'UPI / Razorpay', icon: 'payments' },
-  { id: 'apple', label: 'Apple Pay', icon: 'apple' },
-  { id: 'google', label: 'Google Pay', icon: 'g_mobiledata' },
-]
 
 // ── Admin Constants ───────────────────────────────────────────────
 export const ADMIN_SIDEBAR_ITEMS = [

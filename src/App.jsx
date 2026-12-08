@@ -3,6 +3,9 @@ import toast, { Toaster, useToasterStore } from 'react-hot-toast'
 import { Suspense, lazy, useEffect, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import { createPortal } from 'react-dom'
+import { ReactLenis } from 'lenis/react'
+import 'lenis/dist/lenis.css'
+import { LENIS_OPTIONS } from './constants/lenis'
 
 // Layout
 import MainLayout from './layouts/MainLayout'
@@ -129,6 +132,7 @@ function AnimatedRoutes() {
 export default function App() {
   return (
     <BrowserRouter>
+      <ReactLenis root options={LENIS_OPTIONS} />
       <Toaster
         position="bottom-center"
         containerStyle={{ bottom: 96 }}

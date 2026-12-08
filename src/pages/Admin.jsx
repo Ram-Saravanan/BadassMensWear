@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { ReactLenis } from 'lenis/react'
+import { LENIS_OPTIONS } from '../constants/lenis'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAdminStore } from '../store/useAdminStore'
@@ -113,7 +115,8 @@ export default function AdminPage() {
         </header>
 
         {/* Content */}
-        <main className="flex-1 px-4 pb-4 overflow-y-auto">
+        <main className="flex-1 flex flex-col min-h-0">
+        <ReactLenis className="flex-1 px-4 pb-4 overflow-y-auto" options={LENIS_OPTIONS}>
           <AnimatePresence mode="wait">
             <motion.div
               key={activeSection}
@@ -125,6 +128,7 @@ export default function AdminPage() {
               <Outlet />
             </motion.div>
           </AnimatePresence>
+        </ReactLenis>
         </main>
       </div>
     </div>

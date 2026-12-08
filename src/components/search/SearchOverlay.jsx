@@ -25,11 +25,11 @@ export default function SearchOverlay() {
   useEffect(() => {
     if (isOpen) {
       setTimeout(() => inputRef.current?.focus(), 80)
-      document.body.style.overflow = 'hidden'
+      document.documentElement.style.overflow = 'hidden'
     } else {
-      document.body.style.overflow = ''
+      document.documentElement.style.overflow = ''
     }
-    return () => { document.body.style.overflow = '' }
+    return () => { document.documentElement.style.overflow = '' }
   }, [isOpen])
 
   useEffect(() => {
