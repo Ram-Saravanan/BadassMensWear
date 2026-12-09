@@ -53,7 +53,7 @@ export default function StoreSection() {
         <div className="md:w-[52%]">
           <h2 className="text-[28px] font-semibold leading-tight md:text-[36px]"><AccentLast text="Try it on in store" /></h2>
           <p className="mt-3 max-w-[38ch] text-[15px] leading-7 opacity-70">Feel the fabric, check the fit and walk out wearing it. Find us in Chennai.</p>
-          <SlingAction label="Get directions" className="mt-6" goalRef={flag} onLand={setLanded} cue={cue || (overMap ? 'arrow' : false)} onSend={openMaps} />
+          <SlingAction theme="store" label="Get directions" className="mt-6" goalRef={flag} onLand={setLanded} cue={cue || (overMap ? 'arrow' : false)} onSend={openMaps} />
         </div>
       </div>
 
@@ -97,13 +97,13 @@ export default function StoreSection() {
       <button
         ref={flag}
         type="button"
-        aria-label="Get directions: pull the arrow back and shoot it onto this flag"
+        aria-label="Get directions: pull the bag back and shoot it onto this store"
         onPointerEnter={() => setCue(c => c || 'hover')}
         onPointerLeave={() => setCue(c => (c === 'hover' ? false : c))}
         onClick={pointAtArrow}
         className="absolute left-1/2 top-1/2 z-10 h-[76px] w-[76px] -translate-x-1/2 -translate-y-[calc(50%+18px)] cursor-pointer"
       >
-        <GoalFlag label="Get directions" landed={landed} />
+        <GoalFlag theme="store" label="Get directions" landed={landed} />
       </button>
       </div>
 

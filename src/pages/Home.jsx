@@ -118,7 +118,7 @@ export default function HomePage() {
               </div>
             </div>
             {endsAt && <Countdown endsAt={endsAt} />}
-            <SlingAction label={sale.ctaText || 'Shop the sale'} zoneRef={saleBox} onSend={() => navigate(sale.ctaLink || '/collections/sale')} />
+            <SlingAction theme="hanger" label={sale.ctaText || 'Shop the sale'} zoneRef={saleBox} onSend={() => navigate(sale.ctaLink || '/collections/sale')} />
           </div>
         </section>
       )}

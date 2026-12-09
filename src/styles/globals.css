@@ -488,3 +488,5 @@ a:hover .footer-drift, a:focus-visible .footer-drift { animation-play-state: run
     radial-gradient(620px 620px at 95% 85%, rgba(255,255,255,.09), transparent 70%),
     radial-gradient(rgba(255,255,255,.15) 1px, transparent 1.5px) 0 0 / 28px 28px;
 }
+
+@keyframes hanger-swing { 0% { transform: rotate(0) } 25% { transform: rotate(-14deg) } 55% { transform: rotate(9deg) } 80% { transform: rotate(-4deg) } 100% { transform: rotate(0) } }

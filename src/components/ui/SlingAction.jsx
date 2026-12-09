@@ -1,10 +1,21 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { animate, motion, useMotionValue, useReducedMotion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, ShoppingBag } from 'lucide-react'
 import SlingButton from '../SlingButton'
 import TechText from '../TechText'
 import GoalFlag from './GoalFlag'
+import { Hanger } from './Hanger'
+
+// Ball and wording per theme; no theme keeps the arrow and flag.
+const THEMES = {
+  hanger: { Ball: Hanger, noun: 'hanger', target: 'rail' },
+  store: { Ball: ShoppingBag, noun: 'bag', target: 'store' },
+}
+function ThemeBall({ theme, size }) {
+  const Ball = THEMES[theme].Ball
+  return <Ball size={size} />
+}
 
 const SIZE = 52
 const ARM = 16 // px of pull before a release fires: any deliberate pull shoots, so the dotted preview is always what you get
@@ -130,7 +141,7 @@ function Aim({ pressed, ghost, geo, wrapRef }) {
 
 // A ghost arrow that acts out the gesture on a loop: it slides back away from the flag, holds, then snaps
 // forward. It is drawn over the real arrow (which stays put), so it reads as "do this".
-function PullDemo({ geo, reduce }) {
+function PullDemo({ geo, reduce, theme }) {
   const v = idealVelocity(geo.home, geo.goal)
   const m = Math.hypot(v.x, v.y)
   const bx = (-v.x / m) * 42
@@ -144,7 +155,7 @@ function PullDemo({ geo, reduce }) {
       transition={{ duration: 2.2, times: [0, 0.5, 0.64, 0.72, 1], ease: 'easeInOut', repeat: Infinity }}
       className="pointer-events-none absolute z-[206] grid place-items-center rounded-full border-2 border-dashed border-white bg-white/25 text-white shadow-[0_0_10px_2px_rgba(255,255,255,0.45)]"
     >
-      <ArrowRight size={Math.round(SIZE * 0.45)} style={{ transform: `rotate(${(Math.atan2(v.y, v.x) * 180) / Math.PI}deg)` }} />
+      {theme ? <ThemeBall theme={theme} size={Math.round(SIZE * 0.5)} /> : <ArrowRight size={Math.round(SIZE * 0.45)} style={{ transform: `rotate(${(Math.atan2(v.y, v.x) * 180) / Math.PI}deg)` }} />}
     </motion.span>
   )
 }
@@ -156,7 +167,7 @@ function PullDemo({ geo, reduce }) {
 // cue ('hover' | 'click' | false) lights the button up so you know to drag it, click also scrolls it into view.
 // zoneRef: an element (the banner) that lights up just the arrow while the pointer is over it. Listening here
 // keeps that hover local, so the page around the button does not re-render.
-export default function SlingAction({ label, onSend, goalRef, onLand, cue = false, zoneRef, className = '' }) {
+export default function SlingAction({ label, onSend, goalRef, onLand, cue = false, zoneRef, theme, className = '' }) {
   const reduce = useReducedMotion()
   const wrapRef = useRef(null)
   const slotRef = useRef(null) // where the arrow rests when nothing is pulled; with no goalRef the flag takes this spot
@@ -349,13 +360,13 @@ export default function SlingAction({ label, onSend, goalRef, onLand, cue = fals
           onPointerLeave={() => setHover(false)}
           onPointerDownCapture={() => { setPressed(true); show() }}
         >
-          <SlingButton onSend={fly} ariaLabel={label} pointing="right" axis="any" armAt={ARM} size={SIZE} padColor="#FAFAF9" iconColor="#101010" accentColor="#FAFAF9" wellColor="#2a2a2e" />
+          <SlingButton onSend={fly} ariaLabel={label} pointing="right" axis="any" armAt={ARM} size={SIZE} padColor="#FAFAF9" iconColor="#101010" accentColor="#FAFAF9" wellColor="#2a2a2e">{theme ? <ThemeBall theme={theme} size={Math.round(SIZE * 0.5)} /> : undefined}</SlingButton>
         </span>
         {swapped && (
           <button
             ref={flagRef}
             type="button"
-            aria-label={`${label}: pull the arrow back and shoot it onto this flag`}
+            aria-label={`${label}: pull the ${THEMES[theme]?.noun || 'arrow'} back and shoot it onto this ${THEMES[theme]?.target || 'flag'}`}
             onPointerEnter={flagIn}
             onPointerLeave={flagOut}
             onFocus={flagIn}
@@ -363,7 +374,7 @@ export default function SlingAction({ label, onSend, goalRef, onLand, cue = fals
             onClick={flagClick}
             className="absolute left-1/2 top-1/2 h-[76px] w-[76px] -translate-x-1/2 -translate-y-1/2 cursor-pointer"
           >
-            <GoalFlag label={label} landed={landed} />
+            <GoalFlag label={label} landed={landed} theme={theme} />
           </button>
         )}
       </span>
@@ -398,7 +409,7 @@ export default function SlingAction({ label, onSend, goalRef, onLand, cue = fals
                 style={{ left: geo.home.x - (lit ? 62 : 50), top: geo.home.y - (lit ? 62 : 50), width: lit ? 124 : 100, height: lit ? 124 : 100 }}
                 className={`pointer-events-none absolute z-[205] rounded-full border-2 ${lit ? 'border-white shadow-[0_0_22px_6px_rgba(255,255,255,0.55)]' : 'border-white/60 shadow-[0_0_12px_3px_rgba(255,255,255,0.25)]'}`}
               />
-              {!pressed && <PullDemo geo={geo} reduce={reduce} />}
+              {!pressed && <PullDemo geo={geo} reduce={reduce} theme={theme} />}
               <span
                 aria-hidden="true"
                 style={{ left: Math.min(Math.max(geo.home.x, 170), document.documentElement.scrollWidth - 170), top: geo.home.y + (lit ? 76 : 64), transform: 'translateX(-50%)' }}
@@ -414,7 +425,7 @@ export default function SlingAction({ label, onSend, goalRef, onLand, cue = fals
             </>
           )}
 
-          {!goalRef && !swapped && <GoalFlag label={label} landed={landed} style={{ position: 'absolute', left: geo.goal.x - 38, top: geo.goal.y - 38, zIndex: 205, pointerEvents: 'none' }} />}
+          {!goalRef && !swapped && <GoalFlag label={label} landed={landed} theme={theme} style={{ position: 'absolute', left: geo.goal.x - 38, top: geo.goal.y - 38, zIndex: 205, pointerEvents: 'none' }} />}
 
           {flying && (
             <motion.span
@@ -424,7 +435,7 @@ export default function SlingAction({ label, onSend, goalRef, onLand, cue = fals
               transition={{ duration: 0.3 }}
               className="pointer-events-none absolute z-[210] grid place-items-center rounded-full bg-[#FAFAF9] text-[#101010] shadow-xl"
             >
-              <ArrowRight size={Math.round(SIZE * 0.4)} />
+              {theme ? <ThemeBall theme={theme} size={Math.round(SIZE * 0.5)} /> : <ArrowRight size={Math.round(SIZE * 0.4)} />}
             </motion.span>
           )}
         </>,
