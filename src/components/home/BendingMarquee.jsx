@@ -34,7 +34,7 @@ export default function BendingMarquee() {
           {PANELS.map(p => (
             <div key={p.left} className="h-16 overflow-hidden bg-[#111] text-white" style={{ width: `${p.width}%`, transform: p.transform, transformOrigin: p.origin }}>
               <div className="h-full w-[100cqw]" style={{ marginLeft: `-${p.left}cqw` }}>
-                <div style={{ animationDuration: `${seconds}s` }} className="animate-marquee h-full text-2xl font-semibold uppercase group-hover:[animation-play-state:paused] motion-reduce:[animation:none]">{TRACK}</div>
+                <div style={{ animationDuration: `${seconds}s` }} className="animate-marquee h-full text-2xl font-semibold uppercase motion-reduce:[animation:none]">{TRACK}</div>
               </div>
             </div>
           ))}

@@ -1,6 +1,5 @@
 /* Footer ticker */
 .ticker-row { animation: ticker-slide linear infinite; }
-.ticker:hover .ticker-row { animation-play-state: paused; }
 @keyframes ticker-slide { to { transform: translateX(-50%); } }
 
 /* the whole block zooms a little and gets a glassy sheen */

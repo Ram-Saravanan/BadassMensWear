@@ -48,18 +48,17 @@ export default function CategoryRing() {
   const hide = () => { pill.current.style.opacity = 0 }
 
   return (
-    <section className="overflow-hidden px-4 pb-8 md:px-8">
+    <section className="category-ring overflow-hidden px-4 pb-2 md:px-8">
       <h2 className="mb-2 text-center text-[26px] font-semibold text-[#111] md:text-[36px]"><AccentLast text={cms?.sectionLabels?.categoriesTitle || 'Find your fit'} /></h2>
       <div className="relative" onPointerMove={follow} onPointerLeave={hide}>
       <span ref={pill} aria-hidden="true" className="pointer-events-none absolute left-0 top-0 z-30 ml-4 mt-4 flex h-10 items-center gap-1.5 rounded-full bg-[#1a1a1a] px-3.5 text-[13px] font-medium text-white opacity-0 shadow-[0_8px_20px_-8px_rgba(0,0,0,0.45)] transition-[opacity,transform] duration-150 ease-out motion-reduce:transition-none">
         <span className="opacity-60">←</span> Drag <span className="opacity-60">→</span>
       </span>
       {/* Keeps the same side space as the other sections and fades the cards out at both edges. */}
-      <div className="mx-auto max-w-[1440px] overflow-hidden">
+      <div className="mx-auto max-w-[1440px] overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]">
       {/* The carousel shrinks the whole ring to fit its box, so the box is wider than the screen to keep cards large. */}
       <div className="relative left-1/2 h-[340px] w-[240%] -translate-x-1/2 text-[#111] md:h-[480px] md:w-[150%]">
         <CircularCarousel
-          className="ring-metal"
           items={items}
           captions
           cardWidth={280}
@@ -81,8 +80,6 @@ export default function CategoryRing() {
           {/* Small curve from the words down to the cards. */}
           <Doodle viewBox="0 0 60 50" line="M6 8C30 4 46 18 48 42" head="M38 31L48 44L57 32" strokeWidth={3} className="mt-3 h-7 w-auto md:h-9" />
         </p>
-        {/* Edge fades, painted on top: much cheaper than masking a moving 3D scene. */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 mx-auto max-w-[1440px] bg-[linear-gradient(to_right,var(--ring-fade),transparent_8%,transparent_92%,var(--ring-fade))]" />
       </div>
       <p className="text-center">
         <Link to="/products" className="inline-block rounded-full bg-white px-5 py-3 text-[13px] font-semibold text-[#171717] hover:bg-[#F5F5F5]">Browse all</Link>

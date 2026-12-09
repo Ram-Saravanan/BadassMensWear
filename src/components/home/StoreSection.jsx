@@ -1,4 +1,6 @@
+import { useEffect, useRef, useState } from 'react'
 import { MapPin, RefreshCw, Truck, Wallet } from 'lucide-react'
+import GoalFlag from '../ui/GoalFlag'
 import AccentLast from '../ui/AccentLast'
 import Doodle from '../ui/Doodle'
 import SlingAction from '../ui/SlingAction'
@@ -14,18 +16,44 @@ const PERKS = [
 ]
 
 // Closing section: where the shop is, then what it promises.
+// Opens Maps in a new tab. Browsers only allow that within ~5s of a click or key press, and the shot lands
+// later than that when you take your time aiming, so this reports false when it was blocked (or would be) and
+// SlingAction then shows a button to click instead of silently doing nothing.
+function openMaps() {
+  if (navigator.userActivation && !navigator.userActivation.isActive) return false
+  const tab = window.open(MAPS_LINK, '_blank')
+  if (!tab) return false
+  tab.opener = null
+  return true
+}
+
 export default function StoreSection() {
+  const flag = useRef(null) // where the arrow lands: the embed centres its pin in the frame
+  const cueTimer = useRef(0)
+  const [landed, setLanded] = useState(false)
+  const [cue, setCue] = useState(false) // 'hover' | 'click' | false: the flag was hovered/clicked, so arrow and flag both light up
+  const [overMap, setOverMap] = useState(false) // the pointer is anywhere on the map: only the arrow lights up
+  useEffect(() => () => clearTimeout(cueTimer.current), [])
+  // Touching the flag does not open Maps: it points you back at the arrow, which you shoot onto the flag.
+  const pointAtArrow = () => {
+    setCue('click')
+    clearTimeout(cueTimer.current)
+    cueTimer.current = setTimeout(() => setCue(false), 3500)
+  }
   return (
     <section className="px-4 md:px-8" aria-label="Visit our store">
       {/* The storefront art is empty on the left, which is where the words go. */}
       {/* Same size as the sale banner. The art keeps its shape: sized by height, pinned right, left edge faded into the dark panel. */}
-      <div className="store-banner relative isolate mx-auto flex min-h-[420px] max-w-[1440px] flex-col items-start justify-end overflow-hidden rounded-[28px] px-8 py-8 md:min-h-[250px] md:flex-row md:items-center md:justify-start md:px-14">
-        <img src="/images/store-dark.jpg?v=3" alt="" loading="lazy" className="store-art absolute right-0 top-0 -z-10 h-full w-auto max-w-none" />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#131416] via-[#131416]/40 to-transparent md:hidden" />
+      {/* Only the art is clipped to the rounded corners, so the arrow can be pulled back past the banner's edge. */}
+      <div className="store-banner relative isolate z-20 mx-auto flex min-h-[420px] max-w-[1440px] flex-col items-start justify-end rounded-[28px] px-8 py-8 md:min-h-[250px] md:flex-row md:items-center md:justify-start md:px-14">
+        <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden rounded-[28px]">
+          <img src="/images/store-dark.jpg?v=3" alt="" loading="lazy" className="store-art absolute right-0 top-0 h-full w-auto max-w-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#131416] via-[#131416]/40 to-transparent md:hidden" />
+        </div>
         <div className="md:w-[52%]">
           <h2 className="text-[28px] font-semibold leading-tight md:text-[36px]"><AccentLast text="Try it on in store" /></h2>
           <p className="mt-3 max-w-[38ch] text-[15px] leading-7 opacity-70">Feel the fabric, check the fit and walk out wearing it. Find us in Chennai.</p>
-          <SlingAction label="Get directions" className="mt-6" onSend={() => window.open(MAPS_LINK, '_blank', 'noopener,noreferrer')} />
+          <SlingAction label="Get directions" className="mt-6" goalRef={flag} onLand={setLanded} cue={cue || (overMap ? 'arrow' : false)} onSend={openMaps} />
         </div>
       </div>
 
@@ -36,6 +64,7 @@ export default function StoreSection() {
       </div>
 
       {/* Pixels sweep out from the pointer to uncover the map; clicking it opens Google Maps. */}
+      <div className="relative mx-auto mb-6 max-w-[1440px]" onPointerEnter={() => setOverMap(true)} onPointerLeave={() => setOverMap(false)}>
       <PixelTransition
         once
         pattern="ripple"
@@ -44,12 +73,12 @@ export default function StoreSection() {
         gridSize={36}
         pixelColor="#3A3B3E"
         aspectRatio="auto"
-        className="store-map mx-auto mb-6 h-[220px] max-w-[1440px] lg:h-[260px]"
+        className="store-map h-[220px] lg:h-[260px]"
         firstContent={
-          <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#131416] text-white">
-            <MapPin size={30} aria-hidden="true" />
-            <p className="text-[18px] font-semibold">Find us on the map</p>
-            <p className="text-[13px] text-white/60">Hover or tap to open</p>
+          // Top-left and one line, so the flag in the middle stays clear.
+          <div className="flex h-full items-start gap-2 bg-[#131416] p-5 text-[13px] text-white">
+            <MapPin size={16} aria-hidden="true" />
+            <p><span className="font-semibold">Find us on the map</span> <span className="text-white/60">· hover or tap</span></p>
           </div>
         }
         secondContent={
@@ -62,6 +91,21 @@ export default function StoreSection() {
           </div>
         }
       />
+      {/* While the arrow is highlighted the map goes dark and soft, so the arrow (and the flag, which sits above this) stand out. */}
+      <div aria-hidden="true" className={`pointer-events-none absolute inset-0 z-[5] rounded-[30px] bg-black/50 backdrop-blur-[3px] transition-opacity duration-300 ${cue || overMap ? 'opacity-100' : 'opacity-0'}`} />
+      {/* The flag sits on the pin (a little above the map's centre, where the pin's head is). The arrow lands on it. */}
+      <button
+        ref={flag}
+        type="button"
+        aria-label="Get directions: pull the arrow back and shoot it onto this flag"
+        onPointerEnter={() => setCue(c => c || 'hover')}
+        onPointerLeave={() => setCue(c => (c === 'hover' ? false : c))}
+        onClick={pointAtArrow}
+        className="absolute left-1/2 top-1/2 z-10 h-[76px] w-[76px] -translate-x-1/2 -translate-y-[calc(50%+18px)] cursor-pointer"
+      >
+        <GoalFlag label="Get directions" landed={landed} />
+      </button>
+      </div>
 
       <div className="mx-auto flex max-w-[1440px] flex-col gap-6 border-y border-[#EAEAEA] py-6 md:flex-row md:items-center md:justify-between">
         {PERKS.map(({ icon: Icon, title, copy }) => (

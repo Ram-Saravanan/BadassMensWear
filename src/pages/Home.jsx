@@ -1,14 +1,14 @@
 import AccentLast from '../components/ui/AccentLast'
 import FallingText from '../components/FallingText'
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import SlingAction from '../components/ui/SlingAction'
 import ConcaveCarousel from '../components/product/ConcaveCarousel'
-import ReflectiveProductCard from '../components/product/ReflectiveProductCard'
+import ProductCard from '../components/product/ProductCard'
 import BadassPicks from '../components/product/BadassPicks'
 import Hero from '../components/home/Hero'
-import BendingMarquee from '../components/home/BendingMarquee'
 import CategoryRing from '../components/home/CategoryRing'
+import BendingMarquee from '../components/home/BendingMarquee'
 import StoreSection from '../components/home/StoreSection'
 import { api } from '../services/api'
 import { useAdminStore } from '../store/useAdminStore'
@@ -48,6 +48,7 @@ export default function HomePage() {
   const [bestSellers, setBestSellers] = useState([])
   const cms = useAdminStore(st => st.storefrontCMS)
   const navigate = useNavigate()
+  const saleBox = useRef(null) // the sale banner: hovering it lights up the sling arrow
 
   // The advertised discount is the biggest one actually on a product.
   const [discount, setDiscount] = useState(0)
@@ -78,7 +79,8 @@ export default function HomePage() {
               <Link to="/collections/best-sellers" className="border-b border-[#111] pb-0.5 text-[13px] font-semibold text-[#111] hover:opacity-60">View all</Link>
             </div>
             <ConcaveCarousel>
-              {bestSellers.map((p, i) => <ReflectiveProductCard key={p.id} product={p} index={i} />)}
+              {/* Plain cards: the WebGL metal frame flashed bare metal before the image and cost frames. p-3 keeps the old card size. */}
+              {bestSellers.map((p, i) => <div key={p.id} className="p-3"><ProductCard product={p} index={i} /></div>)}
             </ConcaveCarousel>
           </div>
         </section>
@@ -88,10 +90,15 @@ export default function HomePage() {
 
       {sectionVisible('flashSale') && (
         <section className="px-4 pb-10 md:px-8">
-          <div className="relative isolate mx-auto flex min-h-[420px] max-w-[1440px] flex-col items-start justify-end gap-5 overflow-hidden rounded-[28px] bg-black px-8 py-8 md:min-h-[250px] md:flex-row md:items-center md:justify-between md:px-14">
-            {/* On wide screens the photo is narrower than the banner and shifted so the collar sits in the middle. */}
-            <img src="/images/sale-banner.jpg" alt="" loading="lazy" className="sale-art absolute inset-0 -z-10 h-full w-full object-cover object-[72%_50%] md:left-[-3%] md:w-[76%] md:object-[50%_22%]" />
-            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/50 to-transparent md:bg-gradient-to-r md:from-black/90 md:via-transparent md:via-40% md:to-transparent" />
+          <div ref={saleBox} className="relative isolate z-20 mx-auto flex min-h-[420px] max-w-[1440px] flex-col items-start justify-end gap-5 rounded-[28px] bg-black px-8 py-8 md:min-h-[250px] md:flex-row md:items-center md:justify-between md:px-14">
+            {/* Only the art is clipped to the rounded corners, so the arrow can be pulled back past the banner's edge. */}
+            <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden rounded-[28px]">
+              {/* On wide screens the photo is narrower than the banner and shifted so the collar sits in the middle. */}
+              <img src="/images/sale-banner.jpg" alt="" loading="lazy" className="sale-art absolute inset-0 h-full w-full object-cover object-[72%_50%] md:left-[-3%] md:w-[76%] md:object-[50%_22%]" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent md:bg-gradient-to-r md:from-black/90 md:via-transparent md:via-40% md:to-transparent" />
+              {/* Dims and softens the photo while the arrow is highlighted (SlingAction sets [data-lit] on the banner). */}
+              <div className="absolute inset-0 bg-black/55 opacity-0 backdrop-blur-[3px] transition-opacity duration-300 [[data-lit]_&]:opacity-100" />
+            </div>
             <div className="w-full text-white md:w-[420px]">
               <p className="flex items-center gap-4 text-[11px] uppercase !tracking-[0.35em] text-white/70">Limited time <span aria-hidden="true" className="h-px w-16 bg-white/60" /></p>
               <h2 className="sr-only">{sale.title || 'Sale'}</h2>
@@ -111,7 +118,7 @@ export default function HomePage() {
               </div>
             </div>
             {endsAt && <Countdown endsAt={endsAt} />}
-            <SlingAction label={sale.ctaText || 'Shop the sale'} onSend={() => navigate(sale.ctaLink || '/collections/sale')} />
+            <SlingAction label={sale.ctaText || 'Shop the sale'} zoneRef={saleBox} onSend={() => navigate(sale.ctaLink || '/collections/sale')} />
           </div>
         </section>
       )}

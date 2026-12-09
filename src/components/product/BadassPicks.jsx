@@ -1,100 +1,92 @@
 import AccentLast from '../ui/AccentLast'
-import { useRef, useState } from 'react'
-import TargetCursor from '../ui/TargetCursor'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { AnimatePresence, motion } from 'framer-motion'
+import FlexCarousel from '../ui/FlexCarousel'
 import useCartStore from '../../store/useCartStore'
-import useWishlistStore from '../../store/useWishlistStore'
 import toast from 'react-hot-toast'
 import { useAdminStore } from '../../store/useAdminStore'
 import { formatPrice } from '../../utils'
 
 const DEFAULT_FEATURED_SLUG = 'navy-check-flannel-shirt'
 const DEFAULT_COLOR = { name: 'Default', value: '#d8d2c8' }
+const TEXT_COLOR = 'currentColor' // captions follow the page text colour (the default is white, invisible on a light page)
 
-function PickCard({ product }) {
+// Opens when a card is clicked: the product, its sizes and Add to cart.
+function QuickView({ product, onClose }) {
   const addItem = useCartStore(state => state.addItem)
-  const toggleItem = useWishlistStore(state => state.toggleItem)
-  const isWishlisted = useWishlistStore(state => state.isWishlisted(product.id))
-  const href = `/products/${product.slug}`
+  const [size, setSize] = useState(product.sizes.includes('XL') ? 'XL' : product.sizes[0])
 
-  const quickAdd = () => {
-    addItem(product, product.sizes[0], product.colors[0] || DEFAULT_COLOR)
+  useEffect(() => {
+    const onKey = e => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
+
+  const add = () => {
+    addItem(product, size, product.colors[0] || DEFAULT_COLOR)
     toast.success(`${product.name} added to cart`)
+    onClose()
   }
 
   return (
-    <article className="min-w-0">
-      <div className="group relative mb-3 aspect-[4/5] overflow-hidden rounded-[24px] bg-[#e7e4e0]">
-        <Link to={href} aria-label={`Shop ${product.name}`} className="absolute inset-0">
-          <img src={product.images[0]} alt={product.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025] motion-reduce:transform-none" />
-        </Link>
-        {product.discount && <span className="absolute left-3 top-3 rounded-full border border-white/80 bg-white/90 px-3 py-2 text-[12px] font-semibold text-[#477c4d]">-{product.discount}%</span>}
-        <button type="button" aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'} onClick={() => { const added = toggleItem(product); toast.success(added ? 'Added to wishlist' : 'Removed from wishlist') }} className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-white/95 text-lg shadow-sm">
-          <span className={isWishlisted ? 'text-rose-600' : 'text-black'}>{isWishlisted ? '♥' : '♡'}</span>
-        </button>
-        <button type="button" aria-label={`Quick add ${product.name}`} onClick={quickAdd} className="absolute bottom-3 right-3 grid h-9 w-9 md:h-11 md:w-11 place-items-center rounded-full bg-black/55 text-[20px] md:text-[25px] leading-none text-white backdrop-blur transition-colors hover:bg-black">+</button>
-      </div>
-      <Link to={href} className="line-clamp-2 text-[13px] md:text-[14px] font-medium leading-5 text-[#171717] hover:underline" title={product.name}>{product.name}</Link>
-      <div className="mt-1 flex flex-wrap items-baseline gap-x-2 text-[14px]">
-        <span className="font-bold text-[#171717]">{formatPrice(product.price)}</span>
-        {product.comparePrice && <span className="text-[#999] line-through">{formatPrice(product.comparePrice)}</span>}
-      </div>
-    </article>
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} onClick={onClose} className="fixed inset-0 z-[90] grid place-items-center bg-black/50 p-4 backdrop-blur-sm">
+      <motion.div role="dialog" aria-modal="true" aria-label={product.name} initial={{ opacity: 0, y: 24, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 24, scale: 0.97 }} transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }} onClick={e => e.stopPropagation()} className="relative grid max-h-[92vh] w-full max-w-[860px] overflow-hidden rounded-[28px] bg-white text-[#171717] shadow-2xl md:grid-cols-2">
+        <img src={product.images[0]} alt={product.name} className="h-[300px] w-full object-cover object-top md:h-full md:min-h-[520px]" />
+        <div className="flex flex-col p-6 md:p-8">
+          <button type="button" aria-label="Close" onClick={onClose} className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-xl leading-none shadow-sm hover:bg-[#111] hover:text-white">×</button>
+          <h3 className="pr-10 text-[22px] font-bold leading-tight md:text-[28px]">{product.name}</h3>
+          <div className="mt-3 flex flex-wrap items-baseline gap-x-3">
+            <span className="text-[18px] font-bold">{formatPrice(product.price)}</span>
+            {product.comparePrice && <span className="text-[#999] line-through">{formatPrice(product.comparePrice)}</span>}
+            {product.discount && <span className="text-[13px] font-semibold text-[#477c4d]">-{product.discount}%</span>}
+          </div>
+          <p className="mt-6 text-[12px] font-semibold uppercase tracking-wide text-[#777]">Size</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {product.sizes.map(s => (
+              <button key={s} type="button" onClick={() => setSize(s)} aria-pressed={size === s} className={`grid h-10 min-w-10 place-items-center rounded-xl border px-3 text-[12px] font-semibold ${size === s ? 'border-[#111] text-[#111]' : 'border-[#e7e7e7] text-[#777] hover:border-[#777]'}`}>{s}</button>
+            ))}
+          </div>
+          <div className="mt-auto flex flex-col gap-3 pt-8">
+            <button type="button" onClick={add} className="rounded-full bg-[#111] px-6 py-3.5 text-[14px] font-bold text-white transition-colors hover:bg-[#333]">Add to cart</button>
+            <Link to={`/products/${product.slug}`} onClick={onClose} className="text-center text-[13px] font-semibold underline-offset-4 hover:underline">View full details →</Link>
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
   )
 }
 
 export default function BadassPicks() {
-  const [selectedSize, setSelectedSize] = useState('XL')
-  const addItem = useCartStore(state => state.addItem)
-  const targets = useRef(null)
+  const [openIdx, setOpenIdx] = useState(-1)
   const products = useAdminStore(s => s.products)
   const cms = useAdminStore(s => s.storefrontCMS)
 
-  // Admin > Storefront > Spotlight Product picks the big card; the grid shows the other new products.
+  // Admin > Storefront > Spotlight Product comes first, then the other new products.
   const active = products.filter(p => !p.lifecycleStatus || p.lifecycleStatus === 'Active')
-  const featured = active.find(p => p.id === cms?.spotlightProductId) || active.find(p => p.slug === DEFAULT_FEATURED_SLUG) || active[0]
-  if (!featured) return null
-  const newArrivals = active.filter(p => p.isNew && p.id !== featured.id).slice(0, 6)
-
-  const addFeatured = () => {
-    addItem(featured, selectedSize, featured.colors[0] || DEFAULT_COLOR)
-    toast.success(`${featured.name} added to cart`)
-  }
+  const spotlight = active.find(p => p.id === cms?.spotlightProductId) || active.find(p => p.slug === DEFAULT_FEATURED_SLUG) || active[0]
+  if (!spotlight) return null
+  const newArrivals = [spotlight, ...active.filter(p => p.isNew && p.id !== spotlight.id)].slice(0, 8)
+  const items = newArrivals.map(p => ({ image: { src: p.images[0], alt: p.name }, title: p.name, subtitle: formatPrice(p.price) }))
+  const opened = newArrivals[openIdx]
 
   return (
     <section className="px-4 py-10 md:px-8">
       <div className="mx-auto max-w-[1440px]">
         <h2 className="mb-6 text-[24px] font-semibold tracking-tight text-[#111] md:text-[32px]"><AccentLast text={cms?.sectionLabels?.newArrivalsTitle || 'Just landed'} /></h2>
 
-        <div className="grid gap-6 lg:grid-cols-[0.94fr_1.16fr] lg:gap-8">
-          <div className="relative min-h-[550px] overflow-hidden rounded-[30px] bg-[#f1efed] md:min-h-[680px]">
-            <img src={featured.images[0]} alt={featured.name} className="absolute inset-0 h-full w-full object-cover object-top" />
-            <div ref={targets} className="absolute inset-x-3 bottom-3 rounded-[25px] bg-white/95 p-5 backdrop-blur md:inset-x-5 md:bottom-5 md:p-7">
-              {/* Corner brackets that lock on to buttons, only inside this box. Mouse users only. */}
-              <TargetCursor container={targets} targetSelector="button" />
-              <h3 className="text-[20px] font-bold leading-tight text-[#171717] md:text-[25px]">{featured.name}</h3>
-              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
-                <span className="font-bold text-[#151515]">{formatPrice(featured.price)}</span>
-                {featured.comparePrice && <span className="text-[#999] line-through">{formatPrice(featured.comparePrice)}</span>}
-                <button type="button" onClick={addFeatured} className="ml-auto rounded-full bg-[#111] px-6 py-3 text-[13px] font-bold text-white transition-colors hover:bg-[#333]">Add to cart</button>
-              </div>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {featured.sizes.map(size => (
-                  <button key={size} type="button" onClick={() => setSelectedSize(size)} aria-pressed={selectedSize === size} className={`grid h-10 min-w-10 place-items-center rounded-xl border px-3 text-[12px] font-semibold ${selectedSize === size ? 'border-[#111] text-[#111]' : 'border-[#e7e7e7] text-[#777] hover:border-[#777]'}`}>{size}</button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3 md:gap-x-5 md:gap-y-7">
-              {newArrivals.map(product => <PickCard key={product.id} product={product} />)}
-              {/* Fills the sixth slot, since the big card took one of the six new products. */}
-              <Link to="/collections/new-arrivals" className="grid aspect-[4/5] place-items-center rounded-[24px] bg-white p-4 text-center text-[14px] font-semibold text-[#171717] transition-colors hover:bg-[#111] hover:text-white">View all new arrivals →</Link>
-            </div>
-          </div>
+        <div className="h-[480px] md:h-[640px]">
+          <FlexCarousel items={items} preset="liquid" cardHeight={0.62} focusOnClick={false} autoplay intro="none" textColor={TEXT_COLOR} onSelect={setOpenIdx} style={{ width: '100%', height: '100%' }} />
+        </div>
+        <div className="mt-4 flex items-center justify-between gap-4 text-[14px]">
+          <span className="text-[#777]">Drag to explore · click a product to shop</span>
+          <Link to="/collections/new-arrivals" className="font-semibold text-[#171717] underline-offset-4 hover:underline">View all new arrivals →</Link>
         </div>
       </div>
+
+      <AnimatePresence>
+        {opened && <QuickView key={opened.id} product={opened} onClose={() => setOpenIdx(-1)} />}
+      </AnimatePresence>
     </section>
   )
 }

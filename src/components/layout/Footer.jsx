@@ -94,7 +94,7 @@ export default function Footer() {
   const instagramUrl = useAdminStore(s => s.storefrontCMS?.community?.instagramUrl)?.trim() || INSTAGRAM_HOME
 
   return (
-    <footer className="mt-16 bg-[#E9E5DF] pb-[90px] text-[#141210] md:pb-0">
+    <footer className="relative mt-16 bg-[#E9E5DF] pb-[90px] text-[#141210] md:pb-0">
       <div ref={targets} className="grid lg:grid-cols-2 lg:divide-x lg:divide-black/15">
         <div className={CELL}>
           <p className="max-w-[18ch] text-[34px] leading-[1.1] tracking-tight md:text-[42px]">
