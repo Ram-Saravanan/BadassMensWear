@@ -62,11 +62,12 @@ export default function BadassPicks() {
   const products = useAdminStore(s => s.products)
   const cms = useAdminStore(s => s.storefrontCMS)
 
-  // Admin > Storefront > Spotlight Product comes first, then the other new products.
+  // Admin > Storefront > New arrivals: hand-picked products, or the ones marked New.
   const active = products.filter(p => !p.lifecycleStatus || p.lifecycleStatus === 'Active')
-  const spotlight = active.find(p => p.id === cms?.spotlightProductId) || active.find(p => p.slug === DEFAULT_FEATURED_SLUG) || active[0]
+  const spotlight = active.find(p => p.slug === DEFAULT_FEATURED_SLUG) || active[0]
   if (!spotlight) return null
-  const newArrivals = [spotlight, ...active.filter(p => p.isNew && p.id !== spotlight.id)].slice(0, 8)
+  const picked = (cms?.newArrivalIds || []).map(id => active.find(p => p.id === id)).filter(Boolean)
+  const newArrivals = (picked.length ? picked : [spotlight, ...active.filter(p => p.isNew && p.id !== spotlight.id)]).slice(0, 8)
   const items = newArrivals.map(p => ({ image: { src: p.images[0], alt: p.name }, title: p.name, subtitle: formatPrice(p.price) }))
   const opened = newArrivals[openIdx]
 

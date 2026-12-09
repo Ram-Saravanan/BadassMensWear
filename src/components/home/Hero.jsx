@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { useAdminStore } from '../../store/useAdminStore'
 import RollText from '../ui/RollText'
-import { DEFAULT_STOREFRONT, HERO_PAIRS, HERO_ACCENTS, HERO_FRAMED } from '../../store/heroDefaults'
+import { DEFAULT_STOREFRONT, DEFAULT_HERO_SLIDES, HERO_PAIRS, HERO_ACCENTS, HERO_FRAMED } from '../../store/heroDefaults'
 
 const ARROW = 'grid h-11 w-11 select-none place-items-center rounded-full border border-white/25 text-xl text-white transition hover:border-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white'
 
@@ -36,13 +36,11 @@ const rise = order => ({
 })
 
 export default function Hero() {
-  const storefront = useAdminStore(s => s.storefront)
   const cms = useAdminStore(s => s.storefrontCMS)
   const [slide, setSlide] = useState(0)
 
-  // A mood picked in the admin panel replaces the main banner as the first slide.
-  const activeMood = cms.heroMoods?.find(m => m.id === cms.activeHeroMood)
-  const slides = [activeMood || storefront, ...(cms.heroMoods || []).filter(m => m !== activeMood)]
+  // Slides come from Admin > Storefront > Hero banner.
+  const slides = cms.heroSlides?.length ? cms.heroSlides : DEFAULT_HERO_SLIDES
   const index = slide % slides.length
   const campaign = slides[index]
   const second = campaign.image2 || HERO_PAIRS[campaign.image || DEFAULT_STOREFRONT.image]
@@ -61,7 +59,7 @@ export default function Hero() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <section onFocus={e => e.target.matches(':focus-visible') && setPaused(true)} onBlur={() => setPaused(false)} style={{ '--accent': HERO_ACCENTS[campaign.image || DEFAULT_STOREFRONT.image] }} className="px-4 pb-7 pt-2 md:px-8">
+    <section onFocus={e => e.target.matches(':focus-visible') && setPaused(true)} onBlur={() => setPaused(false)} style={{ '--accent': campaign.accent || HERO_ACCENTS[campaign.image || DEFAULT_STOREFRONT.image] }} className="px-4 pb-7 pt-2 md:px-8">
       <div className="mx-auto w-full max-w-[1440px]">
         <div className="grid overflow-hidden rounded-[26px] text-white lg:grid-cols-[1fr_auto] xl:grid-cols-[1fr_auto_auto]">
           {second && (
@@ -89,7 +87,7 @@ export default function Hero() {
               <motion.div {...rise(2)}>
               <Link to={campaign.buttonLink || '/products'} className="group relative mt-7 inline-block overflow-hidden rounded-full bg-decal px-6 py-3 text-[13px] font-semibold text-glass focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-decal">
                 {/* White fill rises from the bottom on hover. */}
-                <span aria-hidden="true" className="absolute inset-0 translate-y-full rounded-[50%_50%_0_0] bg-white transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-hover:rounded-none group-focus-visible:translate-y-0 motion-reduce:transition-none" />
+                <span aria-hidden="true" className="absolute inset-0 translate-y-full rounded-[50%_50%_0_0] bg-[#fff] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-hover:rounded-none group-focus-visible:translate-y-0 motion-reduce:transition-none" />
                 <span className="relative"><RollText text={campaign.buttonText || 'Shop all'} /></span>
               </Link>
               </motion.div>
@@ -100,8 +98,8 @@ export default function Hero() {
               <button type="button" aria-label="Next campaign" onClick={() => step(1)} className={ARROW}>›</button>
               <div className="ml-2 flex">
                 {slides.map((s, i) => (
-                  <button key={s.id || 'main'} type="button" aria-label={`Show campaign ${i + 1}`} aria-current={i === index} onClick={() => setSlide(i)} className="grid h-11 place-items-center px-1">
-                    <span className={`h-1.5 rounded-full transition-all ${i === index ? 'w-8 bg-decal' : 'w-1.5 bg-white/40'}`} />
+                  <button key={s.id} type="button" aria-label={`Show campaign ${i + 1}`} aria-current={i === index} onClick={() => setSlide(i)} className="grid h-11 place-items-center px-1">
+                    <span className={`h-1.5 rounded-full transition-all ${i === index ? 'w-8 bg-decal' : 'w-1.5 bg-[#fff]/40'}`} />
                   </button>
                 ))}
               </div>

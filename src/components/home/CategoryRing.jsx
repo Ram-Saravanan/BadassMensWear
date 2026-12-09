@@ -4,21 +4,7 @@ import AccentLast from '../ui/AccentLast'
 import CircularCarousel from '../ui/CircularCarousel'
 import Doodle from '../ui/Doodle'
 import { useAdminStore } from '../../store/useAdminStore'
-
-const CATEGORIES = [
-  ['Solid', 'solid', 'solid'],
-  ['Printed', 'printed', 'printed'],
-  ['Stripes', 'stripes', 'stripes'],
-  ['Linen', 'linen', 'linen'],
-  ['Check shirts', 'check', 'check'],
-  ['T-shirts', 'tshirts', 't-shirts'],
-  ['Jackets', 'jackets', 'jackets'],
-  ['Formal', 'formal', 'formal'],
-  ['Denim', 'denim', 'denim'],
-  ['Shoes', 'shoes', 'shoes'],
-  ['Accessories', 'accessories', 'accessories'],
-  ['Perfumes', 'perfume', 'perfume'],
-]
+import { DEFAULT_CATEGORIES } from '../../store/heroDefaults'
 
 // Category photos on a turning 3D ring. Clicking a card opens that collection.
 export default function CategoryRing() {
@@ -27,10 +13,11 @@ export default function CategoryRing() {
   const navigate = useNavigate()
 
   // Memoised: the carousel replays its swap animation whenever it gets a new list.
-  const items = useMemo(() => CATEGORIES.map(([name, photo, tag]) => {
+  const categories = cms?.categories?.length ? cms.categories : DEFAULT_CATEGORIES
+  const items = useMemo(() => categories.map(({ name, image, tag }) => {
     const count = products.filter(p => p.tags?.includes(tag)).length
-    return { src: `/images/photos/tiles/${photo}.jpg`, title: name, subtitle: `${count} ${count === 1 ? 'style' : 'styles'}`, tag }
-  }), [products])
+    return { src: image, title: name, subtitle: `${count} ${count === 1 ? 'style' : 'styles'}`, tag }
+  }), [products, categories])
 
   // The "Drag" pill trails the mouse. Moved through a ref, so the ring is not re-rendered on every move.
   const pill = useRef(null)

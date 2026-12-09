@@ -444,6 +444,38 @@ const FallingText = ({
       if (touched) wake();
     };
 
+    // A ball shot across the page (SlingAction) shoves the tiles it touches along its path, like a fast cursor.
+    const onBall = event => {
+      const { x, y, vx, vy, r } = event.detail;
+      const box = container.getBoundingClientRect();
+      const p = { x: x - box.left - container.clientLeft, y: y - box.top - container.clientTop };
+      const over = p.x > -r && p.y > -r && p.x < container.clientWidth + r && p.y < container.clientHeight + r;
+      if (!over || !visible) return;
+      if (phase === 'idle' && settingsRef.current.trigger === 'hover') fall();
+      if (phase !== 'falling') return;
+      const speed = Math.hypot(vx, vy);
+      if (speed < 0.2) return;
+      const now = performance.now();
+      let touched = false;
+      for (const piece of pieces) {
+        if (!piece.released) continue;
+        const { body } = piece;
+        const reach = Math.max(piece.w, piece.h) / 2 + r;
+        const distance = Math.hypot(body.position.x - p.x, body.position.y - p.y);
+        if (distance > reach || now - (piece.pushed || 0) < 40) continue;
+        piece.pushed = now;
+        const kick = Math.min(26, speed * 14 * (1 - (distance / reach) ** 2) + 3);
+        Matter.Sleeping.set(body, false);
+        Matter.Body.setVelocity(body, {
+          x: body.velocity.x + (vx / speed) * kick,
+          y: body.velocity.y + (vy / speed) * kick - kick * 0.4
+        });
+        Matter.Body.setAngularVelocity(body, body.angularVelocity + (Math.random() - 0.5) * 0.2);
+        touched = true;
+      }
+      if (touched) wake();
+    };
+
     const onUp = event => {
       if (!drag || event.pointerId !== drag.id) return;
       if (engine) Matter.Composite.remove(engine.world, drag.constraint);
@@ -486,6 +518,7 @@ const FallingText = ({
     container.addEventListener('pointermove', onMove);
     container.addEventListener('pointerup', onUp);
     container.addEventListener('pointercancel', onUp);
+    window.addEventListener('sling-ball', onBall);
 
     let cancelled = false;
     if (trigger === 'auto') {
@@ -506,6 +539,7 @@ const FallingText = ({
       container.removeEventListener('pointermove', onMove);
       container.removeEventListener('pointerup', onUp);
       container.removeEventListener('pointercancel', onUp);
+      window.removeEventListener('sling-ball', onBall);
       phase = 'idle';
       reset(false);
     };

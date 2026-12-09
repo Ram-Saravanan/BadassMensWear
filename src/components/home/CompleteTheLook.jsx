@@ -8,7 +8,8 @@ import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import useCartStore from '../../store/useCartStore'
-import { LOOKS, PRODUCTS } from '../../mock/products'
+import { LOOKS as DEFAULT_LOOKS } from '../../mock/products'
+import { useAdminStore } from '../../store/useAdminStore'
 import { formatPrice } from '../../utils'
 
 const defaultSize = sizes => ['L', '42'].find(s => sizes.includes(s)) || sizes[0]
@@ -30,14 +31,16 @@ const Sheet = forwardRef(function Sheet({ children }, ref) {
   return <div ref={ref} className="h-full">{children}</div>
 })
 
-const itemsOf = look => look.slugs.map(slug => PRODUCTS.find(p => p.slug === slug))
+// Looks and their products come from Admin > Storefront > Steal the look.
+const itemsOf = look => look.slugs.map(slug => useAdminStore.getState().products.find(p => p.slug === slug)).filter(Boolean)
+const allLooks = () => useAdminStore.getState().storefrontCMS?.looks?.length ? useAdminStore.getState().storefrontCMS.looks : DEFAULT_LOOKS
 
 // Left-hand page: the four pieces as a photo spread.
 function Photos({ look }) {
   return (
-    <div className="paper paper-left grid h-full grid-cols-2 grid-rows-2 gap-4 p-5 md:p-8">
+    <div className="paper paper-left grid h-full grid-cols-2 grid-rows-2 gap-3 p-4 md:gap-4 md:p-8">
       {itemsOf(look).map(p => (
-        <Link key={p.id} to={`/products/${p.slug}`} draggable={false} className="book-photo relative min-h-[180px]">
+        <Link key={p.id} to={`/products/${p.slug}`} draggable={false} className="book-photo relative min-h-[150px] md:min-h-[180px]">
           <img src={p.images[0]} alt={p.name} fetchPriority="low" decoding="async" draggable={false} className="absolute inset-2 h-[calc(100%-16px)] w-[calc(100%-16px)] object-cover object-top" />
         </Link>
       ))}
@@ -58,10 +61,10 @@ function Details({ look, number, sizes, setSizes }) {
   }
 
   return (
-    <div className="paper paper-right flex h-full flex-col p-6 md:p-10">
+    <div className="paper paper-right flex h-full flex-col p-5 md:p-10">
       <div className="flex items-start justify-between gap-4">
-        <p className="font-accent text-[44px] italic leading-none text-[#1c1c1c]">{look.name}</p>
-        <p className="font-accent text-[30px] italic leading-none text-[#1c1c1c]">{number}/{LOOKS.length}</p>
+        <p className="font-accent text-[36px] italic leading-none text-[#1c1c1c] md:text-[44px]">{look.name}</p>
+        <p className="font-accent text-[30px] italic leading-none text-[#1c1c1c]">{number}/{allLooks().length}</p>
       </div>
       <p className="mt-3 max-w-[52ch] text-[15px] leading-7 text-[#4a4a4a]">{look.text}</p>
       <ul className="mt-3 flex-1 divide-y divide-dashed divide-[#8a8a8a]/50">
@@ -90,6 +93,9 @@ function Details({ look, number, sizes, setSizes }) {
 const WIDE = '(min-width: 1220px)'
 
 export default function CompleteTheLook() {
+  const cms = useAdminStore(s => s.storefrontCMS)
+  useAdminStore(s => s.products) // re-render when products change
+  const LOOKS = (cms?.looks?.length ? cms.looks : DEFAULT_LOOKS).filter(l => itemsOf(l).length)
   const [look, setLook] = useState(0)
   const [sizes, setSizes] = useState({}) // product id -> chosen size
   const [wide, setWide] = useState(() => window.matchMedia(WIDE).matches)
@@ -161,9 +167,18 @@ export default function CompleteTheLook() {
     setStuck(wide && look === LOOKS.length - 1 && e.clientX > box.left + box.width / 2 ? { x: box.left, y: box.top } : null)
   }
 
-  const turn = by => setLook(look + by)
+  // Below the wide layout the book is a swipe strip: a page per screen on phones, a two-page spread per look on tablets.
+  const strip = useRef(null)
+  const [edge, setEdge] = useState({ start: true, end: false })
+  const onStrip = () => {
+    const el = strip.current
+    setEdge({ start: el.scrollLeft < 4, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 })
+  }
+  const turn = by => strip.current?.scrollBy({ left: by * strip.current.clientWidth, behavior: 'smooth' })
   const details = (l, i) => <Details look={l} number={i + 1} sizes={sizes} setSizes={setSizes} />
   const ARROW = 'grid h-11 w-11 place-items-center rounded-full bg-white text-xl text-[#171717] disabled:opacity-30'
+
+  if (!LOOKS.length) return null
 
   return (
     <section className="overflow-x-clip px-4 pb-10 md:px-8">
@@ -173,7 +188,7 @@ export default function CompleteTheLook() {
       <div className="mx-auto w-full max-w-[1156px]">
         <div className={`flex flex-wrap items-center justify-between gap-4 ${scrolled ? 'mb-3' : 'mb-6'}`}>
           <div className="flex flex-1 flex-wrap items-center gap-x-6 gap-y-2">
-          <h2 className="text-[24px] font-semibold tracking-tight text-[#111] md:text-[32px]"><AccentLast text="Steal the look" /></h2>
+          <h2 className="text-[24px] font-semibold tracking-tight text-[#111] md:text-[32px]"><AccentLast text={cms?.sectionLabels?.lookTitle || 'Steal the look'} /></h2>
           </div>
           {wide ? (
             <p className={`-mb-4 flex items-start gap-1 self-end pr-8 font-accent text-[30px] italic text-[#777] transition-opacity duration-700 ${still || hint ? 'opacity-100' : 'opacity-0'}`}>
@@ -182,10 +197,10 @@ export default function CompleteTheLook() {
               <Doodle key={String(hint)} viewBox="0 0 60 50" line="M8 6C30 4 46 16 48 42" head="M38 32L48 44L57 31" strokeWidth={3} className="mt-3 h-9 w-auto" />
             </p>
           ) : (
-            // Small screens have no page to drag, so they keep the buttons.
+            // Small screens swipe the strip; the buttons do the same.
             <div className="flex gap-2">
-              <button type="button" aria-label="Previous page" onClick={() => turn(-1)} disabled={look === 0} className={ARROW}>‹</button>
-              <button type="button" aria-label="Next page" onClick={() => turn(1)} disabled={look === LOOKS.length - 1} className={ARROW}>›</button>
+              <button type="button" aria-label="Previous page" onClick={() => turn(-1)} disabled={edge.start} className={ARROW}>‹</button>
+              <button type="button" aria-label="Next page" onClick={() => turn(1)} disabled={edge.end} className={ARROW}>›</button>
             </div>
           )}
         </div>
@@ -233,9 +248,13 @@ export default function CompleteTheLook() {
               ])}
             </HTMLFlipBook>
           ) : (
-            <div className="grid md:grid-cols-2">
-              <Photos look={LOOKS[look]} />
-              {details(LOOKS[look], look)}
+            <div ref={strip} onScroll={onStrip} className="hide-scrollbar flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain">
+              {LOOKS.map((l, i) => (
+                <div key={l.name} className="contents md:grid md:w-full md:shrink-0 md:snap-start md:grid-cols-2">
+                  <div className="w-full shrink-0 snap-start md:w-auto"><Photos look={l} /></div>
+                  <div className="w-full shrink-0 snap-start md:w-auto">{details(l, i)}</div>
+                </div>
+              ))}
             </div>
           )}
         </motion.div>

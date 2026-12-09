@@ -224,7 +224,7 @@ function DashboardHome({ user, orders }) {
             <p className="text-[11px] text-white/40">5,000 pts for Platinum</p>
           </div>
           <div className="h-1.5 bg-white/10 w-full rounded-full">
-            <div className="h-full bg-white rounded-full transition-all" style={{ width: `${Math.min(((user.points || 0) / 5000) * 100, 100)}%` }} />
+            <div className="h-full bg-[#fff] rounded-full transition-all" style={{ width: `${Math.min(((user.points || 0) / 5000) * 100, 100)}%` }} />
           </div>
         </div>
         <p className="text-[13px] text-white/50">

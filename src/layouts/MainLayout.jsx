@@ -7,10 +7,12 @@ import CartDrawer from '../components/cart/CartDrawer'
 import SearchOverlay from '../components/search/SearchOverlay'
 import MobileNav from '../components/layout/MobileNav'
 import ClickSpark from '../components/ui/ClickSpark'
+import { useAdminStore } from '../store/useAdminStore'
 
 export default function MainLayout() {
   const { pathname } = useLocation()
   const lenis = useLenis()
+  const accent = useAdminStore(s => s.storefrontCMS?.accent)
 
   // Scroll to top on route change, before the new page is painted (otherwise the footer flashes)
   useLayoutEffect(() => {
@@ -36,7 +38,7 @@ export default function MainLayout() {
   }, [])
 
   return (
-    <ClickSpark className="storefront min-h-screen flex flex-col bg-[var(--ring-fade)]" style={{ height: 'auto' }} sparkColor="#9CA3AF" sparkSize={10} sparkRadius={22}>
+    <ClickSpark className="storefront min-h-screen flex flex-col bg-[var(--ring-fade)]" style={{ height: 'auto', '--accent': accent }} sparkColor="#9CA3AF" sparkSize={10} sparkRadius={22}>
       <div className="bg-ambient" aria-hidden="true" />
       <Navbar />
       {/* At least a screen tall, so the footer cannot jump into view while a page is still loading. */}

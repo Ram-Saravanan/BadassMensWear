@@ -21,7 +21,7 @@ export default function ReceiptPrinter({ items, totals }) {
           initial={still ? false : { y: '-100%' }}
           animate={{ y: 0 }}
           transition={{ duration: 2.4, ease: 'linear' }}
-          className="bg-[#FFFDF8] px-5 pb-6 pt-8 font-mono text-[11px] uppercase text-[#111] shadow-md"
+          className="bg-[#FFFDF8] px-5 pb-6 pt-8 font-mono text-[11px] uppercase text-[#101010] shadow-md"
         >
           <p className="text-center text-[15px] font-bold">Badass Menswear</p>
           <p className="mt-1 text-center">Estimate · Not paid</p>

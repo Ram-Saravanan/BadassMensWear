@@ -26,12 +26,8 @@ const AdminOverview     = lazy(() => import('./components/admin/AdminOverview'))
 const AdminProducts     = lazy(() => import('./components/admin/AdminProducts'))
 const AdminOrders       = lazy(() => import('./components/admin/AdminOrders'))
 const AdminCustomers    = lazy(() => import('./components/admin/AdminCustomers'))
-const AdminAnalytics    = lazy(() => import('./components/admin/AdminAnalytics'))
-const AdminMarketing    = lazy(() => import('./components/admin/AdminMarketing'))
 const AdminStorefront   = lazy(() => import('./components/admin/AdminStorefront'))
-const AdminInventory    = lazy(() => import('./components/admin/AdminInventory'))
 const AdminSupport      = lazy(() => import('./components/admin/AdminSupport'))
-const AdminFinancials   = lazy(() => import('./components/admin/AdminFinancials'))
 const AdminSettings     = lazy(() => import('./components/admin/AdminSettings'))
 const LoginPage         = lazy(() => import('./pages/Auth').then(m => ({ default: m.LoginPage })))
 const SignupPage        = lazy(() => import('./pages/Auth').then(m => ({ default: m.SignupPage })))
@@ -100,12 +96,8 @@ function AnimatedRoutes() {
             <Route path="products" element={<Suspense fallback={<PageLoader />}><AdminProducts /></Suspense>} />
             <Route path="orders" element={<Suspense fallback={<PageLoader />}><AdminOrders /></Suspense>} />
             <Route path="customers" element={<Suspense fallback={<PageLoader />}><AdminCustomers /></Suspense>} />
-            <Route path="analytics" element={<Suspense fallback={<PageLoader />}><AdminAnalytics /></Suspense>} />
-            <Route path="marketing" element={<Suspense fallback={<PageLoader />}><AdminMarketing /></Suspense>} />
             <Route path="storefront" element={<Suspense fallback={<PageLoader />}><AdminStorefront /></Suspense>} />
-            <Route path="inventory" element={<Suspense fallback={<PageLoader />}><AdminInventory /></Suspense>} />
             <Route path="support" element={<Suspense fallback={<PageLoader />}><AdminSupport /></Suspense>} />
-            <Route path="financials" element={<Suspense fallback={<PageLoader />}><AdminFinancials /></Suspense>} />
             <Route path="settings" element={<Suspense fallback={<PageLoader />}><AdminSettings /></Suspense>} />
           </Route>
         </Route>

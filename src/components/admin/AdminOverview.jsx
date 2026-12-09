@@ -49,8 +49,7 @@ export default function AdminOverview() {
   return (
     <div className="space-y-8">
       {/* Stats Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <StatCard icon="payments" label="Total Revenue" value={`₹${(stats.revenue).toLocaleString()}`} change={12.4} color="bg-emerald-500" iconColor="text-emerald-500" />
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <StatCard icon="receipt_long" label="Total Orders" value={stats.orders.toLocaleString()} change={8.1} color="bg-blue-500" iconColor="text-blue-500" />
         <StatCard icon="group" label="Customers" value={stats.customers.toLocaleString()} change={5.3} color="bg-violet-500" iconColor="text-violet-500" />
         <StatCard icon="percent" label="Conversion" value={`${stats.conversion}%`} change={-0.8} color="bg-amber-500" iconColor="text-amber-500" />

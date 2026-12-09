@@ -283,7 +283,15 @@ export default function SlingAction({ label, onSend, goalRef, onLand, cue = fals
     const gy = g.goal.y - window.scrollY
     if (gy < 90 || gy > window.innerHeight - 90) window.scrollTo({ top: g.goal.y - window.innerHeight * 0.55, behavior: reduce ? 'auto' : 'smooth' })
 
-    const place = p => { fx.set(p.x - g.home.x); fy.set(p.y - g.home.y) }
+    // Each frame the ball also tells the page where it is (client px, velocity in px/ms) so FallingText can knock its tiles about.
+    let prev = null
+    const place = p => {
+      fx.set(p.x - g.home.x); fy.set(p.y - g.home.y)
+      const now = performance.now()
+      const dt = prev ? now - prev.t : 0
+      if (dt > 0) window.dispatchEvent(new CustomEvent('sling-ball', { detail: { x: p.x - window.scrollX, y: p.y - window.scrollY, vx: (p.x - prev.x) / dt, vy: (p.y - prev.y) / dt, r: SIZE / 2 } }))
+      prev = { x: p.x, y: p.y, t: now }
+    }
     const rest = () => { flyRef.current = false; fx.set(0); fy.set(0); setFlying(false) }
 
     animate(0, BAND + shot.t, {
@@ -386,7 +394,7 @@ export default function SlingAction({ label, onSend, goalRef, onLand, cue = fals
           type="button"
           onClick={() => { if (onSend?.() !== false) setBlocked(false) }}
           style={{ left: geo.goal.x, top: geo.goal.y + 100, transform: 'translateX(-50%)' }}
-          className="absolute z-[215] whitespace-nowrap rounded-full bg-white px-5 py-2.5 text-[15px] font-bold text-[#111] shadow-[0_8px_30px_rgba(0,0,0,0.4)] ring-2 ring-black/10"
+          className="absolute z-[215] whitespace-nowrap rounded-full bg-[#fff] px-5 py-2.5 text-[15px] font-bold text-[#101010] shadow-[0_8px_30px_rgba(0,0,0,0.4)] ring-2 ring-black/10"
         >
           Your browser blocked the tab. Click to open ↗
         </button>,
@@ -413,7 +421,7 @@ export default function SlingAction({ label, onSend, goalRef, onLand, cue = fals
               <span
                 aria-hidden="true"
                 style={{ left: Math.min(Math.max(geo.home.x, 170), document.documentElement.scrollWidth - 170), top: geo.home.y + (lit ? 76 : 64), transform: 'translateX(-50%)' }}
-                className="pointer-events-none absolute z-[205] inline-flex items-center gap-3 whitespace-nowrap rounded-full bg-white px-5 py-2.5 text-[15px] font-bold text-[#111] shadow-[0_8px_30px_rgba(0,0,0,0.4)] ring-2 ring-black/10"
+                className="pointer-events-none absolute z-[205] inline-flex items-center gap-3 whitespace-nowrap rounded-full bg-[#fff] px-5 py-2.5 text-[15px] font-bold text-[#101010] shadow-[0_8px_30px_rgba(0,0,0,0.4)] ring-2 ring-black/10"
               >
                 {note || ['Pull back', 'Aim', 'Let go'].map((t, i) => (
                   <span key={t} className="inline-flex items-center gap-1.5">

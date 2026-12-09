@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ReactLenis } from 'lenis/react'
 import { LENIS_OPTIONS } from '../constants/lenis'
 import { Link, Outlet, useLocation } from 'react-router-dom'
@@ -13,19 +13,30 @@ import '../styles/admin.css'
 
 
 export default function AdminPage() {
-  const [sidebarOpen, setSidebarOpen] = useState(window.innerWidth > 768)
+  // Below md the sidebar is an off-canvas drawer (closed by default); from md up it collapses to icons.
+  const [mobile, setMobile] = useState(() => window.matchMedia('(max-width: 767px)').matches)
+  const [sidebarOpen, setSidebarOpen] = useState(() => window.innerWidth > 767)
   const { products, orders } = useAdminStore()
-  
+
   const location = useLocation()
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)')
+    const on = () => { setMobile(mq.matches); setSidebarOpen(!mq.matches) }
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
+  useEffect(() => { if (mobile) setSidebarOpen(false) }, [location.pathname, mobile])
   const activeSection = location.pathname.split('/').pop() || 'overview'
   const active = ADMIN_SIDEBAR_ITEMS.find(s => s.id === activeSection) || ADMIN_SIDEBAR_ITEMS[0]
 
   return (
-    <div className="admin storefront h-screen bg-[#F5F5F5] flex overflow-hidden">
+    <div className="admin storefront h-dvh bg-[#F5F5F5] flex overflow-hidden">
+      {mobile && sidebarOpen && <div className="fixed inset-0 z-30 bg-black/40" onClick={() => setSidebarOpen(false)} aria-hidden="true" />}
       {/* Sidebar */}
       <motion.aside
-        animate={{ width: sidebarOpen ? 240 : 80 }}
-        className="bg-white text-primary border border-outline-variant m-4 rounded-[28px] flex flex-col h-[calc(100vh-2rem)] overflow-hidden flex-shrink-0 z-20"
+        initial={false}
+        animate={mobile ? { width: 260, x: sidebarOpen ? 0 : -290 } : { width: sidebarOpen ? 240 : 80, x: 0 }}
+        className={`bg-white text-primary border border-outline-variant rounded-[28px] flex flex-col overflow-hidden flex-shrink-0 ${mobile ? 'fixed left-2 top-2 z-40 h-[calc(100dvh-1rem)]' : 'm-4 z-20 h-[calc(100dvh-2rem)]'}`}
       >
         {/* Logo */}
         <div className={`flex items-center gap-2 py-6 border-b border-outline-variant ${sidebarOpen ? 'px-5' : 'flex-col px-2'}`}>
@@ -90,26 +101,30 @@ export default function AdminPage() {
       </motion.aside>
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col h-screen overflow-hidden min-w-0">
+      <div className="flex-1 flex flex-col h-dvh overflow-hidden min-w-0">
         {/* Topbar */}
-        <header className="liquid-glass bg-white/80 backdrop-blur-md shadow-sm mx-4 mt-4 mb-2 rounded-[22px] px-7 py-3 flex items-center justify-between sticky top-0 z-10 border border-white/40">
-          <div>
+        <header className="liquid-glass bg-white/80 backdrop-blur-md shadow-sm mx-2 mt-2 md:mx-4 md:mt-4 mb-2 rounded-[22px] px-4 md:px-7 py-3 flex items-center justify-between sticky top-0 z-10 border border-white/40">
+          <div className="flex items-center gap-3 min-w-0">
+            {mobile && (
+              <button onClick={() => setSidebarOpen(true)} aria-label="Open menu" className="material-symbols-outlined flex-shrink-0 text-primary">menu</button>
+            )}
+            <div className="min-w-0">
             <h1 className="text-xl font-semibold tracking-tight text-primary">{active.label}</h1>
             <p className="text-xs text-on-surface-variant mt-0.5">
               {activeSection === 'products' && `${products.length} total products`}
               {activeSection === 'orders' && `${orders.length} total orders`}
               {activeSection === 'overview' && 'Welcome back, Admin'}
-              {activeSection === 'analytics' && 'Performance insights'}
               {activeSection === 'customers' && 'Customer management'}
               {activeSection === 'settings' && 'Store configuration'}
             </p>
+            </div>
           </div>
           <ThemeToggle />
         </header>
 
         {/* Content */}
         <main className="flex-1 flex flex-col min-h-0">
-        <ReactLenis className="flex-1 px-4 pb-4 overflow-y-auto" options={LENIS_OPTIONS}>
+        <ReactLenis className="flex-1 px-2 md:px-4 pb-4 overflow-y-auto" options={LENIS_OPTIONS}>
           <AnimatePresence mode="wait">
             <motion.div
               key={activeSection}

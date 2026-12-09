@@ -25,6 +25,7 @@ export default function AdminProducts() {
   const [search, setSearch] = useState('')
   const [catFilter, setCatFilter] = useState('all')
   const [sortBy, setSortBy] = useState('name')
+  const [lowOnly, setLowOnly] = useState(false)
   const [editingProduct, setEditingProduct] = useState(null)
   
   // Pagination & Bulk Selection
@@ -36,6 +37,7 @@ export default function AdminProducts() {
   const filtered = useMemo(() => {
     let list = products.filter(p =>
       (catFilter === 'all' || p.category === catFilter) &&
+      (!lowOnly || (p.inventoryCount || 0) < 10) &&
       (p.name.toLowerCase().includes(search.toLowerCase()) || (p.sku && p.sku.toLowerCase().includes(search.toLowerCase())))
     )
     if (sortBy === 'price-asc') list = [...list].sort((a, b) => a.price - b.price)
@@ -43,7 +45,7 @@ export default function AdminProducts() {
     if (sortBy === 'rating') list = [...list].sort((a, b) => b.rating - a.rating)
     if (sortBy === 'inventory') list = [...list].sort((a, b) => a.inventoryCount - b.inventoryCount)
     return list
-  }, [products, search, catFilter, sortBy])
+  }, [products, search, catFilter, sortBy, lowOnly])
 
   const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE)
   const paginatedProducts = filtered.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE)
@@ -109,6 +111,14 @@ export default function AdminProducts() {
             className="border border-outline-variant/50 bg-white px-3 py-2.5 text-sm focus:outline-none focus:border-primary"
           >
             {cats.map(c => <option key={c} value={c}>{c === 'all' ? 'All Categories' : c.charAt(0).toUpperCase() + c.slice(1)}</option>)}
+          </select>
+          <select
+            value={lowOnly ? 'low' : 'all'}
+            onChange={e => { setLowOnly(e.target.value === 'low'); setCurrentPage(1); }}
+            className="border border-outline-variant/50 bg-white px-3 py-2.5 text-sm focus:outline-none focus:border-primary"
+          >
+            <option value="all">All Stock</option>
+            <option value="low">Low Stock (under 10)</option>
           </select>
           <select
             value={sortBy}

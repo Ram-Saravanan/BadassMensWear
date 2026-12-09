@@ -62,8 +62,8 @@ export default function CartPage() {
               {subtotal >= FREE_SHIPPING_THRESHOLD ? '✓ You qualify for free shipping!' : `${formatPrice(FREE_SHIPPING_THRESHOLD - subtotal)} away from free shipping`}
             </p>
           </div>
-          <div className="h-1.5 w-full bg-[#F5F5F5] rounded-full overflow-hidden">
-            <div className="h-full bg-[#111111] transition-all duration-700 ease-out rounded-full" style={{ width: `${Math.min((subtotal / FREE_SHIPPING_THRESHOLD) * 100, 100)}%` }} />
+          <div className="h-1.5 w-full bg-[#F5F5F5] ship-track rounded-full overflow-hidden">
+            <div className="h-full bg-[#111111] ship-fill transition-all duration-700 ease-out rounded-full" style={{ width: `${Math.min((subtotal / FREE_SHIPPING_THRESHOLD) * 100, 100)}%` }} />
           </div>
         </div>
       </div>

@@ -178,7 +178,7 @@ DELIVERED → any → NOT ALLOWED → raise 400 error
 ```
 {
   "id": "uuid",
-  "full_name": "Alex Chen",
+  "full_name": "Dinesh",
   "email": "...",
   "segment": "VIP",
   "loyalty_points": 4800,

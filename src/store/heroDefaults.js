@@ -34,3 +34,40 @@ export const HERO_ACCENTS = {
 export const HERO_FRAMED = Object.fromEntries(
   ['red-stripe-linen-2', 'green-stripe-oxford-1'].map(n => [`/images/photos/shirts/${n}.jpg`, `/images/photos/shirts/${n}-hero.jpg?v=2`]),
 )
+
+// ── Homepage content the admin edits (Admin > Storefront) ──────────────────
+export const DEFAULT_HERO_SLIDES = [
+  { id: 'main', ...DEFAULT_STOREFRONT, accent: '#D98A84' },
+  ...DEFAULT_HERO_MOODS.map(({ name, ...m }) => ({ ...m, accent: HERO_ACCENTS[m.image] || '' })),
+]
+
+// Homepage sections in the order they appear
+export const DEFAULT_SECTIONS = [
+  { id: 'hero', label: 'Hero banner', visible: true },
+  { id: 'categories', label: 'Shop by category', visible: true },
+  { id: 'bestSellers', label: 'Best sellers', visible: true },
+  { id: 'look', label: 'Steal the look', visible: true },
+  { id: 'flashSale', label: 'Sale banner', visible: true },
+  { id: 'newArrivals', label: 'New arrivals', visible: true },
+  { id: 'store', label: 'Visit our store', visible: true },
+]
+
+export const DEFAULT_CATEGORIES = [
+  ['Solid', 'solid', 'solid'], ['Printed', 'printed', 'printed'], ['Stripes', 'stripes', 'stripes'],
+  ['Linen', 'linen', 'linen'], ['Check shirts', 'check', 'check'], ['T-shirts', 'tshirts', 't-shirts'],
+  ['Jackets', 'jackets', 'jackets'], ['Formal', 'formal', 'formal'], ['Denim', 'denim', 'denim'],
+  ['Shoes', 'shoes', 'shoes'], ['Accessories', 'accessories', 'accessories'], ['Perfumes', 'perfume', 'perfume'],
+].map(([name, photo, tag]) => ({ id: tag, name, tag, image: `/images/photos/tiles/${photo}.jpg` }))
+
+export const DEFAULT_STORE = {
+  title: 'Try it on in store',
+  text: 'Feel the fabric, check the fit and walk out wearing it. Find us in Chennai.',
+  buttonText: 'Get directions',
+  mapQuery: '13.0315246,80.1914503',
+  image: '/images/store-dark.jpg?v=3',
+  perks: [
+    { title: 'Fast delivery', copy: 'Ask us about delivery to your pincode.' },
+    { title: 'Easy returns', copy: 'Return unused items within 3 days.' },
+    { title: 'Cash on delivery', copy: 'Pay when your order reaches you.' },
+  ],
+}

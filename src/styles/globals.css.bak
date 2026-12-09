@@ -1,0 +1,474 @@
+/* Typeface files are preconnected and loaded once from index.html. */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-body-family: 'Inter', Arial, sans-serif;
+  --font-heading-family: 'Inter', Arial, sans-serif;
+  --font-body-weight: 400;
+  --font-medium-weight: 500;
+  --font-semibold-weight: 600;
+  --font-heading-weight: 700;
+}
+
+/* ── Base ─────────────────────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  body {
+    @apply bg-background text-on-background antialiased;
+    font-family: var(--font-body-family);
+    font-weight: var(--font-body-weight);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: var(--font-body-family);
+  }
+}
+
+/* Keep semantic headings bold even when a component supplies a size utility. */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading-family);
+  font-weight: var(--font-heading-weight);
+}
+
+/* ── Material Symbols ────────────────────────────────────────────── */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  font-size: 24px;
+  line-height: 1;
+  display: inline-block;
+  vertical-align: middle;
+  user-select: none;
+}
+.material-symbols-outlined.fill-1 {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+.icon-sm { font-size: 16px !important; }
+.icon-md { font-size: 24px !important; }
+.icon-lg { font-size: 32px !important; }
+.icon-xl { font-size: 48px !important; }
+
+/* ── Scrollbar ──────────────────────────────────────────────────── */
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.custom-scrollbar::-webkit-scrollbar { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: #F5F5F5; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #CCCCCC; border-radius: 2px; }
+
+/* ── Component Utilities ────────────────────────────────────────── */
+@layer components {
+  /* Glass panel — warm light version */
+  .glass-panel {
+    @apply bg-white/80 backdrop-blur-xl border border-white/60 shadow-luxury rounded-lg;
+  }
+  
+  .glass-panel-heavy {
+    @apply bg-white/92 backdrop-blur-2xl border border-white/70 shadow-card rounded-lg;
+  }
+  
+  /* Deep aura shadow */
+  .deep-aura {
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.06), 0 10px 15px -5px rgba(0, 0, 0, 0.03);
+  }
+  
+  .hover-aura:hover {
+    box-shadow: 0 16px 48px -8px rgba(0, 0, 0, 0.10), 0 8px 20px -6px rgba(0, 0, 0, 0.05);
+  }
+
+  /* ── Primary Pill Button (reference: black bg, white text, pill shape) */
+  .btn-primary {
+    @apply relative overflow-hidden inline-flex items-center justify-center 
+           bg-[#111111] text-white text-[12px] font-semibold tracking-wide
+           px-6 py-3 rounded-full transition-all duration-300 ease-out
+           hover:opacity-90 active:scale-[0.97];
+  }
+
+  /* ── Secondary Pill Button (white bg, black border/text, pill shape) */
+  .btn-secondary {
+    @apply relative overflow-hidden inline-flex items-center justify-center
+           bg-white text-[#111111] border border-[#111111] text-[12px] font-semibold tracking-wide
+           px-6 py-3 rounded-full transition-all duration-300 ease-out
+           hover:bg-[#111111] hover:text-white active:scale-[0.97];
+  }
+
+  /* ── Small pill button */
+  .btn-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #111111;
+    color: #ffffff;
+    font-family: var(--font-body-family);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 10px 20px;
+    border-radius: 9999px;
+    transition: all 200ms;
+    cursor: pointer;
+  }
+  .btn-pill:hover {
+    opacity: 0.88;
+  }
+  .btn-pill:active {
+    transform: scale(0.97);
+  }
+
+  /* ── Ghost input — rounded pill */
+  .input-ghost {
+    @apply w-full bg-white border border-[#EAEAEA] rounded-full
+           focus:border-[#111111] focus:ring-0
+           transition-all px-4 py-3 outline-none text-[14px] text-[#111111];
+    font-family: var(--font-body-family);
+    font-weight: 400;
+  }
+  .input-ghost::placeholder {
+    color: #999999;
+    font-weight: 400;
+  }
+
+  /* ── Section label */
+  .section-label {
+    display: block;
+    font-family: var(--font-body-family);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #666666;
+    margin-bottom: 8px;
+  }
+
+  /* ── Pill category tab (filter buttons) */
+  .pill-tab {
+    @apply inline-flex items-center justify-center px-5 py-2 rounded-full
+           text-[12px] font-semibold transition-all duration-200 cursor-pointer border;
+  }
+  .pill-tab.active {
+    @apply bg-[#111111] text-white border-[#111111];
+  }
+  .pill-tab.inactive {
+    @apply bg-white text-[#666666] border-[#EAEAEA] hover:border-[#111111] hover:text-[#111111];
+  }
+
+  /* ── Category label chip (inside image) */
+  .category-chip {
+    @apply inline-block text-[10px] font-semibold uppercase tracking-widest
+           bg-white/90 backdrop-blur-sm text-[#111111]
+           px-2 py-1 rounded-full;
+  }
+
+  /* ── Product card rounded container */
+  .product-card-img {
+    @apply relative overflow-hidden bg-[#F0EDE8] rounded-lg;
+    border-radius: 24px;
+  }
+}
+
+
+/* ── Animations ─────────────────────────────────────────────────── */
+.hero-zoom {
+  animation: kenburns 20s ease infinite alternate;
+}
+
+@keyframes kenburns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.06); }
+}
+
+/* ── Skeleton loader ────────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, #EEEEEE 25%, #E8E8E8 50%, #EEEEEE 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ── Cart drawer overlay ─────────────────────────────────────────── */
+.drawer-overlay {
+  @apply fixed inset-0 bg-black/20 z-40 backdrop-blur-sm;
+}
+
+.drawer {
+  @apply fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 
+         flex flex-col shadow-hover;
+  border-radius: 24px 0 0 24px;
+}
+
+/* ── Page transitions ────────────────────────────────────────────── */
+.page-enter {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* ── Search overlay ──────────────────────────────────────────────── */
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  z-index: 50;
+}
+
+/* ── Mobile bottom nav ───────────────────────────────────────────── */
+.mobile-nav {
+  @apply fixed bottom-4 left-4 right-4 bg-white border border-[#EAEAEA]
+         flex items-center justify-between px-5 py-2.5 z-40 md:hidden;
+  border-radius: 9999px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.10);
+}
+
+/* ── Toast ───────────────────────────────────────────────────────── */
+.toast {
+  background-color: #111111;
+  color: #fff;
+  font-family: var(--font-body-family);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 12px 20px;
+  border-radius: 9999px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+}
+
+/* ── Page Transitions ───────────────────────────────────────────── */
+.page-transition-enter {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.page-transition-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.3s cubic-bezier(0.4,0,0.2,1), transform 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.page-transition-exit {
+  opacity: 1;
+}
+.page-transition-exit-active {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+/* ── Font editorial — keep for hero text */
+.font-editorial {
+  font-family: var(--font-body-family);
+  font-weight: 600;
+}
+
+/* ── Funky Badges ───────────────────────────────────────────────── */
+.badge-quiet {
+  display: inline-block;
+  font-family: var(--font-body-family);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  background: #111111;
+  color: #ffffff;
+  border-radius: 9999px;
+}
+.badge-quiet.sale {
+  background: #D4D4D4;
+  color: #101114;
+}
+
+/* ── Hover Image Crossfade ──────────────────────────────────────── */
+.img-crossfade-hover .img-hover {
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+.img-crossfade-hover:hover .img-hover {
+  opacity: 1;
+}
+.img-crossfade-hover .img-primary {
+  transition: opacity 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+.img-crossfade-hover:hover .img-primary {
+  opacity: 0;
+}
+
+/* ── Marquee text ───────────────────────────────────────────────── */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 25s linear infinite;
+  display: flex;
+  white-space: nowrap;
+  width: max-content;
+}
+
+/* ── Editorial text reveal ──────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fadeUp 0.6s cubic-bezier(0.4,0,0.2,1) forwards;
+}
+.animate-fade-up-delay-1 { animation-delay: 0.1s; opacity: 0; }
+.animate-fade-up-delay-2 { animation-delay: 0.2s; opacity: 0; }
+.animate-fade-up-delay-3 { animation-delay: 0.35s; opacity: 0; }
+
+/* ── Gradient mask ──────────────────────────────────────────────── */
+.gradient-mask-edges {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+/* ── Promo card hover ────────────────────────────────────────────── */
+.promo-card {
+  @apply relative overflow-hidden transition-all duration-300;
+  border-radius: 24px;
+}
+.promo-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.10);
+}
+
+/* Liquid-glass rim: hairline glints on opposite corners and a soft inner shade read as thick clear glass. */
+.liquid-glass {
+  box-shadow:
+    inset 1px 1px 1px -0.5px rgba(255, 255, 255, 0.95),
+    inset -1px -1px 1px -0.5px rgba(255, 255, 255, 0.8),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.15),
+    inset 0 0 12px rgba(0, 0, 0, 0.07),
+    inset 0 -8px 12px -8px rgba(0, 0, 0, 0.14),
+    0 0 0 1px rgba(0, 0, 0, 0.05),
+    0 12px 30px rgba(0, 0, 0, 0.14);
+}
+
+/* Tight heading kerning. !important beats the per-heading tracking-* classes. */
+h1, h2, h3, h1 span, h2 span, h3 span {
+  letter-spacing: -0.07em !important;
+}
+
+/* Hero title is large, so it needs less tightening than other headings. */
+h1.hero-title, h1.hero-title span {
+  letter-spacing: -0.03em !important;
+}
+
+/* Also declared here: the running dev server does not reload tailwind.config.js. */
+.font-accent { font-family: 'Instrument Serif', Georgia, serif; }
+.font-poppins { font-family: 'Poppins', var(--font-body-family); }
+
+/* Accent colour, also declared here: the running dev server does not reload tailwind.config.js. */
+.text-decal { color: var(--accent, #D4D4D4); }
+.bg-decal { background-color: var(--accent, #D4D4D4); }
+.hover\:text-decal:hover { color: var(--accent, #D4D4D4); }
+.hover\:border-decal:hover { border-color: var(--accent, #D4D4D4); }
+.focus-visible\:outline-decal:focus-visible { outline-color: var(--accent, #D4D4D4); }
+
+/* Far cards of the category ring fade into the page colour. */
+:root { --ring-fade: #F5F5F5; }
+.dark { --ring-fade: #202123; }
+
+/* Book: leather cover, stacked page edges, ragged, cracked paper. */
+.book-cover {
+  padding: 18px; border-radius: 12px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .2 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(135deg, #5a3a22, #2f1d10 55%, #4a2f1b);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.18), inset 0 0 30px rgba(0,0,0,.5), 0 30px 50px -20px rgba(0,0,0,.55);
+}
+/* Open-book cues, two-page layout only: thick page stacks on both sides and a deep spine. */
+.open-book { position: relative; width: fit-content; margin-inline: auto; }
+.open-book::before {
+  content: ''; position: absolute; inset: 18px 4px; pointer-events: none;
+  --edges: repeating-linear-gradient(90deg, #f4f2ec 0 2px, #a9a59b 2px 3px);
+  background: var(--edges) left / 14px 100% no-repeat, var(--edges) right / 14px 100% no-repeat;
+}
+/* The spine shading is part of each page, so it bends with a turning page instead of lying on top of it. */
+:is(.open-book, .inside) .paper::after { content: ''; position: absolute; top: 0; bottom: 0; width: 70px; pointer-events: none; }
+:is(.open-book, .inside) .paper-left::after { right: 0; background: linear-gradient(270deg, rgba(0,0,0,.4), rgba(0,0,0,.14) 12px, rgba(0,0,0,.05) 40px, transparent); }
+:is(.open-book, .inside) .paper-right::after { left: 0; background: linear-gradient(90deg, rgba(0,0,0,.4), rgba(255,255,255,.35) 7px, rgba(0,0,0,.14) 22px, transparent); }
+/* The closed front cover, lying over the right-hand page until it swings open. */
+.front-cover { position: absolute; top: 0; bottom: 0; left: 50%; width: 50%; z-index: 10; transform-style: preserve-3d; transform-origin: left center; cursor: pointer; }
+.front-cover > * { position: absolute; inset: 0; border-radius: 4px 12px 12px 4px; backface-visibility: hidden; }
+.front-cover .front { box-shadow: inset 18px 0 22px -8px rgba(0,0,0,.65), 0 30px 50px -20px rgba(0,0,0,.55); border-radius: 4px 12px 12px 4px; }
+.front-cover .inside { transform: rotateY(180deg); border: solid #3d2616; border-width: 18px 0 18px 18px; border-radius: 12px 4px 4px 12px; }
+.paper { position: relative; isolation: isolate; }
+/* The sheet is a separate layer, so the torn-edge filter never blurs text or photos. */
+.paper::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 600' preserveAspectRatio='none' fill='none' stroke='%23777777' stroke-opacity='.45'%3E%3Cpath d='M0 74l14 5 7 11 13 2 6 9M21 90l-3 13M400 468l-16 4-5 12-15 3-4 10-11 2M379 484l5 15M118 600l4-15 9-6 2-13M287 0l-5 12 6 9-3 14'/%3E%3C/svg%3E") center / 100% 100%,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .2 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+    #f7f6f3;
+  box-shadow: inset 0 0 40px rgba(0,0,0,.14), 0 0 0 1px rgba(0,0,0,.18), 3px 3px 0 #dedcd7, 6px 6px 0 #c9c7c2;
+  filter: url(#torn-paper);
+}
+.book-photo { background: #ffffff; box-shadow: 0 6px 14px -6px rgba(20,20,20,.6); transform: rotate(-1.2deg); }
+.book-photo:nth-child(even) { transform: rotate(1.4deg); }
+
+
+
+/* One spacing rhythm for the whole home page, in place of each section's own padding. */
+.home-sections > section { padding-bottom: 0; }
+.home-sections > section + section { padding-top: 0; margin-top: clamp(56px, 7vw, 96px); }
+
+/* The React Bits card is 300px wide with 16px corners by default. */
+.pixelated-image-card.store-map { width: 100%; border-radius: 30px; }
+
+
+/* Store banner: dark in both themes; the ground colour matches the picture. */
+.store-banner { background: #131416; color: #F2F2F0; }
+
+
+/* Soften the right edge where the narrower sale photo ends. */
+@media (min-width: 768px) { .sale-art { mask-image: linear-gradient(to right, #000 72%, transparent); } }
+
+/* Brand name only. Azonix has one weight, so the browser thickens it for bold. */
+@font-face { font-family: 'Azonix'; src: url('/fonts/Azonix.otf') format('opentype'); font-display: swap; }
+.font-brand { font-family: 'Azonix', sans-serif; font-weight: 700; }
+
+
+
+
+/* Footer name: photos slide sideways while hovered. */
+.footer-drift { animation: footer-drift 14s linear infinite paused; }
+a:hover .footer-drift, a:focus-visible .footer-drift { animation-play-state: running; }
+@keyframes footer-drift { to { transform: translateX(-1000px); } }
+@media (prefers-reduced-motion: reduce) { .footer-drift { animation: none; } }
+
+/* Rounded size dropdown in the lookbook. Browsers without base-select keep their own list. */
+@supports (appearance: base-select) {
+  .paper select, .paper select::picker(select) { appearance: base-select; }
+  .paper select { min-width: 5rem; justify-content: space-between; align-items: center; padding-inline: 12px; border-radius: 14px; }
+  .paper select::picker(select) { margin-top: 4px; padding: 4px; border: 1px solid rgb(138 138 138 / .4); border-radius: 14px; background: #fff; color: #1c1c1c; box-shadow: 0 12px 24px -10px rgb(0 0 0 / .35); }
+  .paper select option { padding: 6px 10px; border-radius: 10px; }
+  .paper select option:hover, .paper select option:focus-visible { background: #ececec; }
+  .paper select option:checked { background: #1c1c1c; color: #fff; }
+}
+
+/* ── Sale banner falling text ───────────────────────────────────── */
+.sale-falling { justify-content: flex-start; }
+.sale-falling .falling-text__text { width: 100%; padding: 0; text-align: left; }
+.sale-falling .sale-word { display: block; width: fit-content; font-family: var(--font-body-family); font-size: clamp(64px, 7vw, 100px); line-height: 1.1; }
+
+/* ── Best sellers reflective frame ──────────────────────────────── */
+.reflective-product .reflective-card__content { height: auto; padding: 12px; }
+
+/* Store banner art: fade its left edge into the panel colour. */
+.store-art { mask-image: linear-gradient(to right, transparent, #000 30%); }

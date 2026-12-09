@@ -102,3 +102,15 @@
 
 /* The free Google Maps embed has no dark option, so flip its colours; hue-rotate keeps water blue and parks green. */
 .dark .store-map iframe { filter: invert(0.9) hue-rotate(180deg); }
+
+/* Hover and focus states that stayed dark-on-dark: inverted fills, near-black hover tints, black focus borders. */
+.dark .storefront :is(button, a, span).hover\:bg-primary:hover,
+.dark .storefront :is(button, a, span).hover\:bg-\[\#111\]:hover { background-color: #EDEDEC; color: #111111; }
+.dark .storefront .hover\:border-primary:hover,
+.dark .storefront .focus\:border-black:focus,
+.dark .storefront .focus\:border-\[\#111111\]:focus { border-color: #EDEDEC; }
+.dark .storefront .hover\:bg-black\/\[0\.07\]:hover { background-color: rgba(255,255,255,0.1); }
+
+/* Cart free-shipping bar: the track needs contrast on the dark card, and the fill is a div so the button-only remap skips it. */
+.dark .storefront .ship-track { background-color: #3A3B3F; }
+.dark .storefront .ship-fill { background-color: #EDEDEC; }

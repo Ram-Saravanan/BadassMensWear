@@ -87,15 +87,15 @@ function Ticker() {
 
 const ROW = 'block border-b border-black/15 py-3.5 text-[15px] transition-opacity hover:opacity-60'
 const TITLE = 'mb-3 text-[12px] font-semibold uppercase !tracking-[0.15em] text-black/60'
-const CELL = 'border-b border-black/15 px-6 py-10 md:px-12'
+const CELL = 'min-w-0 border-b border-black/15 px-6 py-10 md:px-12'
 
 export default function Footer() {
   const targets = useRef(null)
-  const instagramUrl = useAdminStore(s => s.storefrontCMS?.community?.instagramUrl)?.trim() || INSTAGRAM_HOME
+  const instagramUrl = useAdminStore(s => s.storefrontCMS?.instagramUrl)?.trim() || INSTAGRAM_HOME
 
   return (
     <footer className="relative mt-16 bg-[#E9E5DF] pb-[90px] text-[#141210] md:pb-0">
-      <div ref={targets} className="grid lg:grid-cols-2 lg:divide-x lg:divide-black/15">
+      <div ref={targets} className="grid grid-cols-1 lg:grid-cols-2 lg:divide-x lg:divide-black/15">
         <div className={CELL}>
           <p className="max-w-[18ch] text-[34px] leading-[1.1] tracking-tight md:text-[42px]">
             Everyday menswear for men who dress with <span className="font-accent italic">intent.</span>

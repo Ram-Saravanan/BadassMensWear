@@ -1,29 +1,12 @@
 import { create } from 'zustand'
-import { DEFAULT_STOREFRONT, DEFAULT_HERO_MOODS } from './heroDefaults'
+import { DEFAULT_HERO_SLIDES, DEFAULT_SECTIONS, DEFAULT_CATEGORIES, DEFAULT_STORE } from './heroDefaults'
 import { persist } from 'zustand/middleware'
-import { PRODUCTS } from '../mock/products'
+import { PRODUCTS, LOOKS } from '../mock/products'
 
-// Default storefront content
-const PROMO_CARDS = [
-  { label: 'Linen shirts for hot days', href: '/collections/linen', img: '/images/photos/shirts/red-stripe-linen-1.jpg', bg: '#E4E8EE' },
-  { label: 'Shoes that finish the outfit', href: '/collections/shoes', img: '/images/photos/shoes/brown-horsebit-loafer-1.jpg', bg: '#EAE4DC' },
-]
-const CATEGORY_CARDS = [
-  { id: 'c1', label: 'Shirts', href: '/collections/shirts', img: '/images/photos/shirts/navy-check-1.jpg' },
-  { id: 'c2', label: 'Trousers', href: '/collections/trousers', img: '/images/photos/trousers/brown-pleated-1.jpg' },
-  { id: 'c3', label: 'Shoes', href: '/collections/shoes', img: '/images/photos/shoes/cream-high-top-1.jpg' },
-  { id: 'c4', label: 'Accessories', href: '/collections/accessories', img: '/images/photos/accessories/olive-tote-1.jpg' },
-]
-const COMMUNITY_IMAGES = ['/images/photos/jackets/black-faux-leather-1.jpg', '/images/photos/trousers/black-cargo-1.jpg', '/images/photos/shoes/cream-high-top-1.jpg', '/images/photos/tshirts/stripe-rugby-polo-1.jpg']
-const SOCIAL_PROOF_ITEMS = [
-  { id: 'sp1', text: 'New shirts in every week', active: true },
-  { id: 'sp2', text: 'Cash on delivery available', active: true },
-  { id: 'sp3', text: 'Easy 3-day returns', active: true },
-]
 
 function generateOrders() {
   const statuses = ['Processing', 'Shipped', 'Delivered', 'Cancelled']
-  const names = ['Alex Chen', 'Jordan Kim', 'Sam Rivera', 'Morgan Lee', 'Casey Park', 'Taylor Swift', 'Riley Brooks', 'Drew Patel', 'Quinn Walker', 'Avery Stone']
+  const names = ['Dinesh', 'Arjun Kumar', 'Karthik Raja', 'Priya Dharshini', 'Vijay Sekar', 'Lakshmi Narayanan', 'Divya', 'Suresh', 'Kavya', 'Anitha']
   return Array.from({ length: 60 }, (_, i) => {
     const status = statuses[Math.floor(Math.random() * statuses.length)]
     const isVIP = Math.random() > 0.8
@@ -58,16 +41,16 @@ function generateOrders() {
 
 function generateCustomers() {
   const seed = [
-    { name: 'Alex Chen',    email: 'user1@example.com',  location: 'New York, USA',    channel: 'Organic',  segment: 'VIP',      loyaltyPoints: 4800, retentionScore: 92, healthScore: 94, riskFlag: 'Low',    joinDate: 'Jan 12, 2024', tags: ['VIP', 'High AOV'] },
-    { name: 'Jordan Kim',   email: 'user2@example.com',  location: 'Los Angeles, USA', channel: 'Paid',     segment: 'Loyal',    loyaltyPoints: 3100, retentionScore: 78, healthScore: 80, riskFlag: 'Low',    joinDate: 'Mar 04, 2024', tags: ['Loyal'] },
-    { name: 'Sam Rivera',   email: 'user3@example.com',  location: 'Miami, USA',       channel: 'Referral', segment: 'At Risk',  loyaltyPoints: 900,  retentionScore: 38, healthScore: 32, riskFlag: 'High',   joinDate: 'Feb 20, 2024', tags: ['Churning'] },
-    { name: 'Morgan Lee',   email: 'user4@example.com',  location: 'Chicago, USA',     channel: 'Email',    segment: 'Loyal',    loyaltyPoints: 2600, retentionScore: 72, healthScore: 75, riskFlag: 'Low',    joinDate: 'Apr 10, 2023', tags: ['Newsletter'] },
-    { name: 'Casey Park',   email: 'user5@example.com',  location: 'Seattle, USA',     channel: 'Organic',  segment: 'New',      loyaltyPoints: 400,  retentionScore: 55, healthScore: 60, riskFlag: 'Medium', joinDate: 'May 01, 2026', tags: ['First Time'] },
-    { name: 'Taylor Swift', email: 'user6@example.com',  location: 'Nashville, USA',   channel: 'Paid',     segment: 'VIP',      loyaltyPoints: 8200, retentionScore: 97, healthScore: 98, riskFlag: 'Low',    joinDate: 'Nov 14, 2022', tags: ['VIP', 'Ambassador'] },
-    { name: 'Riley Brooks', email: 'user7@example.com',  location: 'Austin, USA',      channel: 'Referral', segment: 'Lapsed',   loyaltyPoints: 1200, retentionScore: 22, healthScore: 18, riskFlag: 'High',   joinDate: 'Jun 08, 2023', tags: ['Win-Back'] },
-    { name: 'Drew Patel',   email: 'user8@example.com',  location: 'Boston, USA',      channel: 'Email',    segment: 'Loyal',    loyaltyPoints: 2900, retentionScore: 81, healthScore: 83, riskFlag: 'Low',    joinDate: 'Aug 19, 2023', tags: ['Sale Buyer'] },
-    { name: 'Quinn Walker', email: 'user9@example.com',  location: 'Denver, USA',      channel: 'Organic',  segment: 'At Risk',  loyaltyPoints: 700,  retentionScore: 41, healthScore: 35, riskFlag: 'Medium', joinDate: 'Mar 22, 2025', tags: ['Churning'] },
-    { name: 'Avery Stone',  email: 'user10@example.com', location: 'Portland, USA',    channel: 'Paid',     segment: 'Loyal',    loyaltyPoints: 3400, retentionScore: 84, healthScore: 87, riskFlag: 'Low',    joinDate: 'Sep 05, 2023', tags: ['Repeat Buyer'] },
+    { name: 'Dinesh',          email: 'user1@example.com',  location: 'T. Nagar, Chennai',       channel: 'Organic',  segment: 'VIP',      loyaltyPoints: 4800, retentionScore: 92, healthScore: 94, riskFlag: 'Low',    joinDate: 'Jan 12, 2024', tags: ['VIP', 'High AOV'] },
+    { name: 'Arjun Kumar',     email: 'user2@example.com',  location: 'Anna Nagar, Chennai',     channel: 'Paid',     segment: 'Loyal',    loyaltyPoints: 3100, retentionScore: 78, healthScore: 80, riskFlag: 'Low',    joinDate: 'Mar 04, 2024', tags: ['Loyal'] },
+    { name: 'Karthik Raja',    email: 'user3@example.com',  location: 'Velachery, Chennai',      channel: 'Referral', segment: 'At Risk',  loyaltyPoints: 900,  retentionScore: 38, healthScore: 32, riskFlag: 'High',   joinDate: 'Feb 20, 2024', tags: ['Churning'] },
+    { name: 'Priya Dharshini', email: 'user4@example.com',  location: 'Adyar, Chennai',          channel: 'Email',    segment: 'Loyal',    loyaltyPoints: 2600, retentionScore: 72, healthScore: 75, riskFlag: 'Low',    joinDate: 'Apr 10, 2023', tags: ['Newsletter'] },
+    { name: 'Vijay Sekar',     email: 'user5@example.com',  location: 'Mylapore, Chennai',       channel: 'Organic',  segment: 'New',      loyaltyPoints: 400,  retentionScore: 55, healthScore: 60, riskFlag: 'Medium', joinDate: 'May 01, 2026', tags: ['First Time'] },
+    { name: 'Lakshmi Narayanan', email: 'user6@example.com', location: 'Nungambakkam, Chennai', channel: 'Paid',     segment: 'VIP',      loyaltyPoints: 8200, retentionScore: 97, healthScore: 98, riskFlag: 'Low',    joinDate: 'Nov 14, 2022', tags: ['VIP', 'Ambassador'] },
+    { name: 'Divya',           email: 'user7@example.com',  location: 'Tambaram, Chennai',       channel: 'Referral', segment: 'Lapsed',   loyaltyPoints: 1200, retentionScore: 22, healthScore: 18, riskFlag: 'High',   joinDate: 'Jun 08, 2023', tags: ['Win-Back'] },
+    { name: 'Suresh',          email: 'user8@example.com',  location: 'Chromepet, Chennai',      channel: 'Email',    segment: 'Loyal',    loyaltyPoints: 2900, retentionScore: 81, healthScore: 83, riskFlag: 'Low',    joinDate: 'Aug 19, 2023', tags: ['Sale Buyer'] },
+    { name: 'Kavya',           email: 'user9@example.com',  location: 'Porur, Chennai',          channel: 'Organic',  segment: 'At Risk',  loyaltyPoints: 700,  retentionScore: 41, healthScore: 35, riskFlag: 'Medium', joinDate: 'Mar 22, 2025', tags: ['Churning'] },
+    { name: 'Anitha',          email: 'user10@example.com', location: 'Guindy, Chennai',         channel: 'Paid',     segment: 'Loyal',    loyaltyPoints: 3400, retentionScore: 84, healthScore: 87, riskFlag: 'Low',    joinDate: 'Sep 05, 2023', tags: ['Repeat Buyer'] },
   ]
   return seed.map(c => ({
     ...c,
@@ -85,7 +68,7 @@ function generateCustomers() {
 }
 
 const initialActivities = [
-  { id: 1, time: '10m ago', text: 'VIP Customer Alex Chen placed ₹1,250 order.' },
+  { id: 1, time: '10m ago', text: 'VIP Customer Dinesh placed ₹1,250 order.' },
   { id: 2, time: '1h ago', text: 'Campaign "SUMMER20" reached 1,000 uses.' },
   { id: 3, time: '3h ago', text: 'Goal "100 Orders/Month" achieved.' },
   { id: 4, time: '5h ago', text: 'New product "Silk Blend Scarf" published.' },
@@ -104,27 +87,8 @@ export const useAdminStore = create(persist(
       customers: 8934,
       conversion: 3.2,
     },
-    storefront: DEFAULT_STOREFRONT,
     storefrontCMS: {
-      announcement: { text: "FREE SHIPPING ON ORDERS ABOVE ₹999", link: "", active: true },
-      theme: { mode: 'Light', primaryColor: '#000000', font: 'Inter' },
-
-      // Hero Moods — 3 presets the admin can switch between
-      activeHeroMood: null, // null = use main storefront hero
-      heroMoods: DEFAULT_HERO_MOODS,
-
-      // Homepage section order & visibility
-      sections: [
-        { id: 'hero', label: 'Hero Banner', visible: true },
-        { id: 'flashSale', label: 'Sale Banner', visible: true },
-        { id: 'bestSellers', label: 'Best Sellers', visible: true },
-        { id: 'community', label: 'Community / UGC', visible: true },
-      ],
-
-      // Promo Cards
-      promoCards: PROMO_CARDS,
-
-      // Marquee Ticker
+      accent: '#D4D4D4', // site-wide highlight colour
       tickerItems: [
         { id: 't1', text: 'New Arrivals', active: true },
         { id: 't2', text: 'Shirts', active: true },
@@ -132,69 +96,6 @@ export const useAdminStore = create(persist(
         { id: 't4', text: 'Jackets', active: true }
       ],
       tickerSpeed: 'normal', // 'slow' | 'normal' | 'fast'
-
-      // Social Proof Ticker (replaces or supplements the text marquee)
-      socialProof: {
-        active: false,
-        items: SOCIAL_PROOF_ITEMS
-      },
-
-      // Category Cards
-      categoryCards: CATEGORY_CARDS,
-
-      // Flash Sale Banner
-      flashSale: {
-        title: 'Sale',
-        description: 'Selected shirts, trousers and shoes at lower prices.',
-        discountText: '',
-        ctaText: 'Shop the sale',
-        ctaLink: '/collections/sale',
-        useDeadlineDate: false, // false = daily countdown; true = specific date
-        deadlineDate: '' // ISO date string e.g. '2026-12-31T23:59:59'
-      },
-
-      // Spotlight Product
-      spotlightProductId: '',
-      spotlightTagline: 'This season\'s must-have',
-
-      // The Edit — curated collection
-      theEdit: {
-        name: 'The Summer Edit',
-        tagline: 'Hand-picked by our stylists',
-        productIds: []
-      },
-
-      // Brand Story Strip
-      brandStory: {
-        text: 'We believe in the quiet power of dressing well.',
-        ctaText: 'Discover Our Story',
-        ctaLink: '/about'
-      },
-
-      // Community / UGC
-      community: {
-        title: 'Badass Menswear',
-        superLabel: 'Instagram Community',
-        description: 'New drops and outfit ideas.',
-        hashtag: '#BadassMensWear',
-        ctaStyle: 'hashtag', // 'hashtag' | 'instagram'
-        instagramHandle: '',
-        instagramUrl: '',
-        images: COMMUNITY_IMAGES
-      },
-
-      // Section heading labels
-      sectionLabels: {
-        popularTitle: 'Popular products',
-        newArrivalsTitle: 'New Arrivals',
-        newArrivalsSuper: 'Just Landed',
-        bestSellersTitle: 'Best Sellers',
-        bestSellersSuper: 'Most Loved',
-        categoriesTitle: 'Browse by categories',
-        communityTitle: 'Community Voices',
-        communitySuper: 'Community'
-      },
-
       navigation: [
         { id: 1, label: 'New', url: '/collections/new-arrivals' },
         { id: 2, label: 'Shirts', url: '/collections/shirts' },
@@ -203,17 +104,16 @@ export const useAdminStore = create(persist(
         { id: 6, label: 'Accessories', url: '/collections/accessories' },
         { id: 5, label: 'Sale', url: '/collections/sale' }
       ],
-      seo: { metaTitle: 'Badass Menswear | Official Online Store', metaDescription: 'Shirts, trousers, jackets and shoes for men.', ogImage: '/social.jpg' },
-      landingPages: [
-        { id: 'LP1', title: 'Summer Sale 2026', url: '/pages/summer-2026', status: 'Draft', scheduledDate: '2026-06-15' },
-        { id: 'LP2', title: 'The Archives', url: '/pages/archives', status: 'Published', scheduledDate: 'Past' }
-      ],
-      banners: [
-        { id: 'B1', title: 'NEW SEASON', location: 'Homepage - Top', active: true },
-        { id: 'B2', title: 'SALE', location: 'Collection - Top', active: false }
-      ],
-      featuredCollections: ['SS26', 'FW25 Core'],
-      featuredProducts: ['PRD-001', 'PRD-004']
+      instagramUrl: '',
+      heroSlides: DEFAULT_HERO_SLIDES,
+      sections: DEFAULT_SECTIONS,
+      sectionLabels: { categoriesTitle: 'Find your fit', bestSellersTitle: 'Best sellers', lookTitle: 'Steal the look', newArrivalsTitle: 'Just landed' },
+      categories: DEFAULT_CATEGORIES,
+      bestSellerIds: [], // empty = most reviewed products
+      newArrivalIds: [], // empty = products marked New
+      looks: LOOKS,
+      flashSale: { eyebrow: 'Limited time', title: 'Sale', ctaText: 'Shop the sale', ctaLink: '/collections/sale', useDeadlineDate: false, deadlineDate: '', image: '/images/sale-banner.jpg' },
+      store: DEFAULT_STORE,
     },
     warehouses: [
       { id: 'WH-01', name: 'Main Fulfillment Center', location: 'Columbus, OH', type: 'Fulfillment', capacity: '85%' },
@@ -314,10 +214,10 @@ export const useAdminStore = create(persist(
       { id: 'AB2', name: 'Welcome Email Subject', status: 'Completed', duration: '7 days', control: { name: 'Welcome to Badass Menswear', cr: 42.1 }, variant: { name: 'Here is your 10% off', cr: 54.3 }, winner: 'Variant' }
     ],
     supportTickets: [
-      { id: 'TCK-092', customer: 'Alex Chen', email: 'user1@example.com', subject: 'Return request for Parka', status: 'Open', date: '2 hrs ago', priority: 'High', slaDeadline: '2 hrs', assignedTo: 'Unassigned', escalationLevel: 0 },
-      { id: 'TCK-091', customer: 'Morgan Lee', email: 'user4@example.com', subject: 'Where is my order?', status: 'Pending', date: '5 hrs ago', priority: 'Medium', slaDeadline: '12 hrs', assignedTo: 'Sarah M.', escalationLevel: 0 },
-      { id: 'TCK-090', customer: 'Sam Rivera', email: 'user3@example.com', subject: 'Defective item received', status: 'Open', date: '1 day ago', priority: 'High', slaDeadline: 'Breached', assignedTo: 'David K.', escalationLevel: 1 },
-      { id: 'TCK-089', customer: 'Taylor Swift', email: 'user6@example.com', subject: 'Size exchange', status: 'Closed', date: '2 days ago', priority: 'Low', slaDeadline: 'Resolved', assignedTo: 'Sarah M.', escalationLevel: 0 },
+      { id: 'TCK-092', customer: 'Dinesh', email: 'user1@example.com', subject: 'Return request for Parka', status: 'Open', date: '2 hrs ago', priority: 'High', slaDeadline: '2 hrs', assignedTo: 'Unassigned', escalationLevel: 0 },
+      { id: 'TCK-091', customer: 'Priya Dharshini', email: 'user4@example.com', subject: 'Where is my order?', status: 'Pending', date: '5 hrs ago', priority: 'Medium', slaDeadline: '12 hrs', assignedTo: 'Sarah M.', escalationLevel: 0 },
+      { id: 'TCK-090', customer: 'Karthik Raja', email: 'user3@example.com', subject: 'Defective item received', status: 'Open', date: '1 day ago', priority: 'High', slaDeadline: 'Breached', assignedTo: 'David K.', escalationLevel: 1 },
+      { id: 'TCK-089', customer: 'Lakshmi Narayanan', email: 'user6@example.com', subject: 'Size exchange', status: 'Closed', date: '2 days ago', priority: 'Low', slaDeadline: 'Resolved', assignedTo: 'Sarah M.', escalationLevel: 0 },
     ],
     liveChats: [
       { id: 'CHAT-001', customer: 'Jamie Doe', status: 'Active', waitTime: '0m', messages: [{ sender: 'Customer', text: 'Hi, I need help with sizing.' }] },
@@ -393,7 +293,6 @@ export const useAdminStore = create(persist(
         { channel: 'Pop-up Retail (NYC)', revenue: 28600, percentage: '10%' }
       ]
     },
-    updateStorefront: (updates) => set(s => ({ storefront: { ...s.storefront, ...updates } })),
     updateStorefrontCMS: (updates) => set(s => ({ storefrontCMS: { ...s.storefrontCMS, ...updates } })),
     updateSettings: (updates) => set(s => ({ settings: { ...s.settings, ...updates } })),
     
@@ -638,7 +537,7 @@ export const useAdminStore = create(persist(
   }),
   {
     name: 'atelier-admin-v9',
-    version: 17,
+    version: 18,
     // The storefront was redesigned before launch, so saved copies of it are dropped
     migrate: saved => {
       const next = { ...saved }
