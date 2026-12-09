@@ -45,7 +45,7 @@ export default function Hero() {
   const slides = [activeMood || storefront, ...(cms.heroMoods || []).filter(m => m !== activeMood)]
   const index = slide % slides.length
   const campaign = slides[index]
-  const second = HERO_PAIRS[campaign.image || DEFAULT_STOREFRONT.image]
+  const second = campaign.image2 || HERO_PAIRS[campaign.image || DEFAULT_STOREFRONT.image]
   // Last two words go in the serif italic; the sans before them alternates between slides.
   const words = campaign.title.split(' ')
   const accent = words.splice(-2).join(' ')
@@ -61,15 +61,15 @@ export default function Hero() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <section onFocus={e => e.target.matches(':focus-visible') && setPaused(true)} onBlur={() => setPaused(false)} style={{ '--accent': HERO_ACCENTS[campaign.image || DEFAULT_STOREFRONT.image] }} className="px-4 pb-7 pt-[106px] md:px-8 lg:flex lg:min-h-svh lg:flex-col lg:justify-center">
+    <section onFocus={e => e.target.matches(':focus-visible') && setPaused(true)} onBlur={() => setPaused(false)} style={{ '--accent': HERO_ACCENTS[campaign.image || DEFAULT_STOREFRONT.image] }} className="px-4 pb-7 pt-2 md:px-8">
       <div className="mx-auto w-full max-w-[1440px]">
-        <div className="grid overflow-hidden rounded-[26px] text-white lg:grid-cols-[1fr_auto] min-[1500px]:grid-cols-[1fr_auto_auto]">
+        <div className="grid overflow-hidden rounded-[26px] text-white lg:grid-cols-[1fr_auto] xl:grid-cols-[1fr_auto_auto]">
           {second && (
-            <div className="relative hidden aspect-[4/5] h-[540px] overflow-hidden min-[1500px]:order-2 min-[1500px]:block">
+            <div className="relative hidden aspect-[4/5] h-[540px] overflow-hidden xl:order-2 xl:block xl:h-[min(540px,33vw)]">
               <Glide src={HERO_FRAMED[second] || second} alt="" />
             </div>
           )}
-          <div className="relative h-[240px] overflow-hidden sm:h-[420px] lg:order-2 lg:aspect-[4/5] lg:h-[540px] min-[1500px]:order-3">
+          <div className="relative h-[240px] overflow-hidden sm:h-[420px] lg:order-2 lg:aspect-[4/5] lg:h-[540px] xl:order-3 xl:h-[min(540px,33vw)]">
             <Glide src={HERO_FRAMED[campaign.image] || campaign.image || DEFAULT_STOREFRONT.image} alt={campaign.title} delay={0.15} />
           </div>
 

@@ -9,7 +9,7 @@ import { StatCard } from './AdminOverview'
 
 const campaignSchema = z.object({
   id: z.string().min(3, 'Code must be at least 3 characters').regex(/^[A-Z0-9]+$/, 'Uppercase letters and numbers only'),
-  type: z.enum(['Percentage (%)', 'Fixed Amount ($)', 'Free Shipping', 'Buy X Get Y']),
+  type: z.enum(['Percentage (%)', 'Fixed Amount (₹)', 'Free Shipping', 'Buy X Get Y']),
   value: z.string().optional(),
 }).superRefine((data, ctx) => {
   if (data.type !== 'Free Shipping') {
@@ -46,7 +46,7 @@ export default function AdminMarketing() {
     let formattedValue = data.value
     if (data.type === 'Free Shipping') formattedValue = 'Free'
     else if (data.type.includes('Percent')) formattedValue = `${data.value}%`
-    else if (data.type.includes('Fixed Amount')) formattedValue = `$${data.value}`
+    else if (data.type.includes('Fixed Amount')) formattedValue = `₹${data.value}`
 
     addCampaign({
       id: uppercaseId,
@@ -68,8 +68,8 @@ export default function AdminMarketing() {
       {/* ROW 1: Executive KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
         <StatCard icon="monitoring" label="ROAS" value={`${marketingStats.roas}x`} change={0.4} color="bg-emerald-500" />
-        <StatCard icon="person_add" label="CAC" value={`$${marketingStats.cac.toFixed(2)}`} change={-1.20} color="bg-blue-500" />
-        <StatCard icon="payments" label="Total Marketing Rev" value={`$${marketingStats.totalRevenue.toLocaleString()}`} change={15.4} color="bg-violet-500" />
+        <StatCard icon="person_add" label="CAC" value={`₹${marketingStats.cac.toFixed(2)}`} change={-1.20} color="bg-blue-500" />
+        <StatCard icon="payments" label="Total Marketing Rev" value={`₹${marketingStats.totalRevenue.toLocaleString()}`} change={15.4} color="bg-violet-500" />
         <StatCard icon="campaign" label="Active Campaigns" value={marketingStats.activeCampaigns} color="bg-amber-500" />
       </div>
 
@@ -130,7 +130,7 @@ export default function AdminMarketing() {
                       <td className="py-4 text-right">
                         <span className="font-semibold">{c.openRate}%</span> <span className="text-on-surface-variant">/ {c.ctr}%</span>
                       </td>
-                      <td className="py-4 text-right font-bold text-emerald-600">${c.revenue.toLocaleString()}</td>
+                      <td className="py-4 text-right font-bold text-emerald-600">₹{c.revenue.toLocaleString()}</td>
                       <td className="py-4 text-right">
                         <span className={`text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded-full ${c.status === 'Active' ? 'bg-emerald-100 text-emerald-700' : c.status === 'Scheduled' ? 'bg-amber-100 text-amber-700' : c.status === 'Completed' ? 'bg-surface-variant text-on-surface-variant' : 'bg-surface-container text-on-surface-variant'}`}>
                           {c.status}
@@ -182,7 +182,7 @@ export default function AdminMarketing() {
                   <div className="flex justify-between items-end mb-1">
                     <span className="font-semibold text-sm text-primary">{s.source}</span>
                     <div className="text-right">
-                      <span className="font-bold text-primary block leading-none">${s.rev.toLocaleString()}</span>
+                      <span className="font-bold text-primary block leading-none">₹{s.rev.toLocaleString()}</span>
                       <span className="text-[10px] text-on-surface-variant font-semibold">{Math.round((s.rev/(totalAttribution || 1))*100)}% of total</span>
                     </div>
                   </div>
@@ -223,7 +223,7 @@ export default function AdminMarketing() {
                 className={`w-full border px-3 py-2.5 text-sm focus:outline-none bg-white ${errors.type ? 'border-error focus:border-error' : 'border-outline-variant/50 focus:border-primary'}`}
               >
                 <option>Percentage (%)</option>
-                <option>Fixed Amount ($)</option>
+                <option>Fixed Amount (₹)</option>
                 <option>Free Shipping</option>
                 <option>Buy X Get Y</option>
               </select>
@@ -274,7 +274,7 @@ export default function AdminMarketing() {
                     <td className="py-3 text-on-surface-variant">{c.type}</td>
                     <td className="py-3 font-medium text-emerald-700">{c.value}</td>
                     <td className="py-3 text-right font-semibold">{c.uses}</td>
-                    <td className="py-3 text-right font-bold text-primary">${(c.revenue || 0).toLocaleString()}</td>
+                    <td className="py-3 text-right font-bold text-primary">₹{(c.revenue || 0).toLocaleString()}</td>
                     <td className="py-3 text-right">
                       <span className={`text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded-full ${c.status === 'Active' ? 'bg-emerald-100 text-emerald-700' : 'bg-surface-container text-on-surface-variant'}`}>
                         {c.status}
@@ -319,7 +319,7 @@ export default function AdminMarketing() {
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="font-bold text-emerald-600">${inf.revenue.toLocaleString()}</p>
+                    <p className="font-bold text-emerald-600">₹{inf.revenue.toLocaleString()}</p>
                     <p className="text-[10px] font-semibold text-on-surface-variant uppercase tracking-widest">{inf.usage} conversions</p>
                   </div>
                 </div>

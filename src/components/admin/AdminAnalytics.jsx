@@ -147,8 +147,8 @@ export default function AdminAnalytics() {
 
       {/* ROW 1: Executive KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-        <StatCard icon="payments" label="Total Revenue" value={`$${total.toLocaleString()}`} change={12.5} color="bg-emerald-500" />
-        <StatCard icon="shopping_cart" label="Avg Order Value" value={`$${avgOrder}`} change={4.2} color="bg-blue-500" />
+        <StatCard icon="payments" label="Total Revenue" value={`₹${total.toLocaleString()}`} change={12.5} color="bg-emerald-500" />
+        <StatCard icon="shopping_cart" label="Avg Order Value" value={`₹${avgOrder}`} change={4.2} color="bg-blue-500" />
         <StatCard icon="receipt_long" label="Total Orders" value={orders.length} change={-2.1} color="bg-violet-500" />
         <StatCard icon="percent" label="Conversion Rate" value={`${conversionRate}%`} change={0.8} color="bg-amber-500" />
       </div>
@@ -167,7 +167,7 @@ export default function AdminAnalytics() {
             {[...bars, ...forecastBars].map((h, i) => {
               const isForecast = i >= bars.length
               return (
-                <div key={i} className="flex-1 flex flex-col items-center gap-2">
+                <div key={i} className="flex-1 h-full flex flex-col justify-end items-center gap-2">
                   <motion.div
                     initial={{ height: 0 }}
                     animate={{ height: `${h > 100 ? 100 : h}%` }}
@@ -175,7 +175,7 @@ export default function AdminAnalytics() {
                     className={`w-full ${isForecast ? 'bg-primary/30 border-2 border-dashed border-primary/50' : 'bg-primary'} hover:bg-secondary transition-colors cursor-pointer relative group`}
                   >
                     <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-primary text-white text-xs px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10 pointer-events-none">
-                      ${Math.round((h / 100) * maxMonthRev)}
+                      ₹{Math.round((h / 100) * maxMonthRev)}
                     </div>
                   </motion.div>
                   <span className="text-[9px] text-on-surface-variant font-semibold uppercase">{months[i] || 'Next'}</span>
@@ -241,7 +241,7 @@ export default function AdminAnalytics() {
                   <div className="flex justify-between items-end mb-1">
                     <span className="font-semibold text-sm text-primary truncate max-w-[240px]">{name}</span>
                     <div className="text-right">
-                      <span className="font-bold text-emerald-600 block leading-none">${stats.revenue.toLocaleString()}</span>
+                      <span className="font-bold text-emerald-600 block leading-none">₹{stats.revenue.toLocaleString()}</span>
                       <span className="text-[10px] text-on-surface-variant font-semibold">{stats.count} orders</span>
                     </div>
                   </div>
@@ -270,7 +270,7 @@ export default function AdminAnalytics() {
                   <div className="flex justify-between items-end mb-1">
                     <span className="font-semibold text-sm uppercase tracking-widest text-primary truncate">{cat}</span>
                     <div className="text-right">
-                      <span className="font-bold text-primary block leading-none">${rev.toLocaleString()}</span>
+                      <span className="font-bold text-primary block leading-none">₹{rev.toLocaleString()}</span>
                       <span className="text-[10px] text-on-surface-variant font-semibold">{Math.round((rev/(totalCategoryRevenue || 1))*100)}% of total</span>
                     </div>
                   </div>
@@ -297,7 +297,7 @@ export default function AdminAnalytics() {
             <div>
               <div className="flex justify-between text-xs font-semibold mb-1">
                 <span>Monthly Revenue</span>
-                <span>$45k / $50k</span>
+                <span>₹45k / ₹50k</span>
               </div>
               <div className="h-2 bg-surface-container rounded-full overflow-hidden">
                 <motion.div initial={{ width: 0 }} animate={{ width: '90%' }} className="h-full bg-emerald-500 rounded-full" />

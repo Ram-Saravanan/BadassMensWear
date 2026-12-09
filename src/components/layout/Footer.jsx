@@ -1,6 +1,7 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import TargetCursor from '../ui/TargetCursor'
+import '../../styles/ticker.css'
 import BadassLetters from '../ui/BadassLetters'
 import { useAdminStore } from '../../store/useAdminStore'
 
@@ -31,6 +32,59 @@ const PHOTOS = [
 
 const INSTAGRAM_HOME = 'https://www.instagram.com/badass_mens_wear/'
 
+const FIELD = 'w-full border border-black/20 bg-white px-4 py-3 text-[14px] focus:border-black focus:outline-none'
+
+function SupportForm() {
+  const addTicket = useAdminStore(s => s.addTicket)
+  const [sent, setSent] = useState(false)
+
+  const submit = e => {
+    e.preventDefault()
+    const { email, message } = Object.fromEntries(new FormData(e.target))
+    if (!message.trim()) return
+    addTicket(email.trim(), message.trim())
+    e.target.reset()
+    setSent(true)
+  }
+
+  return (
+    <form data-native-cursor onSubmit={submit} onChange={() => setSent(false)} className="mt-10 max-w-md space-y-3">
+      <h2 className={TITLE}>Need help?</h2>
+      <input name="email" type="email" required maxLength={120} aria-label="Your email" placeholder="you@example.com" className={`${FIELD} rounded-full`} />
+      <textarea name="message" required maxLength={1000} rows={3} aria-label="Your message" placeholder="How can we help?" className={`${FIELD} resize-none rounded-[18px]`} />
+      <button type="submit" className="rounded-full bg-[#111] px-6 py-3 text-[14px] font-medium text-white">Send message</button>
+      <p role="status" className="text-[13px]">{sent && 'Thanks, we have your message.'}</p>
+    </form>
+  )
+}
+
+const SPEED = { slow: 36, normal: 24, fast: 14 } // seconds per loop
+
+// Moving bands of the messages set in Admin > Storefront > Marquee Ticker. Hover effects are in ticker.css.
+function Ticker() {
+  const items = useAdminStore(s => s.storefrontCMS?.tickerItems)?.filter(t => t.active && t.text.trim()) || []
+  const seconds = SPEED[useAdminStore(s => s.storefrontCMS?.tickerSpeed)] || SPEED.normal
+  if (!items.length) return null
+
+  return (
+    <div data-native-cursor className="ticker mt-8 flex min-h-[280px] flex-1 flex-col justify-center gap-3 overflow-hidden rounded-[22px] bg-[#141210] py-6 text-[#E9E5DF]">
+      <ul className="sr-only">{items.map(t => <li key={t.id}>{t.text}</li>)}</ul>
+      {[0, 1, 2].map(row => (
+        <div key={row} aria-hidden="true" className="ticker-row flex w-max whitespace-nowrap" style={{ animationDuration: `${seconds + row * 6}s`, animationDirection: row % 2 ? 'reverse' : 'normal' }}>
+          {/* Two equal halves, so the loop has no gap. */}
+          {[0, 1].map(half => (
+            <span key={half} className="flex">
+              {[...items.slice(row), ...items.slice(0, row)].map(t => (
+                <span key={t.id} className={`ticker-word px-5 text-[38px] uppercase leading-tight ${row % 2 ? 'font-accent italic' : 'font-decal font-bold'}`}>{t.text} ✦</span>
+              ))}
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+}
+
 const ROW = 'block border-b border-black/15 py-3.5 text-[15px] transition-opacity hover:opacity-60'
 const TITLE = 'mb-3 text-[12px] font-semibold uppercase !tracking-[0.15em] text-black/60'
 const CELL = 'border-b border-black/15 px-6 py-10 md:px-12'
@@ -49,11 +103,13 @@ export default function Footer() {
           <a href={instagramUrl} target="_blank" rel="noreferrer" className="mt-9 inline-flex items-center gap-2 cursor-target rounded-full bg-[#111] px-6 py-3.5 text-[14px] font-medium text-white transition-transform hover:-translate-y-0.5">
             <InstagramMark size={16} aria-hidden="true" /> Follow us on Instagram
           </a>
+          <SupportForm />
         </div>
 
-        <div className={CELL}>
+        <div className={`${CELL} flex flex-col`}>
           <h2 className={TITLE}>Shop</h2>
           <ul className="grid grid-cols-2 gap-x-8 md:gap-x-16">{SHOP.map(([label, to]) => <li key={to}><Link to={to} className={`cursor-target ${ROW}`}>{label}</Link></li>)}</ul>
+          <Ticker />
         </div>
       </div>
 

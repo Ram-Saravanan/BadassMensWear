@@ -6,6 +6,7 @@ import Footer from '../components/layout/Footer'
 import CartDrawer from '../components/cart/CartDrawer'
 import SearchOverlay from '../components/search/SearchOverlay'
 import MobileNav from '../components/layout/MobileNav'
+import CursorWave from '../components/ui/CursorWave'
 import ClickSpark from '../components/ui/ClickSpark'
 
 export default function MainLayout() {
@@ -19,7 +20,9 @@ export default function MainLayout() {
   }, [pathname, lenis])
 
   return (
-    <ClickSpark className="storefront min-h-screen flex flex-col" style={{ height: 'auto' }} sparkColor="#9CA3AF" sparkSize={10} sparkRadius={22}>
+    <ClickSpark className="storefront relative isolate min-h-screen flex flex-col bg-[var(--ring-fade)]" style={{ height: 'auto' }} sparkColor="#9CA3AF" sparkSize={10} sparkRadius={22}>
+      {/* Fixed behind every page; pages keep their own cards and sections on top. */}
+      <CursorWave className="fixed inset-0 -z-10 text-[#111] opacity-40 [.dark_&]:text-white" />
       <Navbar />
       {/* At least a screen tall, so the footer cannot jump into view while a page is still loading. */}
       <main className="flex-1 relative min-h-svh pb-[60px] md:pb-0">

@@ -132,7 +132,7 @@ export default function AdminCustomers() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
         {[
           { label: 'Total Customers', value: kpis.total, icon: 'group', color: 'text-primary' },
-          { label: 'Avg. Lifetime Value', value: `$${kpis.avgLTV.toLocaleString()}`, icon: 'payments', color: 'text-emerald-600' },
+          { label: 'Avg. Lifetime Value', value: `₹${kpis.avgLTV.toLocaleString()}`, icon: 'payments', color: 'text-emerald-600' },
           { label: 'High-Risk Customers', value: kpis.highRisk, icon: 'warning', color: 'text-red-500' },
           { label: 'VIP Customers', value: kpis.vip, icon: 'workspace_premium', color: 'text-amber-500' },
         ].map(k => (
@@ -200,7 +200,7 @@ export default function AdminCustomers() {
                     <td className="px-4 py-3">
                       <span className={`text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded-full ${SEGMENT_COLORS[c.segment] || 'bg-surface-variant text-on-surface-variant'}`}>{c.segment}</span>
                     </td>
-                    <td className="px-4 py-3 font-bold text-emerald-600">${c.ltv.toLocaleString()}</td>
+                    <td className="px-4 py-3 font-bold text-emerald-600">₹{c.ltv.toLocaleString()}</td>
                     <td className="px-4 py-3 font-semibold text-center">{c.orderCount}</td>
                     <td className="px-4 py-3 w-32">
                       <ScoreBar value={c.healthScore} color={c.healthScore > 70 ? 'bg-emerald-500' : c.healthScore > 40 ? 'bg-amber-400' : 'bg-red-500'} />
@@ -389,9 +389,9 @@ function CustomerProfilePanel({ customer, onClose, onEdit }) {
               {/* Scorecard */}
               <div className="grid grid-cols-3 gap-3">
                 {[
-                  { label: 'Lifetime Value', value: `$${customer.ltv.toLocaleString()}`, color: 'text-emerald-600' },
+                  { label: 'Lifetime Value', value: `₹${customer.ltv.toLocaleString()}`, color: 'text-emerald-600' },
                   { label: 'Total Orders', value: customer.orderCount },
-                  { label: 'Avg. Order Value', value: `$${customer.avgOrderValue.toLocaleString()}` },
+                  { label: 'Avg. Order Value', value: `₹${customer.avgOrderValue.toLocaleString()}` },
                   { label: 'Loyalty Points', value: customer.loyaltyPoints.toLocaleString(), color: 'text-amber-600' },
                   { label: 'Retention Score', value: `${customer.retentionScore}/100` },
                   { label: 'Health Score', value: `${customer.healthScore}/100`, color: customer.healthScore > 70 ? 'text-emerald-600' : customer.healthScore > 40 ? 'text-amber-600' : 'text-red-600' },
@@ -509,7 +509,7 @@ function CustomerProfilePanel({ customer, onClose, onEdit }) {
                         <td className="px-3 py-2.5 font-mono font-bold text-primary">{o.id}</td>
                         <td className="px-3 py-2.5 text-on-surface-variant max-w-[120px] truncate">{o.product}</td>
                         <td className="px-3 py-2.5 text-on-surface-variant">{o.date}</td>
-                        <td className="px-3 py-2.5 font-bold text-emerald-600">${o.amount}</td>
+                        <td className="px-3 py-2.5 font-bold text-emerald-600">₹{o.amount}</td>
                         <td className="px-3 py-2.5">
                           <span className={`text-[9px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded-full ${o.status === 'Delivered' ? 'bg-emerald-100 text-emerald-700' : o.status === 'Shipped' ? 'bg-blue-100 text-blue-700' : o.status === 'Cancelled' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700'}`}>{o.status}</span>
                         </td>

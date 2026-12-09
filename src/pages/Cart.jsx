@@ -5,6 +5,7 @@ import useCartStore from '../store/useCartStore'
 import { api } from '../services/api'
 import { formatPrice } from '../utils'
 import toast from 'react-hot-toast'
+import ReceiptPrinter from '../components/cart/ReceiptPrinter'
 
 const TOAST_STYLE = {
   style: { background: '#111', color: '#fff', fontFamily: 'var(--font-body-family)', fontSize: '12px', borderRadius: '9999px' },
@@ -17,6 +18,9 @@ export default function CartPage() {
     getSubtotal, getDiscount, getShipping, getTax, getTotal, getItemCount } = useCartStore()
 
   const [step, setStep] = useState(0)
+  const [printed, setPrinted] = useState(false)
+  // On phones the step button sits below the form, so show the new step from the top.
+  useEffect(() => { window.scrollTo(0, 0) }, [step])
   const [couponCode, setCouponCode] = useState('')
   const [address, setAddress] = useState({ name: '', email: '', street: '', city: '', postal: '', country: 'IN' })
 
@@ -43,13 +47,13 @@ export default function CartPage() {
     if (step === 1) {
       const missing = ['name', 'email', 'street', 'city', 'postal'].some(k => !address[k].trim())
       if (missing) return toast.error('Please fill in every address field', TOAST_STYLE)
-      if (!/^S+@S+.S+$/.test(address.email.trim())) return toast.error('Enter a valid email address', TOAST_STYLE)
+      if (!/^\S+@\S+\.\S+$/.test(address.email.trim())) return toast.error('Enter a valid email address', TOAST_STYLE)
     }
     setStep(s => s + 1)
   }
 
   return (
-    <div className="pt-[88px] min-h-screen bg-[#F5F5F5]">
+    <div className="pt-[88px] min-h-screen">
       {/* Free Shipping Progress Bar */}
       <div className="px-4 md:px-8 py-4">
         <div className="max-w-[1440px] mx-auto bg-white px-6 py-4" style={{ borderRadius: 16 }}>
@@ -246,7 +250,7 @@ export default function CartPage() {
           {/* ── STEP 3: Review */}
           {step === 3 && (
             <div className="bg-white p-6 md:p-8" style={{ borderRadius: 24 }}>
-              <button onClick={() => setStep(2)} className="flex items-center gap-1.5 text-[12px] font-semibold text-[#666666] hover:text-[#111111] mb-6 group transition-colors uppercase tracking-wide">
+              <button onClick={() => { setPrinted(false); setStep(2) }} className="flex items-center gap-1.5 text-[12px] font-semibold text-[#666666] hover:text-[#111111] mb-6 group transition-colors uppercase tracking-wide">
                 <span className="material-symbols-outlined group-hover:-translate-x-1 transition-transform" style={{ fontSize: 16 }}>arrow_back</span>
                 Back to Payment
               </button>
@@ -269,6 +273,7 @@ export default function CartPage() {
                 <p className="text-[11px] font-bold uppercase tracking-wide text-[#111111] mb-1">Shipping To:</p>
                 <p className="text-[13px] text-[#666666]">{address.name}, {address.street}, {address.city} {address.postal}</p>
               </div>
+              {printed && <div className="mt-6"><ReceiptPrinter items={items} totals={{ subtotal, discount, tax, shipping, total }} /></div>}
             </div>
           )}
         </div>
@@ -298,11 +303,12 @@ export default function CartPage() {
                 </button>
               ) : (
                 <button
-                  disabled
-                  className="w-full bg-[#777777] text-white py-4 text-[12px] font-semibold cursor-not-allowed uppercase tracking-wider"
+                  onClick={() => setPrinted(true)}
+                  disabled={printed}
+                  className="w-full bg-[#111111] text-white py-4 text-[12px] font-semibold hover:opacity-80 transition-opacity uppercase tracking-wider disabled:bg-[#777777] disabled:cursor-default"
                   style={{ borderRadius: 9999 }}
                 >
-                  Checkout Not Available Yet
+                  {printed ? 'Receipt Printed' : 'Print Receipt'}
                 </button>
               )
             )}

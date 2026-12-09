@@ -85,7 +85,7 @@ function generateCustomers() {
 }
 
 const initialActivities = [
-  { id: 1, time: '10m ago', text: 'VIP Customer Alex Chen placed $1,250 order.' },
+  { id: 1, time: '10m ago', text: 'VIP Customer Alex Chen placed ₹1,250 order.' },
   { id: 2, time: '1h ago', text: 'Campaign "SUMMER20" reached 1,000 uses.' },
   { id: 3, time: '3h ago', text: 'Goal "100 Orders/Month" achieved.' },
   { id: 4, time: '5h ago', text: 'New product "Silk Blend Scarf" published.' },
@@ -126,11 +126,10 @@ export const useAdminStore = create(persist(
 
       // Marquee Ticker
       tickerItems: [
-        { id: 't1', text: 'New Season Drop', active: true },
-        { id: 't2', text: 'Free Shipping Above ₹999', active: true },
-        { id: 't3', text: 'Luxury Essentials In', active: true },
-        { id: 't4', text: 'Limited Drops Weekly', active: true },
-        { id: 't5', text: 'Complimentary Gift Wrapping', active: true }
+        { id: 't1', text: 'New Arrivals', active: true },
+        { id: 't2', text: 'Shirts', active: true },
+        { id: 't3', text: 'Trousers', active: true },
+        { id: 't4', text: 'Jackets', active: true }
       ],
       tickerSpeed: 'normal', // 'slow' | 'normal' | 'fast'
 
@@ -236,7 +235,7 @@ export const useAdminStore = create(persist(
       { id: 'LOG-003', date: 'May 28, 2026', user: 'Admin', action: 'Manual Adjustment', detail: 'Removed 2 units (Damaged)' }
     ],
     settings: {
-      storeName: 'Badass Menswear', email: 'admin@example.com', currency: 'USD',
+      storeName: 'Badass Menswear', email: 'admin@example.com', currency: 'INR',
       taxRate: '8.5', freeShippingThreshold: '200', lowStockAlert: '5',
       enableReviews: true, enableWishlist: true, maintenanceMode: false,
     },
@@ -290,7 +289,7 @@ export const useAdminStore = create(persist(
       { id: 'SUMMER20', type: 'Percentage', value: '20%', uses: 142, revenue: 12500, status: 'Active' },
       { id: 'FREESHIP', type: 'Free Shipping', value: 'Free', uses: 89, revenue: 4200, status: 'Active' },
       { id: 'WELCOME10', type: 'Percentage', value: '10%', uses: 412, revenue: 31000, status: 'Active' },
-      { id: 'FLASH50', type: 'Fixed Amount', value: '$50.00', uses: 10, revenue: 800, status: 'Expired' },
+      { id: 'FLASH50', type: 'Fixed Amount', value: '₹50.00', uses: 10, revenue: 800, status: 'Expired' },
     ],
     marketingStats: {
       roas: 3.8,
@@ -502,6 +501,15 @@ export const useAdminStore = create(persist(
     resolveTicket: (id) => set(s => ({
       supportTickets: s.supportTickets.map(t => t.id === id ? { ...t, status: 'Closed', slaDeadline: 'Resolved' } : t)
     })),
+    // shortcut: saved in this browser only, send to the backend once there is a database
+    addTicket: (email, message) => set(s => ({
+      supportTickets: [{
+        id: `TCK-${Date.now().toString().slice(-6)}`, customer: email.split('@')[0], email,
+        subject: message.slice(0, 60), status: 'Open', date: 'Just now', priority: 'Medium',
+        slaDeadline: '24 hrs', assignedTo: 'Unassigned', escalationLevel: 0,
+        messages: [{ sender: 'Customer', text: message, time: 'Just now' }],
+      }, ...s.supportTickets],
+    })),
     escalateTicket: (id) => set(s => {
       const newActivity = { id: crypto.randomUUID(), time: 'Just now', text: `Ticket ${id} escalated to Tier 2.` }
       return {
@@ -511,7 +519,7 @@ export const useAdminStore = create(persist(
     }),
     issueTicketRefund: (id) => set(s => {
       const refundAmount = 150 // Mocked fixed refund amount
-      const newActivity = { id: crypto.randomUUID(), time: 'Just now', text: `Refund of $${refundAmount} issued for Ticket ${id}.` }
+      const newActivity = { id: crypto.randomUUID(), time: 'Just now', text: `Refund of ₹${refundAmount} issued for Ticket ${id}.` }
       return {
         supportTickets: s.supportTickets.map(t => t.id === id ? { ...t, status: 'Closed', slaDeadline: 'Resolved' } : t),
         financials: {

@@ -105,7 +105,7 @@ export default function CollectionPage() {
   }, [baseProducts, sort, selectedSizes, selectedColors])
 
   return (
-    <div className="pt-[88px] min-h-screen bg-[#F5F5F5]">
+    <div className="pt-[88px] min-h-screen">
       {/* Collection Header */}
       <div className="px-4 md:px-8 py-8 max-w-[1440px] mx-auto">
         {/* Breadcrumb */}

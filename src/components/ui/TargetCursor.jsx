@@ -280,6 +280,7 @@ const TargetCursor = ({
 
     const insideScope = (x, y, element) => {
       const scope = scopeOf();
+      if (element?.closest?.('[data-native-cursor]')) return false;
       if (!scope) return true;
       if (element && scope.contains(element)) return true;
       const box = scope.getBoundingClientRect();

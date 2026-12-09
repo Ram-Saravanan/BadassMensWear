@@ -862,6 +862,8 @@ const CircularCarousel = ({
       >
         <div
           className="circular-carousel__frame"
+          data-first={first || undefined}
+          data-last={last || undefined}
           style={{ height: axis === 'x' ? size : cardH, borderRadius: frameRadius }}
         >
           <img

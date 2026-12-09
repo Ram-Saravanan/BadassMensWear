@@ -5,7 +5,10 @@ import { Link, Outlet, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAdminStore } from '../store/useAdminStore'
 import { ADMIN_SIDEBAR_ITEMS } from '../constants'
-import { supabase } from '../lib/supabase'
+
+import ThemeToggle from '../components/ui/ThemeToggle'
+import Wordmark from '../components/ui/Wordmark'
+import '../styles/admin.css'
 
 
 
@@ -18,30 +21,22 @@ export default function AdminPage() {
   const active = ADMIN_SIDEBAR_ITEMS.find(s => s.id === activeSection) || ADMIN_SIDEBAR_ITEMS[0]
 
   return (
-    <div className="min-h-screen bg-[#F5F5F5] flex overflow-hidden">
+    <div className="admin storefront h-screen bg-[#F5F5F5] flex overflow-hidden">
       {/* Sidebar */}
       <motion.aside
         animate={{ width: sidebarOpen ? 240 : 80 }}
-        className="bg-white m-4 rounded-3xl shadow-sm flex flex-col h-[calc(100vh-2rem)] overflow-hidden flex-shrink-0 z-20"
+        className="bg-white text-primary border border-outline-variant m-4 rounded-[28px] flex flex-col h-[calc(100vh-2rem)] overflow-hidden flex-shrink-0 z-20"
       >
         {/* Logo */}
-        <div className="flex items-center gap-3 px-6 py-6 border-b border-outline-variant/10">
-          <div className="w-8 h-8 bg-primary text-on-primary flex items-center justify-center font-bold text-sm flex-shrink-0">A</div>
-          <AnimatePresence>
-            {sidebarOpen && (
-              <motion.span
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="font-bold uppercase tracking-widest text-sm text-primary whitespace-nowrap"
-              >
-                Admin
-              </motion.span>
-            )}
-          </AnimatePresence>
+        <div className={`flex items-center gap-2 py-6 border-b border-outline-variant ${sidebarOpen ? 'px-5' : 'flex-col px-2'}`}>
+          <Link to="/admin" aria-label="Admin home" className="flex items-center gap-2">
+            <img src="/images/logo-mark-dark.png" alt="" className="h-9 w-auto" />
+            {sidebarOpen && <Wordmark className="text-[24px]" />}
+          </Link>
           <button
             onClick={() => setSidebarOpen(o => !o)}
-            className="ml-auto material-symbols-outlined text-outline hover:text-primary transition-colors text-lg flex-shrink-0"
+            aria-label={sidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'}
+            className={`${sidebarOpen ? 'ml-auto' : ''} material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors text-lg flex-shrink-0`}
           >
             {sidebarOpen ? 'chevron_left' : 'chevron_right'}
           </button>
@@ -53,10 +48,10 @@ export default function AdminPage() {
             <Link
               key={item.id}
               to={`/admin/${item.id}`}
-              className={`w-full flex items-center gap-3 px-3 py-3 rounded-2xl transition-all group relative ${
+              className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-full transition-all group relative ${
                 activeSection === item.id
-                  ? 'admin-nav-active shadow-sm'
-                  : 'text-on-surface-variant hover:bg-surface-variant/30 hover:text-primary'
+                  ? 'admin-cream'
+                  : 'text-on-surface-variant hover:bg-surface-container hover:text-primary'
               }`}
             >
               <span className="material-symbols-outlined text-xl flex-shrink-0 opacity-80 group-hover:opacity-100 transition-opacity">{item.icon}</span>
@@ -66,7 +61,7 @@ export default function AdminPage() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    className="text-xs font-semibold uppercase tracking-widest whitespace-nowrap"
+                    className="text-[14px] font-medium whitespace-nowrap"
                   >
                     {item.label}
                   </motion.span>
@@ -77,10 +72,10 @@ export default function AdminPage() {
         </nav>
 
         {/* Footer */}
-        <div className="border-t border-outline-variant/10 p-4">
+        <div className="border-t border-outline-variant p-4">
           <Link 
             to="/" 
-            className={`flex items-center justify-center gap-2 bg-[#111111] text-white px-4 py-3 rounded-2xl text-[10px] font-bold uppercase tracking-widest hover:bg-[#333333] transition-colors w-full ${sidebarOpen ? '' : 'px-0'}`}
+            className={`flex items-center justify-center gap-2 admin-cream px-4 py-3 rounded-full text-xs font-semibold hover:opacity-90 transition-colors w-full ${sidebarOpen ? '' : 'px-0'}`}
           >
             <span className="material-symbols-outlined text-lg flex-shrink-0">arrow_back</span>
             <AnimatePresence>
@@ -97,9 +92,9 @@ export default function AdminPage() {
       {/* Main Content */}
       <div className="flex-1 flex flex-col h-screen overflow-hidden min-w-0">
         {/* Topbar */}
-        <header className="bg-white/80 backdrop-blur-md shadow-sm mx-4 mt-4 mb-2 rounded-full px-6 py-4 flex items-center justify-between sticky top-0 z-10 border border-white/40">
+        <header className="liquid-glass bg-white/80 backdrop-blur-md shadow-sm mx-4 mt-4 mb-2 rounded-[22px] px-7 py-3 flex items-center justify-between sticky top-0 z-10 border border-white/40">
           <div>
-            <h1 className="font-bold uppercase tracking-widest text-primary">{active?.label}</h1>
+            <h1 className="text-xl font-semibold tracking-tight text-primary">{active.label}</h1>
             <p className="text-xs text-on-surface-variant mt-0.5">
               {activeSection === 'products' && `${products.length} total products`}
               {activeSection === 'orders' && `${orders.length} total orders`}
@@ -109,9 +104,7 @@ export default function AdminPage() {
               {activeSection === 'settings' && 'Store configuration'}
             </p>
           </div>
-          <div className="flex items-center gap-3">
-            <button onClick={() => supabase?.auth.signOut()} className="rounded-full border border-[#e5e5e5] px-4 py-2 text-[10px] font-semibold uppercase tracking-wider text-[#555] hover:bg-[#f5f5f5]">Sign out</button>
-          </div>
+          <ThemeToggle />
         </header>
 
         {/* Content */}

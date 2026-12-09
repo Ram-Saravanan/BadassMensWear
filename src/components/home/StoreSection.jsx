@@ -1,6 +1,7 @@
 import { MapPin, RefreshCw, Truck, Wallet } from 'lucide-react'
 import AccentLast from '../ui/AccentLast'
 import Doodle from '../ui/Doodle'
+import SlingAction from '../ui/SlingAction'
 import PixelTransition from '../ui/PixelTransition'
 
 const MAPS_LINK = 'https://maps.app.goo.gl/7NpxNdMteYzb3ZBg9'
@@ -13,23 +14,23 @@ const PERKS = [
 ]
 
 // Closing section: where the shop is, then what it promises.
-export default function InstagramSection() {
+export default function StoreSection() {
   return (
     <section className="px-4 md:px-8" aria-label="Visit our store">
       {/* The storefront art is empty on the left, which is where the words go. */}
-      <div className="store-banner mx-auto max-w-[1440px] overflow-hidden rounded-[30px] md:relative md:aspect-[1570/488]">
-        <img src="/images/store-dark.jpg?v=3" alt="" loading="lazy" className="h-[210px] w-full object-cover object-right md:absolute md:inset-0 md:h-full" />
-        <div className="relative flex flex-col justify-center p-8 md:h-full md:w-[52%] md:p-10 lg:p-14">
+      {/* Same size as the sale banner. The art keeps its shape: sized by height, pinned right, left edge faded into the dark panel. */}
+      <div className="store-banner relative isolate mx-auto flex min-h-[420px] max-w-[1440px] flex-col items-start justify-end overflow-hidden rounded-[28px] px-8 py-8 md:min-h-[250px] md:flex-row md:items-center md:justify-start md:px-14">
+        <img src="/images/store-dark.jpg?v=3" alt="" loading="lazy" className="store-art absolute right-0 top-0 -z-10 h-full w-auto max-w-none" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#131416] via-[#131416]/40 to-transparent md:hidden" />
+        <div className="md:w-[52%]">
           <h2 className="text-[28px] font-semibold leading-tight md:text-[36px]"><AccentLast text="Try it on in store" /></h2>
           <p className="mt-3 max-w-[38ch] text-[15px] leading-7 opacity-70">Feel the fabric, check the fit and walk out wearing it. Find us in Chennai.</p>
-          <a href={MAPS_LINK} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 self-start rounded-full bg-[#EDEDEC] px-6 py-3.5 text-[13px] font-semibold text-[#101010] transition-opacity hover:opacity-80">
-            <MapPin size={16} aria-hidden="true" /> Get directions
-          </a>
+          <SlingAction label="Get directions" className="mt-6" onSend={() => window.open(MAPS_LINK, '_blank', 'noopener,noreferrer')} />
         </div>
       </div>
 
       {/* A loop-the-loop doodle that draws itself once, when it first comes into view. */}
-      <div aria-hidden="true" className="relative mx-auto h-[150px] max-w-[1440px] text-[#111111]">
+      <div aria-hidden="true" className="relative mx-auto h-[100px] max-w-[1440px] text-[#111111]">
         <Doodle className="absolute right-[calc(50%-30px)] top-0 h-full w-auto max-w-[55%]" />
         <p className="absolute left-1/2 top-1/2 ml-5 -translate-y-1/2 whitespace-nowrap text-[18px] font-semibold tracking-tight md:ml-16 md:text-[40px]"><AccentLast text="We’re right here" /></p>
       </div>
@@ -43,7 +44,7 @@ export default function InstagramSection() {
         gridSize={36}
         pixelColor="#3A3B3E"
         aspectRatio="auto"
-        className="store-map mx-auto mb-10 h-[300px] max-w-[1440px] lg:h-[360px]"
+        className="store-map mx-auto mb-6 h-[220px] max-w-[1440px] lg:h-[260px]"
         firstContent={
           <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#131416] text-white">
             <MapPin size={30} aria-hidden="true" />
@@ -62,7 +63,7 @@ export default function InstagramSection() {
         }
       />
 
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-6 border-y border-[#EAEAEA] py-8 md:flex-row md:items-center md:justify-between">
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-6 border-y border-[#EAEAEA] py-6 md:flex-row md:items-center md:justify-between">
         {PERKS.map(({ icon: Icon, title, copy }) => (
           <div key={title} className="flex items-start gap-3">
             <Icon size={20} className="mt-0.5 shrink-0 text-[#111111]" aria-hidden="true" />

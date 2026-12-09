@@ -309,6 +309,20 @@ function ProductEditorPanel({ productId, isNew, onClose }) {
     setVariants([...variants, { title: 'New Size', sku: 'SKU-000', inventory: 0, priceOffset: 0 }])
   }
 
+  const removeVariant = (index) => {
+    const removed = variants[index]
+    setVariants(list => list.filter((_, i) => i !== index))
+    toast(t => (
+      <span className="flex items-center gap-3">
+        Removed {removed.title}
+        <button type="button" className="font-bold underline" onClick={() => {
+          setVariants(list => [...list.slice(0, index), removed, ...list.slice(index)])
+          toast.dismiss(t.id)
+        }}>Undo</button>
+      </span>
+    ), { duration: 5000 })
+  }
+
   const handleAddTag = (e) => {
     if (e.key === 'Enter' && tagInput.trim()) {
       e.preventDefault()
@@ -464,7 +478,7 @@ function ProductEditorPanel({ productId, isNew, onClose }) {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-widest text-on-surface-variant mb-2">Price ($)</label>
+                  <label className="block text-xs font-semibold uppercase tracking-widest text-on-surface-variant mb-2">Price (₹)</label>
                   <input type="number" step="0.01" {...register('price')} className="w-full border border-outline-variant/50 px-3 py-2 text-sm focus:outline-none focus:border-primary" />
                   {errors.price && <p className="text-red-500 text-xs mt-1">{errors.price.message}</p>}
                 </div>
@@ -489,6 +503,7 @@ function ProductEditorPanel({ productId, isNew, onClose }) {
                             <th className="px-2 py-2">SKU</th>
                             <th className="px-2 py-2">Inventory</th>
                             <th className="px-2 py-2">Price Offset</th>
+                            <th><span className="sr-only">Remove</span></th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-outline-variant/20">
@@ -505,6 +520,9 @@ function ProductEditorPanel({ productId, isNew, onClose }) {
                               </td>
                               <td className="px-2 py-2">
                                 <input type="number" value={v.priceOffset} onChange={e => handleVariantChange(i, 'priceOffset', e.target.value)} className="w-16 border border-outline-variant/50 px-1 py-1 text-xs" />
+                              </td>
+                              <td className="px-2 py-2">
+                                <button type="button" onClick={() => removeVariant(i)} aria-label={`Remove ${v.title}`} className="material-symbols-outlined text-lg text-outline hover:text-red-500">delete</button>
                               </td>
                             </tr>
                           ))}
@@ -559,7 +577,7 @@ function ProductEditorPanel({ productId, isNew, onClose }) {
                 <div className="bg-white border border-outline-variant/30 p-4 col-span-3 grid grid-cols-3 gap-4 text-center">
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-1">Revenue YTD</p>
-                    <p className="text-lg font-bold text-emerald-600">${product.analytics?.revenueYTD?.toLocaleString() || 0}</p>
+                    <p className="text-lg font-bold text-emerald-600">₹{product.analytics?.revenueYTD?.toLocaleString() || 0}</p>
                   </div>
                   <div className="border-l border-outline-variant/30">
                     <p className="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-1">Views</p>

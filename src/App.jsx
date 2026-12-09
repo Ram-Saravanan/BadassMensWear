@@ -22,7 +22,6 @@ const CollectionPage    = lazy(() => import('./pages/CollectionPage'))
 const ProductsPage      = lazy(() => import('./pages/Products'))
 const Dashboard         = lazy(() => import('./pages/Dashboard'))
 const AdminPage         = lazy(() => import('./pages/Admin'))
-const AdminAccessGate   = lazy(() => import('./components/admin/AdminAccessGate'))
 const AdminOverview     = lazy(() => import('./components/admin/AdminOverview'))
 const AdminProducts     = lazy(() => import('./components/admin/AdminProducts'))
 const AdminOrders       = lazy(() => import('./components/admin/AdminOrders'))
@@ -94,7 +93,7 @@ function AnimatedRoutes() {
         <Route path="/auth/forgot-password" element={<P><ForgotPage /></P>} />
 
         {/* Admin — full-screen, no main layout */}
-        <Route path="/admin" element={<Suspense fallback={<PageLoader />}><AdminAccessGate /></Suspense>}>
+        <Route path="/admin">
           <Route element={<Suspense fallback={<PageLoader />}><AdminPage /></Suspense>}>
             <Route index element={<Navigate to="overview" replace />} />
             <Route path="overview" element={<Suspense fallback={<PageLoader />}><AdminOverview /></Suspense>} />

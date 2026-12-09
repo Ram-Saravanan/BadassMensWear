@@ -1,0 +1,42 @@
+/* Admin panel in the storefront's style. The pages share colour classes, so restyle them from here. */
+.admin .admin-card,
+.admin main div.bg-white.border { border-radius: 22px; }
+.admin .admin-card { background: #fff; border: 1px solid #EAEAEA; }
+.admin .admin-card.bg-primary { background: #101114; color: #fff; }
+.admin main div.bg-white.border:has(> .overflow-x-auto) { overflow: hidden; }
+
+.admin main :is(button, a).border,
+.admin main button:is(.bg-primary, .bg-secondary),
+.admin main select,
+.admin main input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]) { border-radius: 9999px; }
+.admin main textarea { border-radius: 18px; }
+.admin main select { padding-right: 2.25rem; }
+.admin main button:is(.bg-primary, .bg-secondary) { text-transform: none; letter-spacing: 0.02em; }
+.admin main button.hover\:bg-secondary:hover { background: #E9E5DF; color: #141210; }
+.admin main h3 { text-transform: none; letter-spacing: -0.01em; font-size: 1.05rem; }
+
+.dark .admin { background: #0F1011; }
+.dark .admin .admin-card { background: #18191A; border-color: #2F3033; }
+.dark .admin [class*="border-outline-variant"],
+.dark .admin [class*="divide-outline-variant"] > * + * { border-color: #2F3033; }
+.dark .admin :is([class*="bg-surface-variant"], [class*="bg-surface-container-lowest"]) { background-color: #202123; }
+.dark .admin .liquid-glass { color: #EDEDEC; }
+
+/* the footer's cream; the same in both themes */
+.admin .admin-cream { background: #E9E5DF; color: #141210; }
+
+.admin main table :is(th, td) { padding-left: 0.6rem; padding-right: 0.6rem; }
+
+/* dark mode: black fills (bars, switches, highlight cards) would vanish on the dark background */
+.dark .admin main :is(div, span).bg-primary:not(.admin-card) { background-color: #EDEDEC; color: #111; }
+.dark .admin main div.bg-primary:not(.admin-card) :is(p, span, .text-white, .text-primary) { color: #111; }
+.dark .admin main [class*="bg-primary/30"] { background-color: rgba(237,237,236,.3); }
+.dark .admin main .bg-primary ~ .dot { background-color: #111; }
+.dark .admin main .bg-\[\#f8f9fc\] { background-color: #202123; border-color: #2F3033; }
+
+/* the Storefront preview shows the light shop in both themes */
+.dark .admin .site-preview, .dark .admin .site-preview .bg-white { background-color: #fff; color: #111; }
+.dark .admin .site-preview .text-primary { color: #111; }
+.dark .admin .site-preview .text-on-surface-variant { color: #666; }
+
+.dark .admin select { background-color: #202123; color: #EDEDEC; border-color: #2F3033; }

@@ -1,11 +1,15 @@
 import AccentLast from '../components/ui/AccentLast'
+import FallingText from '../components/FallingText'
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
-import ProductCard from '../components/product/ProductCard'
+import { Link, useNavigate } from 'react-router-dom'
+import SlingAction from '../components/ui/SlingAction'
+import ConcaveCarousel from '../components/product/ConcaveCarousel'
+import ReflectiveProductCard from '../components/product/ReflectiveProductCard'
 import BadassPicks from '../components/product/BadassPicks'
 import Hero from '../components/home/Hero'
+import BendingMarquee from '../components/home/BendingMarquee'
 import CategoryRing from '../components/home/CategoryRing'
-import InstagramSection from '../components/home/InstagramSection'
+import StoreSection from '../components/home/StoreSection'
 import { api } from '../services/api'
 import { useAdminStore } from '../store/useAdminStore'
 
@@ -43,6 +47,7 @@ function Countdown({ endsAt }) {
 export default function HomePage() {
   const [bestSellers, setBestSellers] = useState([])
   const cms = useAdminStore(st => st.storefrontCMS)
+  const navigate = useNavigate()
 
   // The advertised discount is the biggest one actually on a product.
   const [discount, setDiscount] = useState(0)
@@ -51,7 +56,7 @@ export default function HomePage() {
   }, [])
 
   useEffect(() => {
-    api.getBestSellers().then(res => setBestSellers(res.slice(0, 4)))
+    api.getBestSellers().then(res => setBestSellers(res))
   }, [])
 
   const sectionVisible = id => cms.sections?.find(s => s.id === id)?.visible !== false
@@ -59,7 +64,8 @@ export default function HomePage() {
   const endsAt = sale.useDeadlineDate && !isNaN(new Date(sale.deadlineDate).getTime()) ? sale.deadlineDate : null
 
   return (
-    <div className="home-sections min-h-screen bg-[#F5F5F5]">
+    <div className="home-sections min-h-screen">
+      <BendingMarquee />
       {sectionVisible('hero') && <Hero />}
 
       <CategoryRing />
@@ -71,9 +77,9 @@ export default function HomePage() {
               <h2 className={HEADING}><AccentLast text={cms.sectionLabels?.bestSellersTitle || 'Best sellers'} /></h2>
               <Link to="/collections/best-sellers" className="border-b border-[#111] pb-0.5 text-[13px] font-semibold text-[#111] hover:opacity-60">View all</Link>
             </div>
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
-              {bestSellers.map((p, i) => <ProductCard key={p.id} product={p} index={i} />)}
-            </div>
+            <ConcaveCarousel>
+              {bestSellers.map((p, i) => <ReflectiveProductCard key={p.id} product={p} index={i} />)}
+            </ConcaveCarousel>
           </div>
         </section>
       )}
@@ -86,22 +92,33 @@ export default function HomePage() {
             {/* On wide screens the photo is narrower than the banner and shifted so the collar sits in the middle. */}
             <img src="/images/sale-banner.jpg" alt="" loading="lazy" className="sale-art absolute inset-0 -z-10 h-full w-full object-cover object-[72%_50%] md:left-[-3%] md:w-[76%] md:object-[50%_22%]" />
             <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/50 to-transparent md:bg-gradient-to-r md:from-black/90 md:via-transparent md:via-40% md:to-transparent" />
-            <div className="text-white">
+            <div className="w-full text-white md:w-[420px]">
               <p className="flex items-center gap-4 text-[11px] uppercase !tracking-[0.35em] text-white/70">Limited time <span aria-hidden="true" className="h-px w-16 bg-white/60" /></p>
-              <h2 className="mt-1 text-[clamp(64px,7vw,100px)] font-semibold leading-none"><AccentLast text={sale.title || 'Sale'} /></h2>
-              {discount > 0 && <p className="mt-2 text-[18px] text-white/85">Up to <strong className="font-bold text-white">{discount}% Off</strong> on selected styles</p>}
+              <h2 className="sr-only">{sale.title || 'Sale'}</h2>
+              {discount > 0 && <p className="sr-only">Up to {discount}% Off on selected styles</p>}
+              {/* The visible copy is decoration for screen readers: the same words are read out above. */}
+              <div aria-hidden="true" className="h-[240px]">
+                <FallingText
+                  text={`${sale.title || 'Sale'}${discount > 0 ? ` Up to ${discount}% Off on selected styles` : ''}`}
+                  highlightWords={(sale.title || 'Sale').split(' ')}
+                  highlightClass="sale-word"
+                  accentColor="#ffffff"
+                  trigger="hover"
+                  fontSize="18px"
+                  restoreDelay={2}
+                  className="sale-falling"
+                />
+              </div>
             </div>
             {endsAt && <Countdown endsAt={endsAt} />}
-            <Link to={sale.ctaLink || '/collections/sale'} className="inline-flex items-center gap-3 whitespace-nowrap rounded-full bg-[#FAFAF9] px-8 py-4 text-[14px] font-semibold text-[#101010] transition-opacity hover:opacity-90">
-              {sale.ctaText || 'Shop the sale'} <span aria-hidden="true">→</span>
-            </Link>
+            <SlingAction label={sale.ctaText || 'Shop the sale'} onSend={() => navigate(sale.ctaLink || '/collections/sale')} />
           </div>
         </section>
       )}
 
       <BadassPicks />
 
-      {sectionVisible('community') && <InstagramSection />}
+      {sectionVisible('community') && <StoreSection />}
     </div>
   )
 }

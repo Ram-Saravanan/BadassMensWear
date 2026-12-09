@@ -125,7 +125,7 @@ function GeneralTab({ localSettings, setLocalSettings, handleSave }) {
           title: 'Commerce Settings',
           fields: [
             { label: 'Tax Rate (%)', key: 'taxRate', type: 'number' },
-            { label: 'Free Shipping Threshold ($)', key: 'freeShippingThreshold', type: 'number' },
+            { label: 'Free Shipping Threshold (₹)', key: 'freeShippingThreshold', type: 'number' },
             { label: 'Low Stock Alert Threshold', key: 'lowStockAlert', type: 'number' },
           ]
         }
@@ -511,7 +511,7 @@ function InfrastructureTab({ billing, backups }) {
           <div>
             <h3 className="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">Active Plan</h3>
             <p className="text-2xl font-bold text-primary mb-1">{billing.platformTier}</p>
-            <p className="text-sm text-on-surface-variant">${billing.monthlyCost?.toFixed(2)} / month</p>
+            <p className="text-sm text-on-surface-variant">₹{billing.monthlyCost?.toFixed(2)} / month</p>
           </div>
           <div className="mt-8 border-t border-outline-variant/30 pt-4">
             <p className="text-[10px] font-bold uppercase tracking-widest text-primary">Payment Method</p>
@@ -529,7 +529,7 @@ function InfrastructureTab({ billing, backups }) {
                 {(billing.invoices || []).map(inv => (
                   <tr key={inv.id} className="hover:bg-surface-variant/20">
                     <td className="p-4 text-xs text-on-surface-variant">{inv.date}</td>
-                    <td className="p-4 font-mono text-right">${inv.amount?.toFixed(2)}</td>
+                    <td className="p-4 font-mono text-right">₹{inv.amount?.toFixed(2)}</td>
                     <td className="p-4 text-right">
                       <span className="text-[9px] font-bold uppercase tracking-widest bg-emerald-100 text-emerald-700 px-2 py-1">{inv.status}</span>
                     </td>

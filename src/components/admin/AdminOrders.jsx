@@ -197,7 +197,7 @@ export default function AdminOrders() {
                   </td>
                   <td className="px-4 py-3 text-on-surface-variant max-w-[180px] truncate">{o.product}</td>
                   <td className="px-4 py-3 text-center font-semibold">{o.items}</td>
-                  <td className="px-4 py-3 font-bold text-primary">${o.amount}</td>
+                  <td className="px-4 py-3 font-bold text-primary">₹{o.amount}</td>
                   <td className="px-4 py-3">
                     <span className={`text-xs font-semibold px-2 py-1 rounded-full ${ADMIN_STATUS_COLORS[o.status]}`}>{o.status}</span>
                   </td>
@@ -284,9 +284,9 @@ function OrderDetailsPanel({ orderId, onClose, STATUS_COLORS }) {
 
   const handleRefund = () => {
     updateOrder(order.id, {
-      timeline: [...(order.timeline || []), { type: 'refund', title: `Refund Issued ($${order.amount})`, time: 'Just now', user: 'Admin' }]
+      timeline: [...(order.timeline || []), { type: 'refund', title: `Refund Issued (₹${order.amount})`, time: 'Just now', user: 'Admin' }]
     })
-    toast.success(`Refund of $${order.amount} issued`)
+    toast.success(`Refund of ₹${order.amount} issued`)
   }
 
   const handleExchange = () => {
@@ -539,7 +539,7 @@ function OrderEditorPanel({ onClose }) {
               {errors.product && <p className="text-red-500 text-xs mt-1">{errors.product.message}</p>}
             </div>
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-widest text-on-surface-variant mb-2">Amount ($)</label>
+              <label className="block text-xs font-semibold uppercase tracking-widest text-on-surface-variant mb-2">Amount (₹)</label>
               <input {...register('amount')} type="number" step="0.01" className="w-full border border-outline-variant/50 px-3 py-2 text-sm focus:outline-none focus:border-primary" />
               {errors.amount && <p className="text-red-500 text-xs mt-1">{errors.amount.message}</p>}
             </div>

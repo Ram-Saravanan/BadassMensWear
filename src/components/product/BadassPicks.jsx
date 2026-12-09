@@ -5,12 +5,10 @@ import { Link } from 'react-router-dom'
 import useCartStore from '../../store/useCartStore'
 import useWishlistStore from '../../store/useWishlistStore'
 import toast from 'react-hot-toast'
-import { PRODUCTS } from '../../mock/products'
+import { useAdminStore } from '../../store/useAdminStore'
 import { formatPrice } from '../../utils'
 
-// One product gets the big card; the grid shows the other new ones, so nothing appears twice.
-const FEATURED = PRODUCTS.find(p => p.slug === 'navy-check-flannel-shirt')
-const NEW_ARRIVALS = PRODUCTS.filter(p => p.isNew && p.id !== FEATURED.id).slice(0, 6)
+const DEFAULT_FEATURED_SLUG = 'navy-check-flannel-shirt'
 const DEFAULT_COLOR = { name: 'Default', value: '#d8d2c8' }
 
 function PickCard({ product }) {
@@ -48,8 +46,15 @@ function PickCard({ product }) {
 export default function BadassPicks() {
   const [selectedSize, setSelectedSize] = useState('XL')
   const addItem = useCartStore(state => state.addItem)
-  const featured = FEATURED
   const targets = useRef(null)
+  const products = useAdminStore(s => s.products)
+  const cms = useAdminStore(s => s.storefrontCMS)
+
+  // Admin > Storefront > Spotlight Product picks the big card; the grid shows the other new products.
+  const active = products.filter(p => !p.lifecycleStatus || p.lifecycleStatus === 'Active')
+  const featured = active.find(p => p.id === cms?.spotlightProductId) || active.find(p => p.slug === DEFAULT_FEATURED_SLUG) || active[0]
+  if (!featured) return null
+  const newArrivals = active.filter(p => p.isNew && p.id !== featured.id).slice(0, 6)
 
   const addFeatured = () => {
     addItem(featured, selectedSize, featured.colors[0] || DEFAULT_COLOR)
@@ -59,7 +64,7 @@ export default function BadassPicks() {
   return (
     <section className="px-4 py-10 md:px-8">
       <div className="mx-auto max-w-[1440px]">
-        <h2 className="mb-6 text-[24px] font-semibold tracking-tight text-[#111] md:text-[32px]"><AccentLast text="Just landed" /></h2>
+        <h2 className="mb-6 text-[24px] font-semibold tracking-tight text-[#111] md:text-[32px]"><AccentLast text={cms?.sectionLabels?.newArrivalsTitle || 'Just landed'} /></h2>
 
         <div className="grid gap-6 lg:grid-cols-[0.94fr_1.16fr] lg:gap-8">
           <div className="relative min-h-[550px] overflow-hidden rounded-[30px] bg-[#f1efed] md:min-h-[680px]">
@@ -83,7 +88,7 @@ export default function BadassPicks() {
 
           <div>
             <div className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3 md:gap-x-5 md:gap-y-7">
-              {NEW_ARRIVALS.map(product => <PickCard key={product.id} product={product} />)}
+              {newArrivals.map(product => <PickCard key={product.id} product={product} />)}
               {/* Fills the sixth slot, since the big card took one of the six new products. */}
               <Link to="/collections/new-arrivals" className="grid aspect-[4/5] place-items-center rounded-[24px] bg-white p-4 text-center text-[14px] font-semibold text-[#171717] transition-colors hover:bg-[#111] hover:text-white">View all new arrivals →</Link>
             </div>

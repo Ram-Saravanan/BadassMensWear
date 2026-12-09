@@ -19,7 +19,7 @@ export default function WishlistPage() {
   }
 
   return (
-    <div className="pt-[88px] min-h-screen bg-[#F5F5F5]">
+    <div className="pt-[88px] min-h-screen">
       <div className="max-w-[1440px] mx-auto px-4 md:px-8 py-8">
         
         {/* Header */}

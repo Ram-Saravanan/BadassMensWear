@@ -92,9 +92,9 @@ export default function AdminSupport() {
 
       {/* TAB 1: Inbox & Tickets */}
       {activeTab === 'Inbox & Tickets' && (
-        <div className="h-[calc(100vh-220px)] flex border border-outline-variant/30 bg-white overflow-hidden">
+        <div className="h-[calc(100vh-290px)] min-h-[400px] flex border border-outline-variant/30 bg-white overflow-hidden">
           {/* Inbox List (Left) */}
-          <div className="w-1/3 min-w-[300px] border-r border-outline-variant/30 flex flex-col bg-surface-container-lowest">
+          <div className="w-[280px] shrink-0 border-r border-outline-variant/30 flex flex-col bg-surface-container-lowest">
             <div className="p-4 border-b border-outline-variant/30 flex justify-between items-center bg-white">
               <h2 className="text-sm font-semibold uppercase tracking-widest text-primary">Inbox ({supportTickets.filter(t => t.status !== 'Closed').length})</h2>
               <span className="material-symbols-outlined icon-sm text-on-surface-variant cursor-pointer hover:text-primary">filter_list</span>
@@ -142,11 +142,11 @@ export default function AdminSupport() {
           </div>
 
           {/* Ticket View (Middle) */}
-          <div className="flex-1 flex flex-col bg-white border-r border-outline-variant/30">
+          <div className="flex-1 min-w-0 flex flex-col bg-white">
             {selectedTicket ? (
               <>
                 {/* Header */}
-                <div className="p-6 border-b border-outline-variant/30 flex justify-between items-start bg-surface-container-lowest/30">
+                <div className="p-6 border-b border-outline-variant/30 flex flex-wrap gap-3 justify-between items-start bg-surface-container-lowest/30">
                   <div>
                     <div className="flex items-center gap-3 mb-2">
                       <h3 className="text-xl font-bold tracking-tight text-primary">{selectedTicket.subject}</h3>
@@ -224,9 +224,9 @@ export default function AdminSupport() {
 
                 {/* Reply Box */}
                 <div className="p-4 border-t border-outline-variant/30 bg-surface-container-lowest">
-                  <div className="flex gap-2">
+                  <div className="flex items-end gap-2">
                     <textarea 
-                      rows={3}
+                      rows={2}
                       value={replyText}
                       onChange={(e) => setReplyText(e.target.value)}
                       placeholder="Type your reply..."
@@ -240,7 +240,7 @@ export default function AdminSupport() {
                         toast.success('Reply Sent')
                         setReplyText('')
                       }}
-                      className="bg-primary text-white px-6 font-bold uppercase tracking-widest text-[10px] hover:bg-secondary transition-colors disabled:opacity-50"
+                      className="shrink-0 bg-primary text-white px-6 py-3 font-semibold text-xs hover:bg-secondary transition-colors disabled:opacity-50"
                       disabled={selectedTicket.status === 'Closed'}
                     >
                       Send
@@ -248,8 +248,8 @@ export default function AdminSupport() {
                   </div>
                 </div>
 
-                {/* Mobile Issue History */}
-                <div className="lg:hidden p-4 border-t border-outline-variant/30 bg-surface-container-lowest">
+                {/* Issue History */}
+                {customerHistory.length > 0 && <div className="p-4 border-t border-outline-variant/30 bg-surface-container-lowest">
                   <h5 className="text-[9px] font-bold uppercase tracking-widest text-on-surface-variant mb-3">Issue History</h5>
                   {customerHistory.length > 0 ? (
                     <div className="space-y-3">
@@ -266,7 +266,7 @@ export default function AdminSupport() {
                   ) : (
                     <p className="text-xs text-on-surface-variant italic">No previous tickets.</p>
                   )}
-                </div>
+                </div>}
               </>
             ) : (
               <div className="flex-1 flex flex-col items-center justify-center text-on-surface-variant bg-surface-container-lowest">
@@ -276,46 +276,6 @@ export default function AdminSupport() {
             )}
           </div>
 
-          {/* Customer Context (Right Sidebar) */}
-          <div className="w-[280px] bg-surface-container-lowest flex flex-col hidden lg:flex">
-            <div className="p-4 border-b border-outline-variant/30 bg-white">
-              <h3 className="text-[10px] font-bold uppercase tracking-widest text-primary">Customer Context</h3>
-            </div>
-            {selectedTicket ? (
-              <div className="p-4 overflow-y-auto">
-                <div className="mb-6">
-                  <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center font-editorial text-2xl text-primary mx-auto mb-3">
-                    {selectedTicket.customer.charAt(0)}
-                  </div>
-                  <h4 className="text-center font-bold text-primary text-sm">{selectedTicket.customer}</h4>
-                  <p className="text-center text-xs text-on-surface-variant">{selectedTicket.customer.toLowerCase().replace(' ', '.')}@example.com</p>
-                </div>
-
-                <div className="mb-6">
-                  <h5 className="text-[9px] font-bold uppercase tracking-widest text-on-surface-variant mb-3">Issue History</h5>
-                  {customerHistory.length > 0 ? (
-                    <div className="space-y-3">
-                      {customerHistory.map(h => (
-                        <div key={h.id} className="p-3 bg-white border border-outline-variant/30 text-xs">
-                          <p className="font-semibold text-primary truncate mb-1">{h.subject}</p>
-                          <div className="flex justify-between text-[10px] text-on-surface-variant">
-                            <span>{h.date}</span>
-                            <span>{h.status}</span>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="text-xs text-on-surface-variant italic">No previous tickets.</p>
-                  )}
-                </div>
-              </div>
-            ) : (
-              <div className="flex-1 flex items-center justify-center p-4 text-center">
-                <p className="text-xs text-on-surface-variant">Select a ticket to view customer context.</p>
-              </div>
-            )}
-          </div>
         </div>
       )}
 

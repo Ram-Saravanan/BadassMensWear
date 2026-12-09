@@ -1,0 +1,34 @@
+/* Footer ticker */
+.ticker-row { animation: ticker-slide linear infinite; }
+.ticker:hover .ticker-row { animation-play-state: paused; }
+@keyframes ticker-slide { to { transform: translateX(-50%); } }
+
+/* the whole block zooms a little and gets a glassy sheen */
+.ticker { position: relative; transition: transform .5s, box-shadow .5s; }
+.ticker:hover { transform: scale(1.02); box-shadow: inset 0 0 40px rgba(255,255,255,.18), 0 18px 40px rgba(0,0,0,.25); }
+
+.ticker-word { display: inline-block; transition: transform .35s cubic-bezier(.34,1.56,.64,1), color .25s, text-shadow .25s; }
+
+/* hovered word: bulge, bend, colour cycle and red/cyan split */
+.ticker-word:hover {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  animation: ticker-bend 1.2s ease-in-out infinite, ticker-split .45s steps(3) infinite, ticker-hue 2s linear infinite;
+}
+@keyframes ticker-bend {
+  0%, 100% { transform: scale(1.15) skewX(0deg); }
+  25% { transform: scale(1.28, 1.4) skewX(-9deg); }
+  75% { transform: scale(1.28, 1.05) skewX(9deg); }
+}
+@keyframes ticker-split {
+  0%, 100% { text-shadow: -3px 0 #ff2d55, 3px 0 #00e5ff; }
+  50% { text-shadow: 4px 1px #ff2d55, -4px -1px #00e5ff; }
+}
+@keyframes ticker-hue { 0%, 100% { color: #fff; } 33% { color: #E9C46A; } 66% { color: #8FA8E0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-row, .ticker-word:hover { animation: none; }
+  .ticker:hover { transform: none; }
+  .ticker-word:hover { color: #E9C46A; }
+}

@@ -103,7 +103,7 @@ function OverviewTab() {
           <div className="p-6 flex-1 flex flex-col justify-end gap-2">
             <div className="flex items-end gap-2 h-40 border-b border-outline-variant/50 pb-2">
               {cashFlows.map((cf, i) => (
-                <div key={i} className="flex-1 flex flex-col justify-end items-center gap-1 group">
+                <div key={i} className="flex-1 h-full flex flex-col justify-end items-center gap-1 group">
                   <div className="w-full bg-emerald-400 relative" style={{ height: `${Math.min(100, ((cf.in || 0) / maxCashFlow) * 100)}%` }}>
                     <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 hidden group-hover:block bg-black text-white text-[9px] px-1 py-0.5 whitespace-nowrap z-10">
                       In: {formatPrice(cf.in || 0)}
@@ -458,8 +458,8 @@ function InvoicesTab() {
 
 function MetricCard({ label, value, highlight }) {
   return (
-    <div className={`border p-4 ${highlight ? 'bg-primary border-primary text-white' : 'bg-white border-outline-variant/30 text-primary'}`}>
-      <p className={`text-[10px] font-semibold uppercase tracking-widest mb-1 ${highlight ? 'text-white/70' : 'text-on-surface-variant'}`}>{label}</p>
+    <div className={`border p-4 rounded-[22px] ${highlight ? 'admin-cream border-transparent' : 'bg-white border-outline-variant/30 text-primary'}`}>
+      <p className={`text-[10px] font-semibold uppercase tracking-widest mb-1 ${highlight ? 'opacity-70' : 'text-on-surface-variant'}`}>{label}</p>
       <p className="text-2xl font-bold tracking-tighter">{value}</p>
     </div>
   )

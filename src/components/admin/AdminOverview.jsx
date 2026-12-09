@@ -50,7 +50,7 @@ export default function AdminOverview() {
     <div className="space-y-8">
       {/* Stats Grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <StatCard icon="payments" label="Total Revenue" value={`$${(stats.revenue).toLocaleString()}`} change={12.4} color="bg-emerald-500" iconColor="text-emerald-500" />
+        <StatCard icon="payments" label="Total Revenue" value={`₹${(stats.revenue).toLocaleString()}`} change={12.4} color="bg-emerald-500" iconColor="text-emerald-500" />
         <StatCard icon="receipt_long" label="Total Orders" value={stats.orders.toLocaleString()} change={8.1} color="bg-blue-500" iconColor="text-blue-500" />
         <StatCard icon="group" label="Customers" value={stats.customers.toLocaleString()} change={5.3} color="bg-violet-500" iconColor="text-violet-500" />
         <StatCard icon="percent" label="Conversion" value={`${stats.conversion}%`} change={-0.8} color="bg-amber-500" iconColor="text-amber-500" />
@@ -69,7 +69,7 @@ export default function AdminOverview() {
                 </div>
                 <div className="flex items-center gap-4">
                   <span className={`text-xs font-semibold px-2 py-1 rounded-full ${ADMIN_STATUS_COLORS[o.status]}`}>{o.status}</span>
-                  <span className="font-bold text-sm text-primary">${o.amount}</span>
+                  <span className="font-bold text-sm text-primary">₹{o.amount}</span>
                 </div>
               </div>
             ))}

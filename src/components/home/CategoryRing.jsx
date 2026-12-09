@@ -23,6 +23,7 @@ const CATEGORIES = [
 // Category photos on a turning 3D ring. Clicking a card opens that collection.
 export default function CategoryRing() {
   const products = useAdminStore(st => st.products)
+  const cms = useAdminStore(st => st.storefrontCMS)
   const navigate = useNavigate()
 
   // Memoised: the carousel replays its swap animation whenever it gets a new list.
@@ -48,7 +49,7 @@ export default function CategoryRing() {
 
   return (
     <section className="overflow-hidden px-4 pb-8 md:px-8">
-      <h2 className="mb-2 text-center text-[26px] font-semibold text-[#111] md:text-[36px]"><AccentLast text="Find your fit" /></h2>
+      <h2 className="mb-2 text-center text-[26px] font-semibold text-[#111] md:text-[36px]"><AccentLast text={cms?.sectionLabels?.categoriesTitle || 'Find your fit'} /></h2>
       <div className="relative" onPointerMove={follow} onPointerLeave={hide}>
       <span ref={pill} aria-hidden="true" className="pointer-events-none absolute left-0 top-0 z-30 ml-4 mt-4 flex h-10 items-center gap-1.5 rounded-full bg-[#1a1a1a] px-3.5 text-[13px] font-medium text-white opacity-0 shadow-[0_8px_20px_-8px_rgba(0,0,0,0.45)] transition-[opacity,transform] duration-150 ease-out motion-reduce:transition-none">
         <span className="opacity-60">←</span> Drag <span className="opacity-60">→</span>
@@ -58,6 +59,7 @@ export default function CategoryRing() {
       {/* The carousel shrinks the whole ring to fit its box, so the box is wider than the screen to keep cards large. */}
       <div className="relative left-1/2 h-[340px] w-[240%] -translate-x-1/2 text-[#111] md:h-[480px] md:w-[150%]">
         <CircularCarousel
+          className="ring-metal"
           items={items}
           captions
           cardWidth={280}

@@ -32,7 +32,7 @@ export default function Dashboard() {
 
   if (!user) {
     return (
-      <div className="pt-[88px] min-h-screen bg-[#F5F5F5] flex items-center justify-center">
+      <div className="pt-[88px] min-h-screen flex items-center justify-center">
         <div className="bg-white text-center p-12 max-w-sm w-full mx-4" style={{ borderRadius: 32 }}>
           <h2 className="text-[22px] font-semibold text-[#111111] mb-4">Sign in required</h2>
           <Link
@@ -53,7 +53,7 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="pt-[88px] min-h-screen bg-[#F5F5F5]">
+    <div className="pt-[88px] min-h-screen">
       <div className="max-w-[1440px] mx-auto px-4 md:px-8 py-8 grid grid-cols-1 md:grid-cols-12 gap-5">
         
         {/* Sidebar */}

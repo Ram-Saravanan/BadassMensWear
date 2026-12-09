@@ -133,6 +133,8 @@ export default function CompleteTheLook() {
   const part = (p, from, to) => Math.min(Math.max((p - from) / (to - from), 0), 1)
   // While shut, only the right half shows, so it is slid to the middle of the page.
   const x = useTransform(progress, p => -(1 - part(p, 0, 0.25)) * (window.innerWidth / 2 + 280 * full()) - 280 * (1 - part(p, 0.45, 0.7)))
+  // Parked off-screen its edge and shadow still peek in, so hide it until the entrance starts.
+  const visibility = useTransform(progress, p => (p > 0 ? 'visible' : 'hidden'))
   const rotateY = useTransform(progress, p => -180 * part(p, 0.45, 0.7))
   const clipPath = useTransform(progress, p => `inset(-60px -60px -60px ${50 * (1 - part(p, 0.575, 0.7))}%)`)
 
@@ -194,7 +196,7 @@ export default function CompleteTheLook() {
             <feDisplacementMap in="SourceGraphic" scale="9" />
           </filter>
         </svg>
-        <motion.div className={wide ? 'relative mx-auto w-fit [perspective:2400px]' : ''} style={shut ? { x, scale, originX: 0.75 } : { x: 0, scale: 1 }} onPointerDownCapture={grab}>
+        <motion.div className={wide ? 'relative mx-auto w-fit [perspective:2400px]' : ''} style={shut ? { x, scale, visibility, originX: 0.75 } : { x: 0, scale: 1, visibility: 'visible' }} onPointerDownCapture={grab}>
         {stuck && look === LOOKS.length - 1 && createPortal(
           // Clicks pass through, so the corner can be dragged while the rest is blurred.
           <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[200]">

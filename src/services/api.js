@@ -57,7 +57,7 @@ export const api = {
   
   getBestSellers: async () => {
     await delay()
-    return [...getActiveProducts()].sort((a, b) => b.reviewCount - a.reviewCount).slice(0, 12)
+    return [...getActiveProducts()].sort((a, b) => b.reviewCount - a.reviewCount).slice(0, 20)
   },
   
   getTrending: async () => {

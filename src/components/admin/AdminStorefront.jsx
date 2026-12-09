@@ -81,35 +81,30 @@ export default function AdminStorefront() {
           {/* Left Column (Settings) */}
           <div className="lg:col-span-5 space-y-6">
             
-            {/* Announcement Manager */}
+            {/* Marquee Ticker: the black band under the nav on the storefront */}
             <div className="bg-white border border-outline-variant/30 p-6">
-              <div className="flex justify-between items-center mb-6">
-                <h3 className="text-sm font-semibold uppercase tracking-widest text-primary">Announcement Bar</h3>
-                <label className="flex items-center cursor-pointer">
-                  <div className="relative">
-                    <input type="checkbox" className="sr-only" checked={cmsState.announcement.active} onChange={(e) => updateCMS('announcement', { ...cmsState.announcement, active: e.target.checked })} />
-                    <div className={`block w-10 h-6 rounded-full transition-colors ${cmsState.announcement.active ? 'bg-primary' : 'bg-surface-variant'}`}></div>
-                    <div className={`dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform ${cmsState.announcement.active ? 'transform translate-x-4' : ''}`}></div>
-                  </div>
-                </label>
+              <div className="flex justify-between items-center mb-5">
+                <div>
+                  <h3 className="text-sm font-semibold uppercase tracking-widest text-primary">Top Band Text</h3>
+                  <p className="text-xs text-on-surface-variant mt-1">The scrolling black band under the menu. Edit, add or hide messages.</p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <select value={cmsState.tickerSpeed || 'normal'} onChange={e => updateCMS('tickerSpeed', e.target.value)} className="border border-outline-variant/50 px-3 py-1.5 text-xs bg-white focus:outline-none">
+                    <option value="slow">Slow</option>
+                    <option value="normal">Normal</option>
+                    <option value="fast">Fast</option>
+                  </select>
+                  <button onClick={() => updateCMS('tickerItems', [...(cmsState.tickerItems || []), { id: `t${Date.now()}`, text: 'New Message', active: true }])} className="text-[10px] font-bold uppercase tracking-widest bg-primary text-on-primary px-3 py-1.5">+ Add</button>
+                </div>
               </div>
-              <div className="space-y-4">
-                <div>
-                  <label className="text-xs font-semibold uppercase text-on-surface-variant block mb-1">Announcement Text</label>
-                  <input 
-                    value={cmsState.announcement.text} 
-                    onChange={e => updateCMS('announcement', { ...cmsState.announcement, text: e.target.value })}
-                    className="w-full border border-outline-variant/50 px-3 py-2 text-sm focus:border-primary focus:outline-none uppercase" 
-                  />
-                </div>
-                <div>
-                  <label className="text-xs font-semibold uppercase text-on-surface-variant block mb-1">Link (Optional)</label>
-                  <input 
-                    value={cmsState.announcement.link} 
-                    onChange={e => updateCMS('announcement', { ...cmsState.announcement, link: e.target.value })}
-                    className="w-full border border-outline-variant/50 px-3 py-2 text-sm focus:border-primary focus:outline-none font-mono" 
-                  />
-                </div>
+              <div className="space-y-2">
+                {(cmsState.tickerItems || []).map(item => (
+                  <div key={item.id} className="flex items-center gap-3">
+                    <input type="checkbox" aria-label="Show this message" checked={item.active} onChange={e => updateCMS('tickerItems', cmsState.tickerItems.map(t => t.id === item.id ? { ...t, active: e.target.checked } : t))} />
+                    <input value={item.text} onChange={e => updateCMS('tickerItems', cmsState.tickerItems.map(t => t.id === item.id ? { ...t, text: e.target.value } : t))} className="flex-1 border border-outline-variant/50 px-3 py-2 text-sm focus:border-primary focus:outline-none uppercase" />
+                    <button aria-label="Delete message" onClick={() => updateCMS('tickerItems', cmsState.tickerItems.filter(t => t.id !== item.id))} className="text-on-surface-variant hover:text-red-500 transition-colors p-1"><span className="material-symbols-outlined text-[16px] block">close</span></button>
+                  </div>
+                ))}
               </div>
             </div>
 
@@ -299,16 +294,9 @@ export default function AdminStorefront() {
             {/* Preview Frame */}
             <div className="flex-1 bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-4 flex items-start justify-center overflow-hidden">
               <div
-                className={`bg-white shadow-2xl overflow-hidden flex flex-col transition-all duration-500 ${previewMode === 'mobile' ? 'w-[375px]' : 'w-full'}`}
+                className={`site-preview bg-white shadow-2xl overflow-hidden flex flex-col transition-all duration-500 ${previewMode === 'mobile' ? 'w-[375px]' : 'w-full'}`}
                 style={{ fontFamily: 'var(--font-body-family)', maxHeight: 620, borderRadius: 16 }}
               >
-                {/* Announcement Bar */}
-                {cmsState.announcement?.active && (
-                  <div className="w-full bg-black text-white text-center py-1.5 text-[9px] uppercase tracking-widest font-bold flex-shrink-0">
-                    {cmsState.announcement?.text || 'YOUR ANNOUNCEMENT HERE'}
-                  </div>
-                )}
-
                 {/* Nav Bar */}
                 <div className="flex items-center justify-between px-5 py-3 bg-white border-b border-gray-100 flex-shrink-0">
                   {previewMode === 'mobile' ? (
@@ -333,6 +321,16 @@ export default function AdminStorefront() {
                     </>
                   )}
                 </div>
+
+                {/* Black band under the nav: the Marquee Ticker words, as on the storefront */}
+                {(() => {
+                  const words = (cmsState.tickerItems || []).filter(t => t.active && t.text.trim()).map(t => t.text.trim())
+                  return words.length > 0 && (
+                    <div className="w-full bg-[#111] text-white py-2.5 flex-shrink-0 overflow-hidden whitespace-nowrap text-[11px] font-semibold uppercase">
+                      {[...words, ...words].map((w, i) => <span key={i} className="inline-flex items-center gap-3 pr-3">{w}<span className="text-white/40">✳</span></span>)}
+                    </div>
+                  )
+                })()}
 
                 {/* Hero Banner — mood-resolved */}
                 <div className="relative flex-shrink-0" style={{ height: previewMode === 'mobile' ? 280 : 340 }}>
@@ -615,7 +613,7 @@ export default function AdminStorefront() {
                       updateCMS('theEdit', {...(cmsState.theEdit||{}), productIds: newIds})
                     }} className="accent-primary w-3 h-3" />
                     <span className="text-xs font-semibold text-primary truncate">{p.name}</span>
-                    <span className="text-xs text-on-surface-variant ml-auto">${p.price}</span>
+                    <span className="text-xs text-on-surface-variant ml-auto">₹{p.price}</span>
                   </label>
                 )
               })}

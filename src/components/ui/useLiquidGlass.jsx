@@ -38,6 +38,20 @@ export default function useLiquidGlass(calm) {
     return () => observer.disconnect()
   }, [])
 
+  // The refraction filter is redrawn on every scroll frame, so skip it until scrolling settles (see globals.css).
+  useEffect(() => {
+    if (!SUPPORTED) return
+    const element = ref.current
+    let timer
+    const onScroll = () => {
+      element.dataset.scrolling = ''
+      clearTimeout(timer)
+      timer = setTimeout(() => delete element.dataset.scrolling, 150)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => { window.removeEventListener('scroll', onScroll); clearTimeout(timer) }
+  }, [])
+
   const filter = size && (
     <svg aria-hidden="true" className="absolute h-0 w-0">
       <filter id="liquid-glass" colorInterpolationFilters="sRGB">
